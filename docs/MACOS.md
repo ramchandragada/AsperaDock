@@ -30,12 +30,27 @@ preview that must never disturb `.deb` installs or `latest.json`’s `files.deb`
 4. Concurrent Windows merges use the same concurrency group and preserve
    `files.mac` / `files.win` respectively.
 
-## Install (preview)
+## Install (preview) — Apple Silicon (M1–M4)
 
-1. Download `AsperaHub-macOS.zip`.
-2. Unzip and drag **Aspera Hub** into Applications.
-3. First launch: Gatekeeper may block unsigned apps — right-click → Open
-   (code signing / notarization not enabled yet).
+1. Download `AsperaHub-macOS.zip` and unzip it.
+2. Double-click **Install Aspera Hub.command** (clears quarantine + copies to
+   Applications). Allow it under System Settings → Privacy & Security if asked.
+3. Or in Terminal from the unzipped folder:
+
+```bash
+xattr -cr "Aspera Hub.app"
+open "Aspera Hub.app"
+```
+
+### “Aspera Hub is damaged and can’t be opened”
+
+That message on Mac (especially M4 / Sequoia) is **Gatekeeper quarantine**, not
+a corrupt download. Unsigned preview builds are marked quarantined when fetched
+from the browser/GitHub. Use **Install Aspera Hub.command** or `xattr -cr` as
+above — do not move the app to the Bin.
+
+Ad-hoc codesign runs in CI (`osxSign` identity `-` + `macos-finalize-zip.mjs`).
+Developer ID notarization is not enabled yet.
 
 ## Local (Mac)
 

@@ -33,6 +33,17 @@ module.exports = {
     appBundleId: 'app.asperadock.desktop',
     // Stylized Aspera "A" only — not the full wordmark.
     icon: './assets/icon',
+    // macOS Dock / About name (executable stays asperadock).
+    extendInfo: {
+      CFBundleDisplayName: 'Aspera Hub',
+      LSApplicationCategoryType: 'public.app-category.business',
+    },
+    // Ad-hoc sign on darwin packaging (identity "-"). Notarization still TBD —
+    // Gatekeeper "damaged" on download also needs Install Aspera Hub.command /
+    // xattr -cr (see packaging/macos + docs/MACOS.md).
+    osxSign: {
+      identity: '-',
+    },
     ...(useLocalElectronZip ? { electronZipDir: './.electron-zips' } : {}),
     extraResource: [
       './assets/icon.png',

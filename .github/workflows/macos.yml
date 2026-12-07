@@ -16,7 +16,9 @@ on:
       - 'package.json'
       - 'package-lock.json'
       - 'assets/icon.icns'
+      - 'packaging/macos/**'
       - 'scripts/publish-macos.mjs'
+      - 'scripts/macos-finalize-zip.mjs'
       - 'src/macosRelease.js'
       - 'src/updatePackaging.js'
       - '.github/workflows/macos.yml'
@@ -59,11 +61,14 @@ jobs:
       - name: Build macOS zip
         run: npm run make -- --targets @electron-forge/maker-zip
 
+      - name: Ad-hoc sign + Gatekeeper installer bundle
+        run: node scripts/macos-finalize-zip.mjs
+
       - name: Upload CI artifact
         uses: actions/upload-artifact@v4
         with:
           name: AsperaHub-macOS
-          path: out/make/**/*.zip
+          path: out/make/AsperaHub-macOS.zip
           if-no-files-found: error
 
       - name: Merge macOS into existing Linux release
