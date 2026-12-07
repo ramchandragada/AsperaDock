@@ -21,7 +21,7 @@ and multi-CRM isolation — flooding support and interrupting work.
 3. That workflow builds the `.deb` and publishes via `scripts/publish-update.mjs`
 4. `publish-update` runs **`scripts/assert-release-from-master.mjs`** first
 5. **Windows / macOS preview only:** sidecar workflows may attach
-   `AsperaHubSetup.exe` / `AsperaHub-macOS.zip` and merge `files.win` /
+   `AsperaHubSetup.exe` / `AsperaHub-macOS.dmg` and merge `files.win` /
    `files.mac` into `latest.json` — they must **never** remove `files.deb`
    (see `docs/WINDOWS.md`, `docs/MACOS.md`). Linux Deploy stays the sole owner of the `.deb`.
 

@@ -8,9 +8,9 @@ preview that must never disturb `.deb` installs or `latest.json`’s `files.deb`
 | Concern | Linux (fleet) | macOS (preview) |
 |---------|---------------|-----------------|
 | CI build | `Deploy Aspera Hub` on `ubuntu-latest` | `macOS Aspera Hub` on `macos-latest` |
-| Artifact | `asperadock_*_amd64.deb` | `AsperaHub-macOS.zip` (`.app` inside) |
+| Artifact | `asperadock_*_amd64.deb` | `AsperaHub-macOS.dmg` (+ `.zip` mirror) |
 | Publish | `scripts/publish-update.mjs` owns `latest.json` | `scripts/publish-macos.mjs` **merges** `files.mac` only |
-| Maker | `@electron-forge/maker-deb` | `@electron-forge/maker-zip` (`platforms: ['darwin']`) |
+| Maker | `@electron-forge/maker-deb` | `@electron-forge/maker-zip` → finalize DMG |
 | Updater | downloads `files.deb` | downloads `files.mac` only — **never** falls back to `.deb` |
 
 ## Hard bans
@@ -25,23 +25,36 @@ preview that must never disturb `.deb` installs or `latest.json`’s `files.deb`
 
 1. Deploy builds and publishes the `.deb` + `latest.json` (Linux as today).
 2. `macOS Aspera Hub` runs via `workflow_run` when Deploy succeeds.
-3. It builds a zip, then `publish-macos.mjs` downloads existing `latest.json`,
-   adds `files.mac`, re-uploads — **refusing** if `files.deb` is missing.
+3. It builds a zip, runs `macos-finalize-zip.mjs` (ad-hoc sign + Install.app + DMG),
+   then `publish-macos.mjs` merges `files.mac` — **refusing** if `files.deb` is missing.
 4. Concurrent Windows merges use the same concurrency group and preserve
    `files.mac` / `files.win` respectively.
 
-## Install (preview)
+## Install (preview) — Apple Silicon (M1–M4)
 
-1. Download `AsperaHub-macOS.zip`.
-2. Unzip and drag **Aspera Hub** into Applications.
-3. First launch: Gatekeeper may block unsigned apps — right-click → Open
-   (code signing / notarization not enabled yet).
+**Easy path (no Terminal):**
+
+1. Download **AsperaHub-macOS.dmg**.
+2. Double-click the disk image.
+3. Double-click **Install Aspera Hub**.
+4. Aspera Hub opens from Applications — eject the disk image when done.
+
+That installer clears Gatekeeper quarantine and copies the app for you.
+
+### “Aspera Hub is damaged and can’t be opened”
+
+That message on Mac (especially M4 / Sequoia) is **Gatekeeper quarantine**, not
+a corrupt download. Double-click **Install Aspera Hub** — do **not** move the
+app to the Bin.
+
+Ad-hoc codesign runs in CI (`osxSign` identity `-` + finalize script).
+Developer ID notarization is not enabled yet (needs Apple certificate).
 
 ## Local (Mac)
 
 ```bash
 npm ci
-npm run make -- --targets @electron-forge/maker-zip
+npm run make:macos
 # After Linux release for this version exists:
 npm run publish:macos
 ```
@@ -49,6 +62,6 @@ npm run publish:macos
 ## Support posture
 
 - Primary CTA and docs remain Debian / Ubuntu / Mint.
-- macOS is preview: unsigned; Gatekeeper will warn.
+- macOS is preview: unsigned; install via double-click **Install Aspera Hub**.
 - Current CI artifact is Apple Silicon (`macos-latest` arm64). Intel Macs are a follow-up.
 - Never regress Mint/Cinnamon for macOS polish.

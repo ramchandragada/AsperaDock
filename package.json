@@ -1,7 +1,7 @@
 {
   "name": "asperadock",
   "productName": "Aspera Hub",
-  "version": "0.5.95",
+  "version": "0.5.96",
   "description": "Aspera Hub — free Linux company workspace for WhatsApp, Arattai, Google Workspace, and Zoho (Windows/macOS previews isolated)",
   "homepage": "https://asperahub.com",
   "main": ".vite/build/main.js",
@@ -14,7 +14,7 @@
     "make": "electron-forge make",
     "make:linux": "electron-forge make -- --targets @electron-forge/maker-deb",
     "make:windows": "electron-forge make -- --targets @electron-forge/maker-squirrel",
-    "make:macos": "electron-forge make -- --targets @electron-forge/maker-zip",
+    "make:macos": "electron-forge make -- --targets @electron-forge/maker-zip && node scripts/macos-finalize-zip.mjs",
     "publish": "electron-forge publish",
     "release:check": "node scripts/assert-release-from-master.mjs",
     "publish:update": "node scripts/publish-update.mjs",
