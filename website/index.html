@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Aspera Hub — free forever Linux workspace for WhatsApp, Arattai, Gmail & Zoho. Warm/cold RAM, Aspera Notes, AI Polish & summarize (BYOK), Chrome extensions, lock, tray, SHA-256 updates. Debian/Ubuntu/Mint.">
+<meta name="description" content="Aspera Hub — free forever Linux workspace for WhatsApp, Arattai, Gmail & Zoho. Warm/cold apps, Low Memory Mode for thin clients, Notes, AI Polish, Chrome extensions, smart downloads & updates. Debian/Ubuntu/Mint.">
 <meta name="author" content="Aspera Technologies">
 <meta property="og:title" content="Aspera Hub — one workspace for WhatsApp, Gmail & Zoho on Linux">
-<meta property="og:description" content="Free forever Linux workspace: warm/cold apps, isolated logins, Aspera Notes, AI Polish, extensions, lock & tray. asperahub.com">
+<meta property="og:description" content="Free forever Linux workspace: warm/cold apps, Low Memory Mode, Notes, AI Polish, extensions, smart downloads & updates. asperahub.com">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asperahub.com/">
 <meta property="og:image" content="https://asperahub.com/assets/og-1200x630.jpg">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aspera Hub — one warm workspace for Linux">
-<meta name="twitter:description" content="Free forever Linux workspace for WhatsApp, Arattai, Gmail and Zoho. Warm/cold apps, Notes, AI Polish, extensions.">
+<meta name="twitter:description" content="Free forever Linux workspace for WhatsApp, Arattai, Gmail and Zoho. Warm/cold apps, Low Memory Mode, Notes, AI, smart updates.">
 <meta name="twitter:image" content="https://asperahub.com/assets/og-1200x630.jpg">
 <meta name="theme-color" content="#f8f7ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
@@ -154,13 +154,15 @@ img{max-width:100%}
 .ib{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .ib svg{width:15px;height:15px;color:#fff}
 
-/* warm/cold cards */
-.temp{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+/* warm/cold/lean cards */
+.temp{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.temp{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.temp{grid-template-columns:1fr}}
 .tcard{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(15,23,42,.04),0 8px 24px -12px rgba(99,102,241,.12)}
 .tcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
 .tcard.warm::before{background:linear-gradient(90deg,var(--orange),#fbbf24)}
 .tcard.cold::before{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+.tcard.lean::before{background:linear-gradient(90deg,#0d9488,#2dd4bf)}
 .tcard h3{font-size:20px;margin-bottom:10px;color:var(--t1);display:flex;align-items:center;gap:11px}
 .tcard p{font-size:15px;color:var(--t2);line-height:1.7}
 .tcard b{color:var(--t1);font-weight:600}
@@ -168,7 +170,15 @@ img{max-width:100%}
 .ti svg{width:20px;height:20px;color:#fff}
 .warm .ti{background:linear-gradient(135deg,var(--orange),#fbbf24)}
 .cold .ti{background:linear-gradient(135deg,var(--blue),#60a5fa)}
+.lean .ti{background:linear-gradient(135deg,#0d9488,#2dd4bf)}
 .tcap{margin-top:16px;font-family:var(--fm);font-size:12px;color:var(--t3)}
+.recent{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+@media(max-width:900px){.recent{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.recent{grid-template-columns:1fr}}
+.rcard{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.rcard .rk{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2);margin-bottom:6px}
+.rcard p{font-size:13.5px;color:var(--t2);line-height:1.55;margin:0}
+.rcard b{color:var(--t1);font-weight:600}
 
 /* feature grid */
 .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -304,7 +314,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <noscript><style>.fade{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.70","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
+  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.91","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
   {"@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license."}},
     {"@type":"Question","name":"Which Linux distros are supported?","acceptedAnswer":{"@type":"Answer","text":"Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same .deb."}},
@@ -358,21 +368,22 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     </a>
     <div class="nav-links">
       <a href="#idea">The idea</a>
+      <a href="#recent">What’s new</a>
       <a href="#features">Shell</a>
       <a href="#messaging">Notes · AI</a>
       <a href="#tools">Tools</a>
       <a href="#apps">Apps</a>
-      <a href="#compare">Compare</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-btns">
-      <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.70/asperadock_0.5.70_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download</a>
+      <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.91/asperadock_0.5.91_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download</a>
     </div>
     <button class="hb" id="hb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob" onclick="toggleM()"><span></span><span></span><span></span></button>
   </div>
   <div class="mob" id="mob">
     <a href="#idea" onclick="closeM()">The idea</a>
+    <a href="#recent" onclick="closeM()">What’s new</a>
     <a href="#who" onclick="closeM()">Who it’s for</a>
     <a href="#features" onclick="closeM()">Shell</a>
     <a href="#messaging" onclick="closeM()">Notes · AI · Pins</a>
@@ -383,7 +394,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <a href="#compare" onclick="closeM()">Compare</a>
     <a href="#install" onclick="closeM()">Install</a>
     <a href="#faq" onclick="closeM()">FAQ</a>
-    <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.70/asperadock_0.5.70_amd64.deb" onclick="closeM()" style="color:var(--green-2);font-weight:700">Download Aspera Hub</a>
+    <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.91/asperadock_0.5.91_amd64.deb" onclick="closeM()" style="color:var(--green-2);font-weight:700">Download Aspera Hub</a>
   </div>
 </nav>
 </header>
@@ -396,13 +407,13 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="fade">
         <span class="hero-tag">Free forever · Linux desktop workspace</span>
         <h1 class="hero-h1">Aspera Hub<br><span class="grad">one warm workspace.</span></h1>
-        <p class="hero-sub">Run your <b>WhatsApp, Arattai, Gmail and Zoho</b> apps together in a single Linux window. Daily apps stay <b>warm</b> for instant switching — the rest go <b>cold</b> so they don't quietly hold memory. <b>Aspera Notes</b>, <b>AI Polish</b>, and Chrome extensions are built in. Hub does <b>not</b> forward messages between apps, and Hub pins are for <b>Arattai</b> only.</p>
+        <p class="hero-sub"><b>Aspera Hub</b> is a single Linux window for the apps your office already uses — <b>WhatsApp, Arattai, Gmail, and Zoho</b>. Keep today’s apps <b>warm</b> for instant switching; the rest stay <b>cold</b>. Notes, AI Polish, Chrome extensions, smart downloads, and Low Memory Mode for thin clients are built in.</p>
         <div class="hero-ctas">
-          <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.70/asperadock_0.5.70_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb for Linux</a>
+          <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.91/asperadock_0.5.91_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb for Linux</a>
           <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
         </div>
         <div class="stats">
-          <div><span class="grad" data-version>v0.5.70</span><span>Latest</span></div>
+          <div><span class="grad" data-version>v0.5.91</span><span>Latest</span></div>
           <div><span class="grad">Free</span><span>Forever · MIT</span></div>
           <div><span class="grad">MIT</span><span>Open source</span></div>
           <div><span class="grad">.deb</span><span>Debian · Ubuntu · Mint</span></div>
@@ -470,7 +481,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="toc fade">
       <a href="#who">Who it’s for</a>
-      <a href="#idea">Warm &amp; cold</a>
+      <a href="#idea">Warm · cold · lean</a>
+      <a href="#recent">What’s new</a>
       <a href="#features">Desktop shell</a>
       <a href="#messaging">Notes · AI</a>
       <a href="#tools">Everyday tools</a>
@@ -489,7 +501,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="sec-head fade">
       <h2 class="sh">Warm where it counts. <span class="grad">Cold everywhere else.</span></h2>
-      <p class="sh-sub">A browser keeps every tab alive or discards them without asking; a big suite keeps everything running. Aspera Hub does neither — you decide what stays hot.</p>
+      <p class="sh-sub">A browser keeps every tab alive or discards them without asking; a big suite keeps everything running. Aspera Hub does neither — you decide what stays hot, and Low Memory Mode keeps thin clients usable.</p>
     </div>
     <div class="temp">
       <div class="tcard warm fade">
@@ -502,6 +514,27 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <p>Everything else loads only when you click it, and can <b>hibernate</b> after about <b>45 minutes</b> idle (configurable) — so the apps you rarely open aren't quietly holding memory.</p>
         <p class="tcap">Sensible on a ~16&nbsp;GB laptop</p>
       </div>
+      <div class="tcard lean fade">
+        <h3><span class="ti"><svg><use href="#g-bolt"/></svg></span> Low Memory Mode</h3>
+        <p>Optional lean mode for <b>8&nbsp;GB thin clients</b> (HP t640, Cutefish, Mint XFCE). Cuts warm apps, throttles idle tabs, and pauses messengers when Hub is unused — so CPU doesn’t sit near 90% in the background.</p>
+        <p class="tcap">RAM + CPU · Softens startup &amp; tab-switch spikes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECENT -->
+<section class="sec" id="recent" style="padding-top:40px">
+  <div class="container">
+    <div class="sec-head fade">
+      <h2 class="sh">What’s new in recent builds</h2>
+      <p class="sh-sub">Shipped for office fleets — downloads, links, mute, thin-client CPU, and updates that jump straight to latest.</p>
+    </div>
+    <div class="recent">
+      <div class="rcard fade"><div class="rk">Downloads</div><p>Re-downloading the same file asks <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for quick open and drag-out.</p></div>
+      <div class="rcard fade"><div class="rk">Links</div><p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember your preference.</p></div>
+      <div class="rcard fade"><div class="rk">Thin clients</div><p><b>Low Memory Mode</b> reduces CPU when Hub is idle or unfocused — WhatsApp/Arattai pause instead of burning the machine.</p></div>
+      <div class="rcard fade"><div class="rk">Updates</div><p>Progress shows <b>% · MB</b>, stalled downloads <b>resume</b>, and Hub jumps to <b>absolute latest</b> — no stepping through mid-versions.</p></div>
     </div>
   </div>
 </section>
@@ -516,12 +549,12 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="who">
       <div class="who-card fade"><div class="num">01 · Daily drivers</div><h3>Messaging + mail all day</h3><p>Keep WhatsApp, Arattai, and Gmail <b>warm</b> so switching is instant. Park Zoho CRM or Books <b>cold</b> until you need them — they stop quietly eating RAM.</p></div>
       <div class="who-card fade"><div class="num">02 · Multi-account</div><h3>Separate logins, one Hub</h3><p>Named <b>profiles</b> isolate sessions. Run personal and work WhatsApp, or several Gmail accounts, side by side — cookies never bleed between them.</p></div>
-      <div class="who-card fade"><div class="num">03 · Linux fleets</div><h3>Mint, Ubuntu, Debian</h3><p>Packaged as a <b>.deb</b> for amd64. Tuned for Linux Mint Cinnamon and XFCE company fleets — tray, notifications, and panel icons that behave.</p></div>
+      <div class="who-card fade"><div class="num">03 · Linux fleets</div><h3>Mint, Ubuntu, Debian</h3><p>Packaged as a <b>.deb</b> for amd64. Tuned for Linux Mint Cinnamon / XFCE and thin clients (HP t640, Cutefish) — tray, notifications, and Low Memory Mode that behave.</p></div>
     </div>
     <div class="flow">
       <div class="flow-step fade"><div class="n">1</div><h3>Install once</h3><p>Download the <b>.deb</b>, install, launch <b>Aspera Hub</b> from your app menu. Electron is bundled — you never manage Chromium yourself.</p></div>
       <div class="flow-step fade"><div class="n">2</div><h3>Add your catalog apps</h3><p>WhatsApp, Arattai, Gmail, Zoho Mail, CRM, Books, WorkDrive, Zoho One. Flame-mark the handful you live in. Cap: <b>10 apps</b> in the dock.</p></div>
-      <div class="flow-step fade"><div class="n">3</div><h3>Work lighter</h3><p>Unread badges, tray, mute, focus, lock, <b>Notes</b>, <b>AI Polish</b>, Chrome extensions — without five browser windows open forever. No cross-app Forward. No WhatsApp Hub pins.</p></div>
+      <div class="flow-step fade"><div class="n">3</div><h3>Work lighter</h3><p>Unread badges, tray, mute that sticks, focus, lock, <b>Notes</b>, <b>AI Polish</b>, Chrome extensions, and lean mode for 8&nbsp;GB PCs — without five browser windows forever.</p></div>
     </div>
   </div>
 </section>
@@ -535,14 +568,16 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     </div>
     <div class="fgrid">
       <div class="feat fade"><div class="fi"><svg><use href="#g-id"/></svg></div><h3>Separate logins</h3><p>Named profiles keep sessions isolated, so several <b>WhatsApp</b> or <b>Gmail</b> accounts never share cookies. Zoho Mail is isolated the same way.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bell"/></svg></div><h3>Notification center</h3><p>Per-app unread counts, a global bell, and a notification center — mark all read, clear, or jump back to the chat. Inline <b>quick reply</b> works on Arattai. On WhatsApp it stays off while Safe Mode is on (the default).</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-focus"/></svg></div><h3>Focus &amp; mute</h3><p>Silence notifications or clear every badge with a shortcut when you need to concentrate.</p></div>
+      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bell"/></svg></div><h3>Notification center</h3><p>Per-app unread counts (with real app names), a global bell, and a notification center — mark all read, clear, or jump back to the chat. Inline <b>quick reply</b> works on Arattai. On WhatsApp it stays off while Safe Mode is on (the default).</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-focus"/></svg></div><h3>Focus &amp; mute</h3><p>Silence notifications or clear every badge with a shortcut. Mute stays honored even on WhatsApp with Safe Mode on — notifications don’t keep popping through.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-bolt"/></svg></div><h3>Jump anywhere</h3><p>Switch apps with <code>Ctrl+1…9</code>, quick-search chats with <code>Ctrl+/</code>, find in page with <code>Ctrl+F</code>, Google the web with <code>Ctrl+E</code>.</p></div>
       <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-shield"/></svg></div><h3>Password lock</h3><p>Lock the whole workspace behind a password (toolbar button or <code>Ctrl+Shift+L</code>), and auto-lock when your <b>screen locks or your PC sleeps</b>.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-dl"/></svg></div><h3>Downloads &amp; tray</h3><p>Pick a downloads folder, open files when they finish, keep Hub in the tray or close-to-tray. Copy the current page link from the toolbar.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-dl"/></svg></div><h3>Smart downloads</h3><p>Pick a downloads folder. Re-save the same name → <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for open and drag-out. Tray / close-to-tray included.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Link choices</h3><p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember Hub-tab, external, ask, or block per app.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-palette"/></svg></div><h3>Themes</h3><p>System, light, dark, darkest, glossy or mint — plus density and icon size so the shell matches your desktop.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-refresh"/></svg></div><h3>Safe auto-update</h3><p>Updates come from GitHub Releases and are verified with <b>SHA-256</b> before they're applied. Check from the toolbar or the menu.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-refresh"/></svg></div><h3>Safe auto-update</h3><p>GitHub Releases, <b>SHA-256</b> verified. Shows download <b>% · MB</b>, resumes stalled transfers, and always jumps to <b>absolute latest</b> — no mid-version chain.</p></div>
       <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-keys"/></svg></div><h3>Keyboard-driven</h3><p>Reorder tabs, reload, print, toggle focus, hibernate, or lock — all from the keyboard. Most shortcuts remap in the <b>Shortcuts</b> panel (Hub menu). <code>Ctrl+R</code> is reserved.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-snow"/></svg></div><h3>Low Memory Mode</h3><p>Optional lean mode for 8&nbsp;GB / thin-client PCs. Throttles idle tabs and pauses messengers when Hub isn’t focused — CPU drops instead of hovering near full load.</p></div>
     </div>
   </div>
 </section>
@@ -607,7 +642,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-users"/></svg></div><h3>Zoho CRM lookup</h3><p>Optional. Select a name or keyword, right-click → look up matching <b>Deals</b> (stage, amount, account). Turn on in Settings → Integrations. Office fleets can pull secrets from a <b>Fleet API</b> so staff never paste Client ID/Secret onto each PC.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-file"/></svg></div><h3>PDF preview</h3><p>Open PDFs in Hub’s viewer instead of bouncing to a separate app. From Aspera AI you can also <b>upload a PDF</b> and summarize it.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Copy link &amp; history</h3><p>Copy the current page URL from the toolbar. Back / forward / reload work like a browser. Print the page with <code>Ctrl+P</code>.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-grid"/></svg></div><h3>Links as Hub tabs</h3><p>Outbound links open as a real app-bar tab (never a blank popup). Zoho CRM / One / Books tabs can share one login so Sales and Leads stay side by side.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-grid"/></svg></div><h3>Links your way</h3><p>Outbound links can open as a Hub tab or in your system browser — choose from Settings or the right-click menu. Zoho CRM / One / Books / WorkDrive tabs can share one login so Sales and files stay side by side.</p></div>
     </div>
   </div>
 </section>
@@ -706,8 +741,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         </thead>
         <tbody>
           <tr><th scope="row">Warm / cold RAM control</th><td class="yes">Yes — default 5 warm, up to 7</td><td class="no">Discards tabs unpredictably — you don’t choose which</td><td class="partial">Often loads everything</td></tr>
+          <tr><th scope="row">Low Memory Mode (thin clients)</th><td class="yes">Cuts RAM + idle CPU</td><td class="no">No</td><td class="partial">Rare</td></tr>
           <tr><th scope="row">Isolated multi-login</th><td class="yes">Named profiles</td><td class="partial">Browser profiles (clunky)</td><td class="yes">Usually yes</td></tr>
           <tr><th scope="row">Desktop shell (tray, mute, lock)</th><td class="yes">Built in</td><td class="no">Limited</td><td class="yes">Varies</td></tr>
+          <tr><th scope="row">Link open choices</th><td class="yes">Hub tab or default browser</td><td class="partial">Browser only</td><td class="partial">Varies</td></tr>
+          <tr><th scope="row">Download replace prompt</th><td class="yes">Replace / Keep both / Cancel</td><td class="partial">Browser dialogs</td><td class="partial">Varies</td></tr>
           <tr><th scope="row">Hub pins</th><td class="yes">Arattai only (not WhatsApp)</td><td class="no">No</td><td class="no">Rare</td></tr>
           <tr><th scope="row">Cross-app Forward</th><td class="no">Not available</td><td class="no">No</td><td class="no">Rare</td></tr>
           <tr><th scope="row">Aspera Notes</th><td class="yes">Copy pad — Hub never sends</td><td class="no">Separate apps</td><td class="partial">Varies</td></tr>
@@ -716,7 +754,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
           <tr><th scope="row">Price</th><td class="yes">Free forever · MIT</td><td class="yes">Free browser</td><td class="partial">Often freemium / paid</td></tr>
           <tr><th scope="row">Cloud account required</th><td class="yes">None</td><td class="yes">None</td><td class="partial">Sometimes</td></tr>
           <tr><th scope="row">Linux-first packaging</th><td class="yes">.deb · Mint/Ubuntu/Debian</td><td class="yes">—</td><td class="partial">Mixed</td></tr>
-          <tr><th scope="row">Verified auto-update</th><td class="yes">SHA-256 from GitHub</td><td class="partial">OS / browser</td><td class="partial">Varies</td></tr>
+          <tr><th scope="row">Verified auto-update</th><td class="yes">SHA-256 · resume · jump to latest</td><td class="partial">OS / browser</td><td class="partial">Varies</td></tr>
         </tbody>
       </table>
     </div>
@@ -749,14 +787,14 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="term fade">
         <div class="term-hd"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">bash</span><button class="copy" id="copyBtn" type="button">📋 Copy</button></div>
 <pre id="cmd"><span class="c"># Recommended — or just double-click the downloaded .deb</span>
-<span class="g">sudo apt install</span> ./asperadock_<span class="v" id="deb-ver">0.5.70</span>_amd64.deb
+<span class="g">sudo apt install</span> ./asperadock_<span class="v" id="deb-ver">0.5.91</span>_amd64.deb
 
 <span class="c"># Alternative if apt install of a local file is unavailable</span>
 <span class="g">sudo dpkg -i</span> asperadock_*_amd64.deb
 <span class="g">sudo apt-get install -f</span></pre>
       </div>
       <p class="note fade">The package is named <b>asperadock</b> (kept stable so your logins survive updates) — the launcher and About screen show <b>Aspera Hub</b>. After that, updates arrive in-app from GitHub Releases.</p>
-      <div class="fade" style="text-align:center;margin-top:24px"><a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.70/asperadock_0.5.70_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download the latest .deb</a></div>
+      <div class="fade" style="text-align:center;margin-top:24px"><a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.91/asperadock_0.5.91_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download the latest .deb</a></div>
     </div>
   </div>
 </section>
@@ -768,7 +806,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="faq">
       <details class="fade" open><summary>Is it really free?</summary><div class="ans">Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license. 100% free for life.</div></details>
       <details class="fade"><summary>Which Linux distros are supported?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
-      <details class="fade"><summary>How is it different from Rambox or a browser?</summary><div class="ans">You choose which apps stay warm. Browsers may discard background tabs without asking; heavy suites often keep everything loaded. Hub also gives you badges, a notification center, tray, mute, focus, lock, downloads, Notes, Chrome extensions, Google web search, and isolated logins — free and Linux-first. It does not forward chats between WhatsApp and Arattai.</div></details>
+      <details class="fade"><summary>How is it different from Rambox or a browser?</summary><div class="ans">You choose which apps stay warm. Browsers may discard background tabs without asking; heavy suites often keep everything loaded. Hub also gives you badges, a notification center, tray, mute that sticks, focus, lock, smart downloads, link open choices, Notes, Chrome extensions, Google web search, Low Memory Mode, and isolated logins — free and Linux-first. It does not forward chats between WhatsApp and Arattai.</div></details>
+      <details class="fade"><summary>What is Low Memory Mode?</summary><div class="ans">An optional setting for low-RAM / thin-client PCs (about 8&nbsp;GB, HP t640, Cutefish, Mint XFCE). It reduces warm apps, turns GPU off, throttles idle tabs, and pauses messengers when Hub is unfocused — so CPU does not sit near full load while you use other apps. Leave it off on faster 16&nbsp;GB machines for snappier switching.</div></details>
+      <details class="fade"><summary>Can I open a link in Chrome instead of Hub?</summary><div class="ans">Yes. Right-click any link → <b>Open in default browser</b>, or set link handling in Settings (Hub tab, external browser, ask, or block). <b>Open in Hub tab</b> is always available too.</div></details>
+      <details class="fade"><summary>What happens if I download the same file twice?</summary><div class="ans">Hub asks <b>Replace / Keep both / Cancel</b> instead of silently creating <code>(1)</code> / <code>(2)</code> copies. Keep both still uses the safe numbered filename when you want it.</div></details>
+      <details class="fade"><summary>If I’m several versions behind, do I install each one?</summary><div class="ans"><b>No.</b> Hub jumps straight to absolute latest, shows download progress, and resumes if the connection drops. You should not have to install mid-versions one by one.</div></details>
       <details class="fade"><summary>Where do my logins live?</summary><div class="ans">On your machine under <code class="mono" style="font-size:12px;background:#eef0ff;padding:2px 6px;border-radius:4px">~/.config/Aspera Dock</code>. Clearing a session in Hub signs that app out locally. There is no Hub cloud account. Crash reports go to Sentry by default — set Settings → Error reporting to <b>Local only</b> to keep them on this PC.</div></details>
       <details class="fade"><summary>How many apps can stay warm?</summary><div class="ans">By default <b>5</b> warm apps stay fully loaded. You can raise the cap to <b>7</b> in Settings. Everything else loads on click and can hibernate after about <b>45 minutes</b> idle. Max <b>10</b> apps in the dock.</div></details>
       <details class="fade"><summary>Does Aspera AI cost money?</summary><div class="ans">Hub never charges. AI is optional and <b>bring-your-own-key</b> (Gemini, Sarvam, Grok, DeepSeek, SambaNova, OpenRouter, or Anthropic). Many providers offer free tiers. Keys stay on your machine. Polish and summarize never auto-send — you insert or paste, then send yourself.</div></details>
@@ -790,6 +832,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <li>Notes is a copy pad — you paste yourself; Hub never sends from Notes.</li>
         <li>Chrome extensions come from the Chrome Web Store into Hub guest apps.</li>
         <li>Hardware acceleration is <b>off</b> on Linux so Hub starts reliably on Mint.</li>
+        <li>Low Memory Mode is optional — leave it off on fast 16&nbsp;GB desks if you want every warm app at full speed.</li>
       </ul>
     </div>
   </div>
@@ -800,12 +843,12 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="cta fade">
       <h2>Get <span class="grad">Aspera Hub</span></h2>
-      <p>One warm workspace for WhatsApp, Arattai, Gmail and Zoho — free, for Linux.</p>
+      <p>One Linux window for WhatsApp, Arattai, Gmail and Zoho — warm where it counts, lean on thin clients, free forever.</p>
       <div class="hero-ctas">
-        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.70/asperadock_0.5.70_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb for Linux</a>
+        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.91/asperadock_0.5.91_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb for Linux</a>
         <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
       </div>
-      <p class="fine"><span data-version>v0.5.70</span> · Debian / Ubuntu / Mint · amd64 · MIT licensed</p>
+      <p class="fine"><span data-version>v0.5.91</span> · Debian / Ubuntu / Mint · amd64 · MIT licensed</p>
     </div>
   </div>
 </section>
@@ -833,7 +876,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       </div>
       <div class="foot-col">
         <h5>Download</h5>
-        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.70/asperadock_0.5.70_amd64.deb">Latest .deb</a>
+        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.91/asperadock_0.5.91_amd64.deb">Latest .deb</a>
         <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All releases</a>
         <a href="#install">Install guide</a>
       </div>
@@ -853,7 +896,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 </footer>
 
 <script>
-var HUB_VERSION='0.5.70';
+var HUB_VERSION='0.5.91';
 function copyText(text, btn, label){
   function ok(){btn.textContent='✓ Copied';setTimeout(function(){btn.textContent=label;},1600);}
   function fail(){btn.textContent='Copy failed';setTimeout(function(){btn.textContent=label;},1600);}
