@@ -1,5 +1,7 @@
 Aspera Hub for macOS (Apple Silicon — M1 / M2 / M3 / M4)
 ========================================================
+Disk image filename includes the version (AsperaHub-macOS-<version>.dmg).
+
 
 Install (no Terminal):
 
