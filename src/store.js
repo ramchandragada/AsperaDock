@@ -43,12 +43,19 @@ export const DEFAULTS = {
   // Top-bar presentation
   appsPosition: 'top',
   hideAppLabels: false,
-  density: 'normal', // compact | normal | large | huge — spacing / tile width only
-  appIconSize: 'normal', // small | normal | large | huge
-  theme: 'system', // system | light | dark | darkest | glossy | mint
+  density: 'compact', // compact | normal | large | huge — spacing / tile width only
+  appIconSize: 'small', // small | normal | large | huge
+  theme: 'light', // system | light | dark | darkest | glossy | mint
   autoHideMenuBar: true,
   /** Let the app bar grow to a second row instead of scrolling. */
   wrapAppTabs: true,
+  /**
+   * First-install sizing flags — skip older migrations that forced normal/large
+   * so new PCs keep light + ultra-compact + small icons.
+   */
+  displaySizingV1: true,
+  displaySizingV2: true,
+  displaySizingV3: true,
 
   // Behaviour
   focusMode: false,
@@ -214,7 +221,7 @@ export const DEFAULTS = {
   // Defaults for apps (spell/hibernate can still be per-app via Edit)
   // block | external | hub-tab | ask — see src/linkHandling.js
   // ONE Hub-wide rule for every app (never a floating popup).
-  linkHandling: 'hub-tab',
+  linkHandling: 'ask',
   spellChecker: ['en-US'],
   /** Hibernate idle background apps (keepWarm apps like WhatsApp are skipped). */
   hibernateMinutes: 45,

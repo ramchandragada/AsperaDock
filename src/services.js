@@ -215,7 +215,7 @@ export const INTERNAL_HOSTS = [
 ];
 
 export function getChromeMetrics(settings) {
-  const iconSize = settings.appIconSize || 'normal';
+  const iconSize = settings.appIconSize || 'small';
   const topBySize = {
     small: TOP_APP_BAR_SMALL,
     normal: TOP_APP_BAR_NORMAL,

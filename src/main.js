@@ -2218,7 +2218,7 @@ function openInternalLinkAsHubTab(sourceService, url) {
 
 /** Effective link-handling mode — same Hub-wide rule for every app. */
 function effectiveLinkHandling(_service) {
-  return resolveLinkHandling(null, settings.linkHandling || 'hub-tab');
+  return resolveLinkHandling(null, settings.linkHandling || 'ask');
 }
 
 /** Live service record (config/logo may change after the view was created). */
@@ -11016,7 +11016,7 @@ function attachGuestContextMenu(webContents) {
       template.push({
         label: 'Lookup in Zoho CRM',
         click: () => {
-          const theme = String(settings.theme || 'system');
+          const theme = String(settings.theme || 'light');
           const dark =
             theme === 'dark' ||
             theme === 'darkest' ||
@@ -11030,7 +11030,7 @@ function attachGuestContextMenu(webContents) {
     };
     const pushPolishItems = () => {
       if (!canPolish) return;
-      const theme = String(settings.theme || 'system');
+      const theme = String(settings.theme || 'light');
       const dark =
         theme === 'dark' ||
         theme === 'darkest' ||
@@ -15132,7 +15132,7 @@ dockHandle('dock:save-settings', (_e, patch) => {
     next.lockPasswordHash = '';
   }
   if (next.linkHandling != null) {
-    next.linkHandling = normalizeLinkHandling(next.linkHandling, 'hub-tab');
+    next.linkHandling = normalizeLinkHandling(next.linkHandling, 'ask');
   }
   if (next.updateChannel != null && next.updateChannel !== 'stable') {
     // Beta feed is unpublished on GitHub — keep custom mirrors via updateFeedUrl.

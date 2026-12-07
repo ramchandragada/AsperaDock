@@ -283,12 +283,12 @@ function applyChromeClasses() {
   document.body.classList.add('layout-top');
   document.body.classList.remove('layout-left', 'layout-right');
   for (const size of ['compact', 'normal', 'large', 'huge']) {
-    document.body.classList.toggle(`density-${size}`, (s.density || 'normal') === size);
+    document.body.classList.toggle(`density-${size}`, (s.density || 'compact') === size);
   }
   for (const size of ['small', 'normal', 'large', 'huge']) {
     document.body.classList.toggle(
       `icon-size-${size}`,
-      (s.appIconSize || 'normal') === size,
+      (s.appIconSize || 'small') === size,
     );
   }
   document.body.classList.toggle('hide-labels', !!s.hideAppLabels);
@@ -1236,9 +1236,9 @@ function fillSettingsForm() {
     else el.value = value ?? '';
   };
 
-  set('set-theme', s.theme || 'system');
-  set('set-density', s.density || 'normal');
-  set('set-app-icon-size', s.appIconSize || 'normal');
+  set('set-theme', s.theme || 'light');
+  set('set-density', s.density || 'compact');
+  set('set-app-icon-size', s.appIconSize || 'small');
   set('set-hide-labels', s.hideAppLabels);
   set('set-wrap-tabs', s.wrapAppTabs !== false);
   set('set-auto-hide-menu', s.autoHideMenuBar !== false);
@@ -1309,7 +1309,7 @@ function fillSettingsForm() {
   set('set-hw-accel', s.hardwareAcceleration === true);
   set('set-hidpi', s.hiDpiSupport !== false);
   set('set-media-keys', s.mediaKeys !== false);
-  set('set-links', s.linkHandling || 'hub-tab');
+  set('set-links', s.linkHandling || 'ask');
   set(
     'set-spell',
     Array.isArray(s.spellChecker) ? s.spellChecker[0] : s.spellChecker || 'en-US',
