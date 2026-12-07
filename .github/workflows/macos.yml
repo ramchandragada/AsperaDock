@@ -28,9 +28,10 @@ on:
   workflow_dispatch:
 
 concurrency:
-  # Serialize with Windows sidecar publishes so latest.json merges do not clobber.
-  group: sidecar-release-assets
-  cancel-in-progress: false
+  # PR builds must not block release sidecars (same pattern as windows.yml).
+  # Release merges share sidecar-release-assets with Windows so latest.json is safe.
+  group: ${{ github.event_name == 'pull_request' && format('macos-pr-{0}', github.event.pull_request.number) || 'sidecar-release-assets' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write
