@@ -26,8 +26,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: windows-asperadock-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # PR builds can cancel; release merges share a group with macOS so latest.json is safe.
+  group: ${{ github.event_name == 'pull_request' && format('windows-pr-{0}', github.event.pull_request.number) || 'sidecar-release-assets' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: write

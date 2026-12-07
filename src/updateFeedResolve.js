@@ -82,6 +82,11 @@ export function synthesizeManifestFromGithubRelease(release) {
       (lower.endsWith('.exe') && lower.includes('setup'))
     ) {
       files.win = meta;
+    } else if (
+      lower === 'asperahub-macos.zip' ||
+      (lower.endsWith('.zip') && lower.includes('macos'))
+    ) {
+      files.mac = meta;
     }
   }
 

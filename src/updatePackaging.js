@@ -1,7 +1,7 @@
 /**
  * Pure packaging / update-artifact selection (no Electron — unit-testable).
  *
- * Linux fleet rule: win32 must never download a .deb/.rpm/.AppImage.
+ * Linux fleet rule: win32 / darwin must never download a .deb/.rpm/.AppImage.
  * Linux installs keep preferring appimage → deb → rpm exactly as before.
  */
 
@@ -11,8 +11,10 @@
  *   platform?: string,
  *   execPath?: string,
  *   env?: Record<string, string|undefined>,
+ *   hasDpkg?: boolean,
+ *   hasRpm?: boolean,
  * }} [opts]
- * @returns {'dev'|'appimage'|'deb'|'rpm'|'win'|'unknown'}
+ * @returns {'dev'|'appimage'|'deb'|'rpm'|'win'|'mac'|'unknown'}
  */
 export function detectPackagingKind(opts = {}) {
   const platform = opts.platform ?? process.platform;
@@ -22,6 +24,9 @@ export function detectPackagingKind(opts = {}) {
 
   if (platform === 'win32') {
     return isPackaged ? 'win' : 'dev';
+  }
+  if (platform === 'darwin') {
+    return isPackaged ? 'mac' : 'dev';
   }
 
   if (!isPackaged) return 'dev';
@@ -51,12 +56,17 @@ export function pickUpdateArtifact(manifest, opts = {}) {
     opts.packagingKind ||
     detectPackagingKind({
       platform,
-      isPackaged: platform === 'win32' ? true : undefined,
+      isPackaged:
+        platform === 'win32' || platform === 'darwin' ? true : undefined,
     });
 
-  // Hard isolation: Windows never falls through to Linux packages.
+  // Hard isolation: Windows / macOS never fall through to Linux packages.
   if (platform === 'win32' || kind === 'win') {
     if (files.win) return { kind: 'win', ...files.win };
+    return null;
+  }
+  if (platform === 'darwin' || kind === 'mac') {
+    if (files.mac) return { kind: 'mac', ...files.mac };
     return null;
   }
 

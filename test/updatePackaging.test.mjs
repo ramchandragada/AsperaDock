@@ -8,6 +8,7 @@ import {
 const files = {
   deb: { url: 'https://example/a.deb', sha256: 'd'.repeat(64), size: 10 },
   win: { url: 'https://example/AsperaHubSetup.exe', sha256: 'w'.repeat(64), size: 20 },
+  mac: { url: 'https://example/AsperaHub-macOS.zip', sha256: 'm'.repeat(64), size: 40 },
   appimage: { url: 'https://example/a.AppImage', sha256: 'a'.repeat(64), size: 30 },
 };
 
@@ -51,7 +52,31 @@ test('windows never falls back to linux packages', () => {
   assert.equal(picked.url, files.win.url);
 });
 
-test('linux deb pick unchanged when win also present', () => {
+test('macos packaged is mac and never falls back to linux', () => {
+  assert.equal(
+    detectPackagingKind({
+      isPackaged: true,
+      platform: 'darwin',
+      execPath: '/Applications/Aspera Hub.app/Contents/MacOS/asperadock',
+    }),
+    'mac',
+  );
+  assert.equal(
+    pickUpdateArtifact(
+      { files: { deb: files.deb, win: files.win } },
+      { platform: 'darwin', packagingKind: 'mac' },
+    ),
+    null,
+  );
+  const picked = pickUpdateArtifact(
+    { files },
+    { platform: 'darwin', packagingKind: 'mac' },
+  );
+  assert.equal(picked.kind, 'mac');
+  assert.equal(picked.url, files.mac.url);
+});
+
+test('linux deb pick unchanged when win/mac also present', () => {
   const picked = pickUpdateArtifact(
     { files },
     { platform: 'linux', packagingKind: 'deb' },

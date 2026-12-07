@@ -100,6 +100,11 @@ module.exports = {
         noMsi: true,
       },
     },
+    {
+      // macOS preview — never run from Linux Deploy. See docs/MACOS.md.
+      name: '@electron-forge/maker-zip',
+      platforms: ['darwin'],
+    },
   ],
   plugins: [
     {

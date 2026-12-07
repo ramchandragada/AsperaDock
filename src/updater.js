@@ -8,12 +8,13 @@
  * How it works:
  *  - Fetches a small JSON manifest (latest.json) from updateFeedUrl.
  *  - Compares versions (semver-ish) against app.getVersion().
- *  - Downloads the matching artifact for this install type (AppImage / deb / rpm / win),
+ *  - Downloads the matching artifact for this install type (AppImage / deb / rpm / win / mac),
  *    verifies SHA-256, then installs:
  *      AppImage → overwrite in place + relaunch (fully seamless)
  *      deb/rpm  → systemd-run + pkexec (or xdg-open .deb) + relaunch
  *                 (never pkexec as a direct Electron child — NO_NEW_PRIVS)
  *      win      → open AsperaHubSetup.exe (Windows preview; Linux .deb untouched)
+ *      mac      → open AsperaHub-macOS.zip (macOS preview; Linux .deb untouched)
  *      dev/zip  → notify + reveal file (manual)
  *
  * Manifest shape (host anywhere static):
@@ -25,7 +26,8 @@
  *   "files": {
  *     "appimage": { "url": "https://.../AsperaDock-0.2.0.AppImage", "sha256": "…", "size": 123 },
  *     "deb":      { "url": "https://.../asperadock_0.2.0_amd64.deb",  "sha256": "…", "size": 123 },
- *     "win":      { "url": "https://.../AsperaHubSetup.exe", "sha256": "…", "size": 123 }
+ *     "win":      { "url": "https://.../AsperaHubSetup.exe", "sha256": "…", "size": 123 },
+ *     "mac":      { "url": "https://.../AsperaHub-macOS.zip", "sha256": "…", "size": 123 }
  *   }
  * }
  */
@@ -181,7 +183,7 @@ function feedUrl() {
  * Pure feed URL resolver — see updateFeedResolve.js (re-exported).
  */
 
-/** appimage | deb | rpm | win | dev | unknown */
+/** appimage | deb | rpm | win | mac | dev | unknown */
 export function detectPackaging() {
   return detectPackagingKind({
     isPackaged: app.isPackaged,
@@ -1365,10 +1367,10 @@ export async function installUpdate({ silentOnFail = false } = {}) {
       return { ok: true };
     }
 
-    if (kind === 'win') {
-      // Squirrel Setup.exe replaces the app; quit so files are not locked.
+    if (kind === 'win' || kind === 'mac') {
+      // Preview installers: open artifact; quit so files are not locked.
       await shell.openPath(downloadedPath);
-      broadcast('manual-install', { path: downloadedPath, kind: 'win' });
+      broadcast('manual-install', { path: downloadedPath, kind });
       clearConsumedUpdateArtifact(downloadedPath);
       pendingUpdate = null;
       setTimeout(() => {
@@ -1390,15 +1392,17 @@ export async function installUpdate({ silentOnFail = false } = {}) {
     broadcast('error', { message });
     reportError('update-install', { message });
     if (!silentOnFail) {
-      const linuxHint =
+      const installHint =
         process.platform === 'linux'
           ? `Fix (terminal):\nsudo dpkg -i "${stagedPath || downloadedPath}"\n\nThen reopen Aspera Hub.`
-          : `Open AsperaHubSetup.exe from the updates folder, then reopen Aspera Hub.\n\n${stagedPath || downloadedPath}`;
+          : process.platform === 'darwin'
+            ? `Open AsperaHub-macOS.zip, drag Aspera Hub into Applications, then reopen.\n\n${stagedPath || downloadedPath}`
+            : `Open AsperaHubSetup.exe from the updates folder, then reopen Aspera Hub.\n\n${stagedPath || downloadedPath}`;
       const r = await showUpdateBox({
         type: 'error',
         title: 'Update failed to install',
         message: 'Aspera Hub could not install the update automatically.',
-        detail: `${message}\n\n${linuxHint}`,
+        detail: `${message}\n\n${installHint}`,
         buttons: ['Open folder', 'OK'],
         defaultId: 0,
       });

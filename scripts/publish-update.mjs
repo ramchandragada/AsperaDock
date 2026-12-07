@@ -17,9 +17,10 @@
  * Publish flow (avoids update 404 races):
  *   assert on master → draft release → upload .deb → upload latest.json → verify → publish
  *
- * Linux-only artifact owner. Windows Setup.exe is attached later by
- * scripts/publish-windows.mjs (merge-safe; never strips files.deb).
- * See docs/RELEASE-LINE.md and docs/WINDOWS.md.
+ * Linux-only artifact owner. Windows / macOS previews attach later via
+ * scripts/publish-windows.mjs and scripts/publish-macos.mjs
+ * (merge-safe; never strips files.deb).
+ * See docs/RELEASE-LINE.md, docs/WINDOWS.md, docs/MACOS.md.
  */
 
 import fs from 'node:fs';
@@ -295,7 +296,9 @@ const body = [
   '',
   '## Install',
   '- **Debian / Ubuntu / Mint (fleet):** download the `.deb` and install (or let Aspera Hub auto-update).',
-  '- **Windows (preview):** `AsperaHubSetup.exe` when attached by the Windows workflow — Linux `.deb` remains the primary release.',
+  '- **Windows (preview):** `AsperaHubSetup.exe` when attached by the Windows workflow.',
+  '- **macOS (preview):** `AsperaHub-macOS.zip` when attached by the macOS workflow.',
+  '- Linux `.deb` remains the primary / fleet release.',
   '',
   '_Electron runtime is bundled — users never update Electron separately._',
 ].join('\n');

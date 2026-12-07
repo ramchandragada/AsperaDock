@@ -162,37 +162,109 @@ if (dl.status !== 0) {
 }
 
 const existingPath = path.join(publishDir, 'latest.json');
-const existing = JSON.parse(fs.readFileSync(existingPath, 'utf8'));
+function loadLatest() {
+  return JSON.parse(fs.readFileSync(existingPath, 'utf8'));
+}
+
+let preservedMac = null;
 let merged;
-try {
-  merged = mergeWindowsIntoLatestManifest(existing, winMeta, {
-    version,
-    pub_date: new Date().toISOString(),
+for (let attempt = 1; attempt <= 6; attempt += 1) {
+  if (attempt > 1) {
+    const dlAgain = ghPipe([
+      'release',
+      'download',
+      tag,
+      '--repo',
+      GITHUB_SLUG,
+      '--pattern',
+      'latest.json',
+      '--dir',
+      publishDir,
+      '--clobber',
+    ]);
+    if (dlAgain.status !== 0) {
+      console.error(dlAgain.stderr || 're-download latest.json failed');
+      process.exit(1);
+    }
+  }
+  const existing = loadLatest();
+  if (existing?.files?.mac) preservedMac = existing.files.mac;
+  try {
+    merged = mergeWindowsIntoLatestManifest(existing, winMeta, {
+      version,
+      pub_date: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error(String(error?.message || error));
+    process.exit(1);
+  }
+  if (preservedMac && !merged.files.mac) merged.files.mac = preservedMac;
+  fs.writeFileSync(existingPath, `${JSON.stringify(merged, null, 2)}\n`);
+
+  if (dryRun) {
+    console.log('Dry run — not uploading.');
+    process.exit(0);
+  }
+
+  if (attempt === 1) {
+    run('gh', [
+      'release',
+      'upload',
+      tag,
+      setupDest,
+      ...extraDests,
+      '--repo',
+      GITHUB_SLUG,
+      '--clobber',
+    ]);
+  }
+  run('gh', [
+    'release',
+    'upload',
+    tag,
+    existingPath,
+    '--repo',
+    GITHUB_SLUG,
+    '--clobber',
+  ]);
+
+  // Brief pause then confirm deb+win survived (and mac if we knew it).
+  spawnSync(process.execPath, ['-e', `setTimeout(()=>{}, ${600 * attempt})`], {
+    stdio: 'ignore',
   });
-} catch (error) {
-  console.error(String(error?.message || error));
-  process.exit(1);
+  const verifyDl = ghPipe([
+    'release',
+    'download',
+    tag,
+    '--repo',
+    GITHUB_SLUG,
+    '--pattern',
+    'latest.json',
+    '--dir',
+    publishDir,
+    '--clobber',
+  ]);
+  if (verifyDl.status !== 0) continue;
+  const verify = loadLatest();
+  const okDeb = Boolean(verify?.files?.deb?.url);
+  const okWin =
+    String(verify?.files?.win?.sha256 || '').toLowerCase() === winMeta.sha256;
+  const okMac =
+    !preservedMac ||
+    String(verify?.files?.mac?.sha256 || '').toLowerCase() ===
+      String(preservedMac.sha256 || '').toLowerCase();
+  if (okDeb && okWin && okMac) {
+    console.log('✓ merged files.win into latest.json (files.deb preserved)');
+    if (verify.files.mac) console.log('✓ files.mac still present');
+    console.log(`✓ Windows assets attached to ${tag}`);
+    console.log(`  Setup: ${winMeta.url}`);
+    console.log('  Linux .deb left untouched.');
+    process.exit(0);
+  }
+  console.warn(
+    `Windows merge verify attempt ${attempt} incomplete — retrying…`,
+  );
 }
 
-fs.writeFileSync(existingPath, `${JSON.stringify(merged, null, 2)}\n`);
-console.log('✓ merged files.win into latest.json (files.deb preserved)');
-
-if (dryRun) {
-  console.log('Dry run — not uploading.');
-  process.exit(0);
-}
-
-const upload = [setupDest, ...extraDests, existingPath];
-run('gh', [
-  'release',
-  'upload',
-  tag,
-  ...upload,
-  '--repo',
-  GITHUB_SLUG,
-  '--clobber',
-]);
-
-console.log(`✓ Windows assets attached to ${tag}`);
-console.log(`  Setup: ${winMeta.url}`);
-console.log('  Linux .deb left untouched.');
+console.error('Failed to merge files.win without losing fleet assets.');
+process.exit(1);
