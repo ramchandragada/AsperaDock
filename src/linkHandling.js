@@ -11,7 +11,7 @@
 
 export const LINK_HANDLING_MODES = ['block', 'external', 'hub-tab', 'ask'];
 
-export function normalizeLinkHandling(value, fallback = 'hub-tab') {
+export function normalizeLinkHandling(value, fallback = 'ask') {
   if (value == null || value === '' || value === 'default') return fallback;
   const v = String(value);
   if (LINK_HANDLING_MODES.includes(v)) return v;
@@ -23,8 +23,8 @@ export function normalizeLinkHandling(value, fallback = 'hub-tab') {
  * @param {{ linkHandling?: string|null }} [_appConfig] unused (kept for call-site compat)
  * @param {string} [globalLinkHandling]
  */
-export function resolveLinkHandling(_appConfig, globalLinkHandling = 'hub-tab') {
-  return normalizeLinkHandling(globalLinkHandling, 'hub-tab');
+export function resolveLinkHandling(_appConfig, globalLinkHandling = 'ask') {
+  return normalizeLinkHandling(globalLinkHandling, 'ask');
 }
 
 /** Unknown links may leave Hub without prompting (browser only). */
