@@ -24,11 +24,20 @@ test('macOS .command fallback still clears quarantine', () => {
   assert.match(body, /xattr -cr/);
 });
 
-test('macOS README documents double-click install', () => {
+test('macOS README documents Sequoia Open Anyway install', () => {
   const readme = readFileSync(join(macDir, 'README.txt'), 'utf8');
-  assert.match(readme, /Double-click/i);
+  assert.match(readme, /Control-click/i);
   assert.match(readme, /Install Aspera Hub/);
-  assert.match(readme, /damaged/i);
+  assert.match(readme, /Open Anyway/);
+  assert.match(readme, /malware|damaged/i);
+});
+
+test('Install AppleScript clears quarantine after copy only', () => {
+  const body = readFileSync(join(macDir, 'Install Aspera Hub.applescript'), 'utf8');
+  assert.match(body, /cp -R/);
+  assert.match(body, /xattr -cr.*dest|quoted form of dest/);
+  assert.match(body, /Open Anyway/);
+  assert.doesNotMatch(body, /xattr -cr " & quoted form of hubApp/);
 });
 
 test('forge enables ad-hoc osxSign for darwin packaging', () => {

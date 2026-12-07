@@ -1396,7 +1396,7 @@ export async function installUpdate({ silentOnFail = false } = {}) {
         process.platform === 'linux'
           ? `Fix (terminal):\nsudo dpkg -i "${stagedPath || downloadedPath}"\n\nThen reopen Aspera Hub.`
           : process.platform === 'darwin'
-            ? `Open AsperaHub-macOS.dmg, double-click Install Aspera Hub, then reopen.\n\n${stagedPath || downloadedPath}`
+            ? `Open AsperaHub-macOS.dmg, Control-click Install Aspera Hub → Open (or Privacy & Security → Open Anyway), then reopen.\n\n${stagedPath || downloadedPath}`
             : `Open AsperaHubSetup.exe from the updates folder, then reopen Aspera Hub.\n\n${stagedPath || downloadedPath}`;
       const r = await showUpdateBox({
         type: 'error',

@@ -32,23 +32,29 @@ preview that must never disturb `.deb` installs or `latest.json`’s `files.deb`
 
 ## Install (preview) — Apple Silicon (M1–M4)
 
-**Easy path (no Terminal):**
+**No Terminal.** Prefer **Install Aspera Hub** inside the DMG (not the Hub app).
 
-1. Download **AsperaHub-macOS.dmg**.
-2. Double-click the disk image.
-3. Double-click **Install Aspera Hub**.
-4. Aspera Hub opens from Applications — eject the disk image when done.
+1. Download **AsperaHub-macOS.dmg** and open it.
+2. **Control-click** **Install Aspera Hub** → **Open** → **Open**.
+3. If Sequoia shows *Could not verify… malware* with only **Done**:
+   - Click **Done**
+   - **System Settings → Privacy & Security**
+   - Scroll to the blocked-app message → **Open Anyway** → confirm
+   - Open **Install Aspera Hub** again
+4. Hub opens from Applications — eject the disk image when done.
 
-That installer clears Gatekeeper quarantine and copies the app for you.
+That installer copies into `/Applications` and clears Gatekeeper quarantine
+(DMG mounts are read-only, so quarantine is cleared on the Applications copy).
 
-### “Aspera Hub is damaged and can’t be opened”
+### “Damaged” / “Could not verify… malware”
 
-That message on Mac (especially M4 / Sequoia) is **Gatekeeper quarantine**, not
-a corrupt download. Double-click **Install Aspera Hub** — do **not** move the
-app to the Bin.
+Both messages are **Gatekeeper quarantine** on the unsigned Mac preview — not a
+corrupt download. Use **Install Aspera Hub** as above. Do **not** move the app
+to the Bin.
 
 Ad-hoc codesign runs in CI (`osxSign` identity `-` + finalize script).
-Developer ID notarization is not enabled yet (needs Apple certificate).
+Developer ID notarization is not enabled yet (needs Apple certificate). Until
+then, Sequoia requires **Open Anyway** once for the installer.
 
 ## Local (Mac)
 
@@ -62,6 +68,6 @@ npm run publish:macos
 ## Support posture
 
 - Primary CTA and docs remain Debian / Ubuntu / Mint.
-- macOS is preview: unsigned; install via double-click **Install Aspera Hub**.
+- macOS is preview: unsigned; install via **Install Aspera Hub** (+ Open Anyway once on Sequoia).
 - Current CI artifact is Apple Silicon (`macos-latest` arm64). Intel Macs are a follow-up.
 - Never regress Mint/Cinnamon for macOS polish.

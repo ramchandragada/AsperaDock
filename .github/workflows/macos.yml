@@ -87,7 +87,7 @@ jobs:
             echo "## macOS Aspera Hub"
             echo ""
             echo "- Linux Deploy / \`.deb\` path is unchanged."
-            echo "- Artifact: \`AsperaHub-macOS.dmg\` (double-click Install Aspera Hub · Apple Silicon)"
+            echo "- Artifact: \`AsperaHub-macOS.dmg\` (Install Aspera Hub · Open Anyway once on Sequoia · Apple Silicon)"
             if [ "${{ github.event_name }}" = "pull_request" ]; then
               echo "- PR build only — no release upload."
             else

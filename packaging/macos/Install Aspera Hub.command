@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fallback installer (prefer double-clicking “Install Aspera Hub.app”).
+# Fallback installer (prefer “Install Aspera Hub.app”).
 # Clears Gatekeeper quarantine that makes unsigned Hub look "damaged".
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -9,6 +9,7 @@ if [[ ! -d "$APP" ]]; then
   exit 1
 fi
 
+# DMG is read-only — ignore source xattr failures; clear after copy.
 xattr -cr "$APP" 2>/dev/null || true
 
 DEST="/Applications/Aspera Hub.app"
