@@ -14,7 +14,7 @@
  *      deb/rpm  → systemd-run + pkexec (or xdg-open .deb) + relaunch
  *                 (never pkexec as a direct Electron child — NO_NEW_PRIVS)
  *      win      → open AsperaHubSetup.exe (Windows preview; Linux .deb untouched)
- *      mac      → open AsperaHub-macOS.zip (macOS preview; Linux .deb untouched)
+ *      mac      → open AsperaHub-macOS.dmg (macOS preview; Linux .deb untouched)
  *      dev/zip  → notify + reveal file (manual)
  *
  * Manifest shape (host anywhere static):
@@ -27,7 +27,7 @@
  *     "appimage": { "url": "https://.../AsperaDock-0.2.0.AppImage", "sha256": "…", "size": 123 },
  *     "deb":      { "url": "https://.../asperadock_0.2.0_amd64.deb",  "sha256": "…", "size": 123 },
  *     "win":      { "url": "https://.../AsperaHubSetup.exe", "sha256": "…", "size": 123 },
- *     "mac":      { "url": "https://.../AsperaHub-macOS.zip", "sha256": "…", "size": 123 }
+ *     "mac":      { "url": "https://.../AsperaHub-macOS.dmg", "sha256": "…", "size": 123 }
  *   }
  * }
  */
@@ -1396,7 +1396,7 @@ export async function installUpdate({ silentOnFail = false } = {}) {
         process.platform === 'linux'
           ? `Fix (terminal):\nsudo dpkg -i "${stagedPath || downloadedPath}"\n\nThen reopen Aspera Hub.`
           : process.platform === 'darwin'
-            ? `Open AsperaHub-macOS.zip, drag Aspera Hub into Applications, then reopen.\n\n${stagedPath || downloadedPath}`
+            ? `Open AsperaHub-macOS.dmg, double-click Install Aspera Hub, then reopen.\n\n${stagedPath || downloadedPath}`
             : `Open AsperaHubSetup.exe from the updates folder, then reopen Aspera Hub.\n\n${stagedPath || downloadedPath}`;
       const r = await showUpdateBox({
         type: 'error',

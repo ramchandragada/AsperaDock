@@ -61,14 +61,16 @@ jobs:
       - name: Build macOS zip
         run: npm run make -- --targets @electron-forge/maker-zip
 
-      - name: Ad-hoc sign + Gatekeeper installer bundle
+      - name: Ad-hoc sign + double-click Install.app + DMG
         run: node scripts/macos-finalize-zip.mjs
 
       - name: Upload CI artifact
         uses: actions/upload-artifact@v4
         with:
           name: AsperaHub-macOS
-          path: out/make/AsperaHub-macOS.zip
+          path: |
+            out/make/AsperaHub-macOS.dmg
+            out/make/AsperaHub-macOS.zip
           if-no-files-found: error
 
       - name: Merge macOS into existing Linux release
@@ -85,7 +87,7 @@ jobs:
             echo "## macOS Aspera Hub"
             echo ""
             echo "- Linux Deploy / \`.deb\` path is unchanged."
-            echo "- Artifact: \`AsperaHub-macOS.zip\` (Apple Silicon / arm64 on macos-latest)"
+            echo "- Artifact: \`AsperaHub-macOS.dmg\` (double-click Install Aspera Hub · Apple Silicon)"
             if [ "${{ github.event_name }}" = "pull_request" ]; then
               echo "- PR build only — no release upload."
             else

@@ -1,25 +1,19 @@
 #!/bin/bash
-# Double-click after unzipping AsperaHub-macOS.zip (Apple Silicon / M1–M4).
+# Fallback installer (prefer double-clicking “Install Aspera Hub.app”).
 # Clears Gatekeeper quarantine that makes unsigned Hub look "damaged".
 set -euo pipefail
 cd "$(dirname "$0")"
 APP="Aspera Hub.app"
 if [[ ! -d "$APP" ]]; then
-  osascript -e 'display alert "Aspera Hub.app not found" message "Keep this Installer next to Aspera Hub.app inside the unzipped folder." as critical'
+  osascript -e 'display alert "Aspera Hub.app not found" message "Keep this installer next to Aspera Hub.app." as critical'
   exit 1
 fi
 
-# macOS marks GitHub downloads as quarantined; without notarization Sequoia
-# reports "Aspera Hub is damaged and can’t be opened. You should move it to the Bin."
 xattr -cr "$APP" 2>/dev/null || true
 
 DEST="/Applications/Aspera Hub.app"
-if [[ -d "$DEST" ]]; then
-  rm -rf "$DEST"
-fi
+rm -rf "$DEST"
 cp -R "$APP" /Applications/
-
-# Clear quarantine again after copy (Finder can re-apply attributes).
 xattr -cr "$DEST" 2>/dev/null || true
 
 open "$DEST"

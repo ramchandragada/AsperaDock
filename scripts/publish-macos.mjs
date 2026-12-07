@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Attach AsperaHub-macOS.zip to an existing master release and MERGE into latest.json.
+ * Attach AsperaHub-macOS.dmg (+ zip) to an existing master release and MERGE into latest.json.
  *
  * Hard rules (Linux fleet safety):
  *  - Never create a release without files.deb already present.
@@ -8,7 +8,7 @@
  *  - Never replace scripts/publish-update.mjs (Linux .deb owner).
  *
  * Usage (CI on macos-latest, after Deploy Aspera Hub):
- *   npm run make -- --targets @electron-forge/maker-zip
+ *   npm run make:macos
  *   node scripts/publish-macos.mjs
  *
  * See docs/MACOS.md and docs/RELEASE-LINE.md.
@@ -20,6 +20,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import {
+  isMacosDmgArtifact,
   isMacosZipArtifact,
   mergeMacosIntoLatestManifest,
 } from '../src/macosRelease.js';
@@ -67,31 +68,50 @@ function run(cmd, args) {
 }
 
 const makeDir = path.join(root, 'out', 'make');
+const dmgs = walk(makeDir).filter((f) => /\.dmg$/i.test(f));
 const zips = walk(makeDir).filter((f) => /\.zip$/i.test(f));
-if (!zips.length) {
-  console.error('No .zip under out/make. Run maker-zip on macOS first.');
-  process.exit(1);
-}
-// Prefer arm64 / darwin zips from Forge; fall back to the only zip.
+// Prefer finalized AsperaHub-macOS.dmg (double-click Install.app inside).
+const dmgSrc =
+  dmgs.find((f) => /AsperaHub-macOS\.dmg$/i.test(f)) ||
+  dmgs[0] ||
+  null;
 const zipSrc =
+  zips.find((f) => /AsperaHub-macOS\.zip$/i.test(f)) ||
   zips.find((f) => /darwin/i.test(f) && /arm64|aarch64/i.test(f)) ||
   zips.find((f) => /darwin/i.test(f)) ||
-  zips[0];
+  zips[0] ||
+  null;
+
+if (!dmgSrc && !zipSrc) {
+  console.error('No .dmg/.zip under out/make. Run npm run make:macos first.');
+  process.exit(1);
+}
 
 const publishDir = path.join(root, 'out', 'publish-macos');
 fs.mkdirSync(publishDir, { recursive: true });
-const zipDest = path.join(publishDir, 'AsperaHub-macOS.zip');
-fs.copyFileSync(zipSrc, zipDest);
+
+const primaryName = dmgSrc ? 'AsperaHub-macOS.dmg' : 'AsperaHub-macOS.zip';
+const primarySrc = dmgSrc || zipSrc;
+const primaryDest = path.join(publishDir, primaryName);
+fs.copyFileSync(primarySrc, primaryDest);
+
+const extraUploads = [];
+if (dmgSrc && zipSrc) {
+  const zipDest = path.join(publishDir, 'AsperaHub-macOS.zip');
+  fs.copyFileSync(zipSrc, zipDest);
+  extraUploads.push(zipDest);
+}
+
 const macMeta = {
-  url: `https://github.com/${GITHUB_SLUG}/releases/download/${encodeURIComponent(tag)}/AsperaHub-macOS.zip`,
-  sha256: sha256(zipDest),
-  size: fs.statSync(zipDest).size,
+  url: `https://github.com/${GITHUB_SLUG}/releases/download/${encodeURIComponent(tag)}/${primaryName}`,
+  sha256: sha256(primaryDest),
+  size: fs.statSync(primaryDest).size,
 };
 console.log(
-  `+ mac: AsperaHub-macOS.zip from ${path.relative(root, zipSrc)} (${macMeta.sha256.slice(0, 12)}…, ${macMeta.size} bytes)`,
+  `+ mac: ${primaryName} from ${path.relative(root, primarySrc)} (${macMeta.sha256.slice(0, 12)}…, ${macMeta.size} bytes)`,
 );
 
-if (!isMacosZipArtifact(zipDest)) {
+if (!isMacosZipArtifact(primaryDest) && !isMacosDmgArtifact(primaryDest)) {
   console.error('Refusing unexpected macOS artifact name');
   process.exit(1);
 }
@@ -178,7 +198,8 @@ for (let attempt = 1; attempt <= 6; attempt += 1) {
       'release',
       'upload',
       tag,
-      zipDest,
+      primaryDest,
+      ...extraUploads,
       '--repo',
       GITHUB_SLUG,
       '--clobber',
@@ -209,7 +230,7 @@ for (let attempt = 1; attempt <= 6; attempt += 1) {
     console.log('✓ merged files.mac into latest.json (files.deb preserved)');
     if (verify.files.win) console.log('✓ files.win still present');
     console.log(`✓ macOS asset attached to ${tag}`);
-    console.log(`  Zip: ${macMeta.url}`);
+    console.log(`  Artifact: ${macMeta.url}`);
     console.log('  Linux .deb left untouched.');
     process.exit(0);
   }

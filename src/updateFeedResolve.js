@@ -83,8 +83,15 @@ export function synthesizeManifestFromGithubRelease(release) {
     ) {
       files.win = meta;
     } else if (
-      lower === 'asperahub-macos.zip' ||
-      (lower.endsWith('.zip') && lower.includes('macos'))
+      lower === 'asperahub-macos.dmg' ||
+      (lower.endsWith('.dmg') && lower.includes('macos'))
+    ) {
+      // Prefer DMG (double-click Install.app) over legacy zip.
+      files.mac = meta;
+    } else if (
+      !files.mac &&
+      (lower === 'asperahub-macos.zip' ||
+        (lower.endsWith('.zip') && lower.includes('macos')))
     ) {
       files.mac = meta;
     }

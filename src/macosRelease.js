@@ -1,7 +1,9 @@
 /**
- * Safe merge of macOS zip metadata into latest.json.
+ * Safe merge of macOS install metadata into latest.json.
  * Never strips files.deb (or files.win) — Linux fleet stays authoritative.
  */
+
+const MAC_ARTIFACT_RE = /AsperaHub-macOS\.(dmg|zip)/i;
 
 /**
  * @param {object|null|undefined} existingManifest
@@ -25,8 +27,10 @@ export function mergeMacosIntoLatestManifest(existingManifest, macMeta, opts = {
   if (!url || !sha256 || size <= 0) {
     throw new Error('Refuse macOS publish: mac meta needs url, sha256, size');
   }
-  if (!/AsperaHub-macOS\.zip/i.test(url)) {
-    throw new Error('Refuse macOS publish: mac url must be AsperaHub-macOS.zip');
+  if (!MAC_ARTIFACT_RE.test(url)) {
+    throw new Error(
+      'Refuse macOS publish: mac url must be AsperaHub-macOS.dmg (or .zip)',
+    );
   }
 
   return {
@@ -41,8 +45,14 @@ export function mergeMacosIntoLatestManifest(existingManifest, macMeta, opts = {
   };
 }
 
-/** True when a path looks like the macOS zip we publish. */
+/** True when a path looks like the macOS dmg/zip we publish. */
 export function isMacosZipArtifact(filePath) {
   const base = String(filePath || '').split(/[/\\]/).pop() || '';
-  return /^AsperaHub-macOS\.zip$/i.test(base);
+  return /^AsperaHub-macOS\.(dmg|zip)$/i.test(base);
+}
+
+/** Prefer DMG for end users (double-click install). */
+export function isMacosDmgArtifact(filePath) {
+  const base = String(filePath || '').split(/[/\\]/).pop() || '';
+  return /^AsperaHub-macOS\.dmg$/i.test(base);
 }

@@ -356,7 +356,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license — free to use, modify, and distribute."}},
     {"@type":"Question","name":"Can I build Aspera Hub from source?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clone github.com/ramchandragada/AsperaDock, run npm install and npm start. Package with npm run make:linux, make:windows, or make:macos. See CONTRIBUTING.md."}},
     {"@type":"Question","name":"Which platforms are supported?","acceptedAnswer":{"@type":"Answer","text":"Linux (Debian, Ubuntu, Mint .deb), Windows (Setup.exe), and macOS (zip for Apple Silicon). Same Hub workspace on every OS."}},
-    {"@type":"Question","name":"macOS says Aspera Hub is damaged — what do I do?","acceptedAnswer":{"@type":"Answer","text":"That is Gatekeeper quarantine on the unsigned preview build, not a corrupt file. Unzip AsperaHub-macOS.zip and double-click Install Aspera Hub.command, or run: xattr -cr \"Aspera Hub.app\" then open the app. Do not move it to the Bin."}},
+    {"@type":"Question","name":"macOS says Aspera Hub is damaged — what do I do?","acceptedAnswer":{"@type":"Answer","text":"That is Gatekeeper quarantine on the unsigned preview build, not a corrupt file. Open AsperaHub-macOS.dmg and double-click Install Aspera Hub. No Terminal. Do not move the app to the Bin."}},
     {"@type":"Question","name":"Does Aspera AI cost money?","acceptedAnswer":{"@type":"Answer","text":"Hub never charges. AI is optional and bring-your-own-key. Polish and summarize never auto-send."}},
     {"@type":"Question","name":"What is Aspera Notes?","acceptedAnswer":{"@type":"Answer","text":"A floating copy pad (Ctrl+Shift+N) for links and repeated text. Hub never sends from Notes."}},
     {"@type":"Question","name":"Can Hub forward a WhatsApp message to Arattai?","acceptedAnswer":{"@type":"Answer","text":"No. Cross-app Forward is not available. Copy the text or file yourself, or use Aspera Notes as a paste pad."}},
@@ -452,7 +452,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <div class="os-downloads" aria-label="Download Aspera Hub for every platform">
           <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/asperadock_0.5.96_amd64.deb"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></a>
           <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></a>
-          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">.zip · Apple Silicon</span></a>
+          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.dmg"><span class="os-name">macOS</span><span class="os-file">.dmg · Apple Silicon · double-click Install</span></a>
         </div>
         <div class="hero-ctas">
           <a class="btn btn-s" href="#install"><svg><use href="#g-dl"/></svg> Install guide</a>
@@ -931,8 +931,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <article>
         <div class="os-kicker">macOS</div>
         <h3>Apple Silicon (M1–M4)</h3>
-        <p>Unzip <b>AsperaHub-macOS.zip</b>, then double-click <b>Install Aspera Hub.command</b>. If macOS says the app is “damaged”, that is Gatekeeper quarantine — run the installer (or <code>xattr -cr "Aspera Hub.app"</code>), do not move it to the Bin.</p>
-        <a class="btn btn-p" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.zip"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download macOS</a>
+        <p>Download <b>AsperaHub-macOS.dmg</b>, open it, then <b>double-click Install Aspera Hub</b>. No Terminal. If macOS says “damaged”, still use Install Aspera Hub — do not move the app to the Bin.</p>
+        <a class="btn btn-p" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.dmg"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download macOS</a>
       </article>
     </div>
     <div class="inst" style="margin-top:36px">
@@ -958,8 +958,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="faq">
       <details class="fade" open><summary>Is it really free?</summary><div class="ans">Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license — free to use, modify, and distribute. 100% free for life. See <a href="#source">Build your own</a> for the GitHub repo and build steps.</div></details>
       <details class="fade"><summary>Can I build Aspera Hub from source?</summary><div class="ans">Yes. Clone <a href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener">ramchandragada/AsperaDock</a>, run <code>npm install</code> then <code>npm start</code>. Package with <code>npm run make:linux</code>, <code>make:windows</code>, or <code>make:macos</code> on that OS. Full steps are in <a href="#source">Build your own</a> and <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>.</div></details>
-      <details class="fade"><summary>Which platforms are supported?</summary><div class="ans"><b>Linux, Windows, and macOS.</b> Linux: Debian / Ubuntu / Mint <b>.deb</b> (amd64). Windows: <b>AsperaHubSetup.exe</b>. macOS: <b>AsperaHub-macOS.zip</b> (Apple Silicon). Same Hub features on every OS.</div></details>
-      <details class="fade"><summary>macOS says Aspera Hub is damaged — what do I do?</summary><div class="ans">That is <b>Gatekeeper quarantine</b> on the unsigned Mac preview — not a bad download. Unzip <b>AsperaHub-macOS.zip</b> and double-click <b>Install Aspera Hub.command</b> (clears quarantine and copies to Applications). Or in Terminal: <code>xattr -cr "Aspera Hub.app"</code> then open the app. Do <b>not</b> move it to the Bin.</div></details>
+      <details class="fade"><summary>Which platforms are supported?</summary><div class="ans"><b>Linux, Windows, and macOS.</b> Linux: Debian / Ubuntu / Mint <b>.deb</b> (amd64). Windows: <b>AsperaHubSetup.exe</b>. macOS: <b>AsperaHub-macOS.dmg</b> (Apple Silicon — double-click Install). Same Hub features on every OS.</div></details>
+      <details class="fade"><summary>macOS says Aspera Hub is damaged — what do I do?</summary><div class="ans">That is <b>Gatekeeper quarantine</b> on the unsigned Mac preview — not a bad download. Open <b>AsperaHub-macOS.dmg</b> and <b>double-click Install Aspera Hub</b> (it clears quarantine and puts Hub in Applications). Do <b>not</b> move it to the Bin.</div></details>
       <details class="fade"><summary>Which Linux distros work best?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
       <details class="fade"><summary>How is it different from Rambox or a browser?</summary><div class="ans">You choose which apps stay warm. Browsers may discard background tabs without asking; heavy suites often keep everything loaded. Hub also gives you badges, a notification center, tray, mute that sticks, focus, lock, smart downloads, link open choices, Notes, Chrome extensions, Google web search, Low Memory Mode, and isolated logins — free on Linux, Windows, and macOS. It does not forward chats between WhatsApp and Arattai.</div></details>
       <details class="fade"><summary>What is Low Memory Mode?</summary><div class="ans">An optional setting for low-RAM / thin-client PCs (about 8&nbsp;GB, HP t640, Cutefish, Mint XFCE). It reduces warm apps, turns GPU off, throttles idle tabs, and pauses messengers when Hub is unfocused — so CPU does not sit near full load while you use other apps. Leave it off on faster 16&nbsp;GB machines for snappier switching.</div></details>
@@ -1002,7 +1002,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="os-downloads">
         <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/asperadock_0.5.96_amd64.deb"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></a>
         <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Download Setup.exe</span></a>
-        <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">Download .zip</span></a>
+        <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.dmg"><span class="os-name">macOS</span><span class="os-file">Download .dmg</span></a>
       </div>
       <p class="fine"><span data-version>v0.5.96</span> · Linux · Windows · macOS · MIT licensed</p>
     </div>
@@ -1035,7 +1035,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <h5>Download</h5>
         <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/asperadock_0.5.96_amd64.deb">Linux .deb</a>
         <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHubSetup.exe">Windows Setup</a>
-        <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.zip">macOS zip</a>
+        <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.96/AsperaHub-macOS.dmg">macOS disk image</a>
         <a href="#install">Install guide</a>
         <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All releases</a>
       </div>
@@ -1157,7 +1157,8 @@ else{window.addEventListener('load',scrollHash);}
             b.setAttribute("href",win.browser_download_url);
           });
         }
-        var mac=assets.find(function(a){return /^AsperaHub-macOS\.zip$/i.test(a.name||"");});
+        var mac=assets.find(function(a){return /^AsperaHub-macOS\.dmg$/i.test(a.name||"");})
+          ||assets.find(function(a){return /^AsperaHub-macOS\.zip$/i.test(a.name||"");});
         if(mac&&mac.browser_download_url){
           document.querySelectorAll("[data-mac-download]").forEach(function(b){
             b.setAttribute("href",mac.browser_download_url);

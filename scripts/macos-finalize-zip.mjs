@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * After electron-forge maker-zip on macOS:
- *  1. Ad-hoc codesign the .app (deep) so Gatekeeper is less angry
- *  2. Bundle Install Aspera Hub.command + README next to the .app
- *  3. Rewrite AsperaHub-macOS.zip for publish-macos.mjs
+ *  1. Ad-hoc codesign Aspera Hub.app
+ *  2. Compile double-click Install Aspera Hub.app (no Terminal)
+ *  3. Build AsperaHub-macOS.dmg for Finder-friendly install
  *
  * Run only on darwin CI/runners. No-op elsewhere.
  */
@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const packagingMac = path.join(root, 'packaging', 'macos');
 
 function walk(dir) {
   const out = [];
@@ -63,36 +64,83 @@ if (!appName) {
 }
 const appPath = path.join(stage, appName);
 
-const sign = spawnSync(
+const signHub = spawnSync(
   'codesign',
   ['--force', '--deep', '--sign', '-', appPath],
   { encoding: 'utf8' },
 );
-if (sign.status === 0) {
+if (signHub.status === 0) {
   console.log(`codesign ad-hoc: ${appName}`);
 } else {
-  console.warn(`codesign warning: ${(sign.stderr || sign.stdout || '').trim()}`);
+  console.warn(`codesign warning: ${(signHub.stderr || signHub.stdout || '').trim()}`);
 }
 
-const packagingMac = path.join(root, 'packaging', 'macos');
+// Double-click installer (.app) — primary UX for non-technical users.
+const installerApp = path.join(stage, 'Install Aspera Hub.app');
+const applescript = path.join(packagingMac, 'Install Aspera Hub.applescript');
+if (!fs.existsSync(applescript)) {
+  console.error('Missing', applescript);
+  process.exit(1);
+}
+fs.rmSync(installerApp, { recursive: true, force: true });
+run('osacompile', ['-o', installerApp, applescript]);
+const signInst = spawnSync(
+  'codesign',
+  ['--force', '--deep', '--sign', '-', installerApp],
+  { encoding: 'utf8' },
+);
+if (signInst.status === 0) {
+  console.log('codesign ad-hoc: Install Aspera Hub.app');
+} else {
+  console.warn(`codesign installer warning: ${(signInst.stderr || signInst.stdout || '').trim()}`);
+}
+
+// Keep a .command fallback for advanced users / automation.
 fs.copyFileSync(
   path.join(packagingMac, 'Install Aspera Hub.command'),
   path.join(stage, 'Install Aspera Hub.command'),
 );
 fs.chmodSync(path.join(stage, 'Install Aspera Hub.command'), 0o755);
-fs.copyFileSync(
-  path.join(packagingMac, 'README.txt'),
-  path.join(stage, 'README.txt'),
-);
+fs.copyFileSync(path.join(packagingMac, 'README.txt'), path.join(stage, 'README.txt'));
 
+// DMG: open → double-click Install Aspera Hub (no Terminal).
+const outDmg = path.join(makeDir, 'AsperaHub-macOS.dmg');
 const outZip = path.join(makeDir, 'AsperaHub-macOS.zip');
-for (const old of zips) {
-  fs.rmSync(old, { force: true });
+for (const old of [...zips, outDmg, outZip]) {
+  try {
+    fs.rmSync(old, { force: true, recursive: true });
+  } catch {
+    // ignore
+  }
 }
+
+const rwDmg = path.join(root, 'out', 'AsperaHub-macOS-rw.dmg');
+fs.rmSync(rwDmg, { force: true });
+run('hdiutil', [
+  'create',
+  '-volname',
+  'Aspera Hub',
+  '-srcfolder',
+  stage,
+  '-ov',
+  '-format',
+  'UDZO',
+  outDmg,
+]);
+console.log(`wrote ${path.relative(root, outDmg)}`);
+
+// Also keep a zip with the same contents (updater / mirrors).
 run(
   'zip',
-  ['-r', '-y', outZip, appName, 'Install Aspera Hub.command', 'README.txt'],
+  [
+    '-r',
+    '-y',
+    outZip,
+    appName,
+    'Install Aspera Hub.app',
+    'Install Aspera Hub.command',
+    'README.txt',
+  ],
   { cwd: stage },
 );
-
 console.log(`wrote ${path.relative(root, outZip)}`);
