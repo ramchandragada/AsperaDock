@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Aspera Hub — free forever Linux workspace for WhatsApp, Arattai, Gmail & Zoho. Warm/cold apps, Low Memory Mode for thin clients, Notes, AI Polish, Chrome extensions, smart downloads & updates. Debian/Ubuntu/Mint.">
+<meta name="description" content="Aspera Hub — free forever desktop workspace for Linux, Windows & macOS. One warm window for WhatsApp, Arattai, Gmail & Zoho. Warm/cold apps, Notes, AI Polish, extensions, smart downloads & updates.">
 <meta name="author" content="Aspera Technologies">
-<meta property="og:title" content="Aspera Hub — one workspace for WhatsApp, Gmail & Zoho on Linux">
-<meta property="og:description" content="Free forever Linux workspace: warm/cold apps, Low Memory Mode, Notes, AI Polish, extensions, smart downloads & updates. asperahub.com">
+<meta property="og:title" content="Aspera Hub — Linux, Windows & macOS workspace for WhatsApp, Gmail & Zoho">
+<meta property="og:description" content="Free forever on Linux, Windows & macOS: warm/cold apps, Notes, AI Polish, extensions, smart downloads & updates. asperahub.com">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asperahub.com/">
 <meta property="og:image" content="https://asperahub.com/assets/og-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aspera Hub — one warm workspace for Linux">
+<meta property="og:image:alt" content="Aspera Hub — one warm workspace for Linux, Windows & macOS">
 <meta property="og:site_name" content="Aspera Hub">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aspera Hub — one warm workspace for Linux">
-<meta name="twitter:description" content="Free forever Linux workspace for WhatsApp, Arattai, Gmail and Zoho. Warm/cold apps, Low Memory Mode, Notes, AI, smart updates.">
+<meta name="twitter:title" content="Aspera Hub — Linux, Windows & macOS">
+<meta name="twitter:description" content="Free forever workspace for WhatsApp, Arattai, Gmail and Zoho — on Linux, Windows and macOS.">
 <meta name="twitter:image" content="https://asperahub.com/assets/og-1200x630.jpg">
 <meta name="theme-color" content="#f8f7ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="icon" type="image/png" href="favicon-64.png">
 <link rel="canonical" href="https://asperahub.com/">
-<title>Aspera Hub — one warm workspace for Linux</title>
+<title>Aspera Hub — Linux, Windows & macOS · one warm workspace</title>
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -92,6 +92,25 @@ img{max-width:100%}
 .hero-sub{font-size:17px;color:var(--t2);line-height:1.7;margin-bottom:26px;max-width:520px}
 .hero-sub b{color:var(--t1);font-weight:600}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+/* Equal platform downloads */
+.os-downloads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;max-width:560px}
+@media(max-width:560px){.os-downloads{grid-template-columns:1fr}}
+.os-dl{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-decoration:none;background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 16px;transition:border-color .18s,transform .18s,box-shadow .18s;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.os-dl:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 12px 28px -16px rgba(99,102,241,.35)}
+.os-dl .os-name{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--t1);letter-spacing:-.02em}
+.os-dl .os-file{font-size:12px;color:var(--t3);font-weight:500}
+.os-dl.primary{background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(168,85,247,.08));border-color:rgba(99,102,241,.35)}
+.os-banner{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 8px}
+.os-banner span{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--t1);background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 16px}
+.os-banner span em{font-style:normal;color:var(--green-2)}
+.plat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+@media(max-width:800px){.plat{grid-template-columns:1fr}}
+.plat article{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 20px;text-align:left}
+.plat article h3{font-size:18px;margin-bottom:6px}
+.plat article p{font-size:14px;color:var(--t2);line-height:1.65;margin:0 0 14px}
+.plat .os-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2);margin-bottom:8px}
+.cta .os-downloads{max-width:640px;margin:0 auto 16px}
+
 .stats{display:flex;gap:30px;flex-wrap:wrap}
 .stats > div{display:flex;flex-direction:column;gap:2px}
 .stats span:first-child{font-family:var(--fd);font-size:24px;font-weight:800}
@@ -314,10 +333,10 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <noscript><style>.fade{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.93","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
+  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux, Windows, macOS","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.93","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
   {"@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license."}},
-    {"@type":"Question","name":"Which Linux distros are supported?","acceptedAnswer":{"@type":"Answer","text":"Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same .deb. Windows Setup.exe and macOS zip are separate previews and never replace the Linux .deb."}},
+    {"@type":"Question","name":"Which platforms are supported?","acceptedAnswer":{"@type":"Answer","text":"Linux (Debian, Ubuntu, Mint .deb), Windows (Setup.exe), and macOS (zip for Apple Silicon). Same Hub workspace on every OS."}},
     {"@type":"Question","name":"Does Aspera AI cost money?","acceptedAnswer":{"@type":"Answer","text":"Hub never charges. AI is optional and bring-your-own-key. Polish and summarize never auto-send."}},
     {"@type":"Question","name":"What is Aspera Notes?","acceptedAnswer":{"@type":"Answer","text":"A floating copy pad (Ctrl+Shift+N) for links and repeated text. Hub never sends from Notes."}},
     {"@type":"Question","name":"Can Hub forward a WhatsApp message to Arattai?","acceptedAnswer":{"@type":"Answer","text":"No. Cross-app Forward is not available. Copy the text or file yourself, or use Aspera Notes as a paste pad."}},
@@ -377,7 +396,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-btns">
-      <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download</a>
+      <a class="btn btn-p" href="#install"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download</a>
     </div>
     <button class="hb" id="hb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob" onclick="toggleM()"><span></span><span></span><span></span></button>
   </div>
@@ -394,7 +413,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <a href="#compare" onclick="closeM()">Compare</a>
     <a href="#install" onclick="closeM()">Install</a>
     <a href="#faq" onclick="closeM()">FAQ</a>
-    <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb" onclick="closeM()" style="color:var(--green-2);font-weight:700">Download Aspera Hub</a>
+    <a href="#install" onclick="closeM()" style="color:var(--green-2);font-weight:700">Download for Linux · Windows · macOS</a>
   </div>
 </nav>
 </header>
@@ -405,19 +424,23 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="hero-grid">
       <div class="fade">
-        <span class="hero-tag">Free forever · Linux desktop workspace</span>
+        <span class="hero-tag">Free forever · Linux · Windows · macOS</span>
         <h1 class="hero-h1">Aspera Hub<br><span class="grad">one warm workspace.</span></h1>
-        <p class="hero-sub"><b>Aspera Hub</b> is a single Linux window for the apps your office already uses — <b>WhatsApp, Arattai, Gmail, and Zoho</b>. Keep today’s apps <b>warm</b> for instant switching; the rest stay <b>cold</b>. Notes, AI Polish, Chrome extensions, smart downloads, and Low Memory Mode for thin clients are built in.</p>
+        <p class="hero-sub"><b>Aspera Hub</b> is one desktop window for the apps your office already uses — <b>WhatsApp, Arattai, Gmail, and Zoho</b> — on <b>Linux, Windows, and macOS</b>. Keep today’s apps <b>warm</b>; park the rest <b>cold</b>. Notes, AI Polish, extensions, and smart updates included.</p>
+        <div class="os-downloads" aria-label="Download Aspera Hub for every platform">
+          <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></a>
+          <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></a>
+          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">.zip · Apple Silicon</span></a>
+        </div>
         <div class="hero-ctas">
-          <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb for Linux</a>
+          <a class="btn btn-s" href="#install"><svg><use href="#g-dl"/></svg> Install guide</a>
           <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
         </div>
-        <p class="fine" style="margin:-12px 0 22px;max-width:52ch">Office fleet stays on Linux. <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest" style="color:var(--green-2);font-weight:600">Windows</a> · <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest" style="color:var(--green-2);font-weight:600">macOS</a> previews when attached — never replace the .deb.</p>
         <div class="stats">
           <div><span class="grad" data-version>v0.5.93</span><span>Latest</span></div>
+          <div><span class="grad">3 OS</span><span>Linux · Windows · Mac</span></div>
           <div><span class="grad">Free</span><span>Forever · MIT</span></div>
-          <div><span class="grad">MIT</span><span>Open source</span></div>
-          <div><span class="grad">.deb</span><span>Debian · Ubuntu · Mint</span></div>
+          <div><span class="grad">Open</span><span>Source</span></div>
         </div>
       </div>
 
@@ -461,6 +484,12 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     </div>
 
     <div class="runs fade">
+      <div class="runs-lab">Available on</div>
+      <div class="os-banner" style="margin-bottom:22px">
+        <span><em>Linux</em></span>
+        <span><em>Windows</em></span>
+        <span><em>macOS</em></span>
+      </div>
       <div class="runs-lab">Runs the apps you already use</div>
       <div class="runs-row">
         <span class="tag"><span class="ib" style="background:linear-gradient(160deg,#2bd06a,#128a3f)"><svg><use href="#g-chat"/></svg></span> WhatsApp</span>
@@ -544,16 +573,21 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <section class="sec" id="who">
   <div class="container">
     <div class="sec-head fade">
-      <h2 class="sh">Built for how Linux people <span class="grad">actually work</span></h2>
-      <p class="sh-sub">Not another browser window farm. A desktop shell for the apps you already trust — tuned for company fleets and everyday Linux desks.</p>
+      <h2 class="sh">Built for how people <span class="grad">actually work</span></h2>
+      <p class="sh-sub">Not another browser window farm. The same Hub on <b>Linux, Windows, and macOS</b> — for desks, fleets, and everyone who lives in WhatsApp, mail, and Zoho.</p>
     </div>
-    <div class="who">
+    <div class="os-banner fade" aria-label="Supported platforms">
+      <span><em>Linux</em> · Mint · Ubuntu · Debian</span>
+      <span><em>Windows</em> · Setup.exe</span>
+      <span><em>macOS</em> · Apple Silicon</span>
+    </div>
+    <div class="who" style="margin-top:28px">
       <div class="who-card fade"><div class="num">01 · Daily drivers</div><h3>Messaging + mail all day</h3><p>Keep WhatsApp, Arattai, and Gmail <b>warm</b> so switching is instant. Park Zoho CRM or Books <b>cold</b> until you need them — they stop quietly eating RAM.</p></div>
       <div class="who-card fade"><div class="num">02 · Multi-account</div><h3>Separate logins, one Hub</h3><p>Named <b>profiles</b> isolate sessions. Run personal and work WhatsApp, or several Gmail accounts, side by side — cookies never bleed between them.</p></div>
-      <div class="who-card fade"><div class="num">03 · Linux fleets</div><h3>Mint, Ubuntu, Debian</h3><p>Packaged as a <b>.deb</b> for amd64. Tuned for Linux Mint Cinnamon / XFCE and thin clients (HP t640, Cutefish) — tray, notifications, and Low Memory Mode that behave.</p></div>
+      <div class="who-card fade"><div class="num">03 · Every desk</div><h3>Linux · Windows · macOS</h3><p>Download for your OS and get the same warm workspace. Linux fleets keep the <b>.deb</b>; Windows gets Setup.exe; Mac gets a zip — one product, three platforms.</p></div>
     </div>
     <div class="flow">
-      <div class="flow-step fade"><div class="n">1</div><h3>Install once</h3><p>Download the <b>.deb</b>, install, launch <b>Aspera Hub</b> from your app menu. Electron is bundled — you never manage Chromium yourself.</p></div>
+      <div class="flow-step fade"><div class="n">1</div><h3>Install once</h3><p>Pick <b>Linux, Windows, or macOS</b>, install, launch <b>Aspera Hub</b>. Electron is bundled — you never manage Chromium yourself.</p></div>
       <div class="flow-step fade"><div class="n">2</div><h3>Add your catalog apps</h3><p>WhatsApp, Arattai, Gmail, Zoho Mail, CRM, Books, WorkDrive, Zoho One. Flame-mark the handful you live in. Cap: <b>10 apps</b> in the dock.</p></div>
       <div class="flow-step fade"><div class="n">3</div><h3>Work lighter</h3><p>Unread badges, tray, mute that sticks, focus, lock, <b>Notes</b>, <b>AI Polish</b>, Chrome extensions, and lean mode for 8&nbsp;GB PCs — without five browser windows forever.</p></div>
     </div>
@@ -731,8 +765,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <section class="sec sec-alt" id="compare">
   <div class="container">
     <div class="sec-head fade">
-      <h2 class="sh">Why Linux users pick <span class="grad">Hub</span></h2>
-      <p class="sh-sub">Same web apps you already use — with a shell that respects RAM, privacy, and a free forever promise.</p>
+      <h2 class="sh">Why teams pick <span class="grad">Hub</span></h2>
+      <p class="sh-sub">Same web apps you already use — on Linux, Windows, and macOS — with a shell that respects RAM, privacy, and a free forever promise.</p>
     </div>
     <div class="fade" style="overflow-x:auto">
       <table class="cmp">
@@ -754,7 +788,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
           <tr><th scope="row">Chrome extensions</th><td class="yes">Chrome Web Store in Hub apps</td><td class="yes">Yes</td><td class="partial">Varies</td></tr>
           <tr><th scope="row">Price</th><td class="yes">Free forever · MIT</td><td class="yes">Free browser</td><td class="partial">Often freemium / paid</td></tr>
           <tr><th scope="row">Cloud account required</th><td class="yes">None</td><td class="yes">None</td><td class="partial">Sometimes</td></tr>
-          <tr><th scope="row">Linux-first packaging</th><td class="yes">.deb · Mint/Ubuntu/Debian</td><td class="yes">—</td><td class="partial">Mixed</td></tr>
+          <tr><th scope="row">Linux · Windows · macOS</th><td class="yes">.deb · Setup.exe · Mac zip</td><td class="partial">OS browser only</td><td class="partial">Mixed</td></tr>
           <tr><th scope="row">Verified auto-update</th><td class="yes">SHA-256 · resume · jump to latest</td><td class="partial">OS / browser</td><td class="partial">Varies</td></tr>
         </tbody>
       </table>
@@ -767,10 +801,10 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="mission fade">
       <p class="pill pill-g" style="margin-bottom:18px">Our intention</p>
-      <h2 class="sh" style="margin-bottom:16px">Not built to earn money.<br><span class="grad">Built to give Linux a reliable Hub.</span></h2>
-      <p>Aspera Hub is free — and it always will be. We built it so Linux users have a secure, easy, lifetime-free workspace for the apps they already trust. No paywall. No freemium. No ads.</p>
-      <p class="quote">Built in the spirit of the Linux community.</p>
-      <p>Aspera Hub is the warm workspace for WhatsApp, Arattai, Gmail, and Zoho — made for Linux desktops that need speed without a heavy suite.</p>
+      <h2 class="sh" style="margin-bottom:16px">Not built to earn money.<br><span class="grad">Built for every desk.</span></h2>
+      <p>Aspera Hub is free — and it always will be. We built it so people on <b>Linux, Windows, and macOS</b> have a secure, easy, lifetime-free workspace for the apps they already trust. No paywall. No freemium. No ads.</p>
+      <p class="quote">One Hub. Three platforms. Free forever.</p>
+      <p>Aspera Hub is the warm workspace for WhatsApp, Arattai, Gmail, and Zoho — made for desktops that need speed without a heavy suite.</p>
       <p style="font-size:14px;color:var(--t3)">Built by Aspera Technologies · asperahub.com</p>
     </div>
   </div>
@@ -780,22 +814,44 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <section class="sec sec-alt" id="install">
   <div class="container">
     <div class="sec-head fade">
-      <h2 class="sh">Running in about a minute</h2>
-      <p class="sh-sub">Download the <b style="color:var(--t1)">.deb</b>, install it, and launch <b style="color:var(--t1)">Aspera Hub</b> from your app menu.</p>
+      <h2 class="sh">Download for your OS</h2>
+      <p class="sh-sub"><b style="color:var(--t1)">Linux, Windows, and macOS</b> — pick your platform, install once, launch <b style="color:var(--t1)">Aspera Hub</b>.</p>
     </div>
-    <div class="inst">
-      <div class="distro fade"><span>Debian</span><span>Ubuntu</span><span>Linux Mint</span><span>amd64</span></div>
+    <div class="os-banner fade" style="margin-bottom:28px">
+      <span><em>Linux</em></span><span><em>Windows</em></span><span><em>macOS</em></span>
+    </div>
+    <div class="plat fade">
+      <article>
+        <div class="os-kicker">Linux</div>
+        <h3>Debian · Ubuntu · Mint</h3>
+        <p>Install the <b>.deb</b>, then launch Aspera Hub from your app menu. Tuned for Mint Cinnamon / XFCE fleets.</p>
+        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb</a>
+      </article>
+      <article>
+        <div class="os-kicker">Windows</div>
+        <h3>Windows 10 / 11</h3>
+        <p>Run <b>AsperaHubSetup.exe</b>. On first open, Windows SmartScreen may ask you to confirm — choose <b>Run anyway</b>, then open Hub.</p>
+        <a class="btn btn-p" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHubSetup.exe"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download Windows</a>
+      </article>
+      <article>
+        <div class="os-kicker">macOS</div>
+        <h3>Apple Silicon</h3>
+        <p>Unzip <b>AsperaHub-macOS.zip</b>, drag Aspera Hub into Applications. If Gatekeeper blocks, right-click → Open.</p>
+        <a class="btn btn-p" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHub-macOS.zip"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download macOS</a>
+      </article>
+    </div>
+    <div class="inst" style="margin-top:36px">
+      <div class="distro fade"><span>Linux tip</span><span>Debian</span><span>Ubuntu</span><span>Linux Mint</span><span>amd64</span></div>
       <div class="term fade">
         <div class="term-hd"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">bash</span><button class="copy" id="copyBtn" type="button">📋 Copy</button></div>
-<pre id="cmd"><span class="c"># Recommended — or just double-click the downloaded .deb</span>
+<pre id="cmd"><span class="c"># Linux — or just double-click the downloaded .deb</span>
 <span class="g">sudo apt install</span> ./asperadock_<span class="v" id="deb-ver">0.5.93</span>_amd64.deb
 
 <span class="c"># Alternative if apt install of a local file is unavailable</span>
 <span class="g">sudo dpkg -i</span> asperadock_*_amd64.deb
 <span class="g">sudo apt-get install -f</span></pre>
       </div>
-      <p class="note fade">The package is named <b>asperadock</b> (kept stable so your logins survive updates) — the launcher and About screen show <b>Aspera Hub</b>. After that, updates arrive in-app from GitHub Releases.</p>
-      <div class="fade" style="text-align:center;margin-top:24px"><a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download the latest .deb</a></div>
+      <p class="note fade">The Linux package is named <b>asperadock</b> (stable so logins survive updates) — the launcher shows <b>Aspera Hub</b>. Updates arrive in-app from GitHub Releases on every platform.</p>
     </div>
   </div>
 </section>
@@ -806,8 +862,9 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="sec-head fade"><h2 class="sh">Good to know</h2></div>
     <div class="faq">
       <details class="fade" open><summary>Is it really free?</summary><div class="ans">Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license. 100% free for life.</div></details>
-      <details class="fade"><summary>Which Linux distros are supported?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
-      <details class="fade"><summary>How is it different from Rambox or a browser?</summary><div class="ans">You choose which apps stay warm. Browsers may discard background tabs without asking; heavy suites often keep everything loaded. Hub also gives you badges, a notification center, tray, mute that sticks, focus, lock, smart downloads, link open choices, Notes, Chrome extensions, Google web search, Low Memory Mode, and isolated logins — free and Linux-first. It does not forward chats between WhatsApp and Arattai.</div></details>
+      <details class="fade"><summary>Which platforms are supported?</summary><div class="ans"><b>Linux, Windows, and macOS.</b> Linux: Debian / Ubuntu / Mint <b>.deb</b> (amd64). Windows: <b>AsperaHubSetup.exe</b>. macOS: <b>AsperaHub-macOS.zip</b> (Apple Silicon). Same Hub features on every OS.</div></details>
+      <details class="fade"><summary>Which Linux distros work best?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
+      <details class="fade"><summary>How is it different from Rambox or a browser?</summary><div class="ans">You choose which apps stay warm. Browsers may discard background tabs without asking; heavy suites often keep everything loaded. Hub also gives you badges, a notification center, tray, mute that sticks, focus, lock, smart downloads, link open choices, Notes, Chrome extensions, Google web search, Low Memory Mode, and isolated logins — free on Linux, Windows, and macOS. It does not forward chats between WhatsApp and Arattai.</div></details>
       <details class="fade"><summary>What is Low Memory Mode?</summary><div class="ans">An optional setting for low-RAM / thin-client PCs (about 8&nbsp;GB, HP t640, Cutefish, Mint XFCE). It reduces warm apps, turns GPU off, throttles idle tabs, and pauses messengers when Hub is unfocused — so CPU does not sit near full load while you use other apps. Leave it off on faster 16&nbsp;GB machines for snappier switching.</div></details>
       <details class="fade"><summary>Can I open a link in Chrome instead of Hub?</summary><div class="ans">Yes. Right-click any link → <b>Open in default browser</b>, or set link handling in Settings (Hub tab, external browser, ask, or block). <b>Open in Hub tab</b> is always available too.</div></details>
       <details class="fade"><summary>What happens if I download the same file twice?</summary><div class="ans">Hub asks <b>Replace / Keep both / Cancel</b> instead of silently creating <code>(1)</code> / <code>(2)</code> copies. Keep both still uses the safe numbered filename when you want it.</div></details>
@@ -826,7 +883,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="lim fade" style="margin-top:28px">
       <h3>Honest limits</h3>
       <ul>
-        <li>Primary package is <b>amd64 .deb</b> for Debian-family desktops.</li>
+        <li>Ships for <b>Linux (.deb)</b>, <b>Windows (Setup.exe)</b>, and <b>macOS (zip)</b>. First launch on Windows/macOS may show SmartScreen / Gatekeeper until you confirm Open / Run.</li>
         <li>Hub pins are <b>Arattai only</b> — not WhatsApp.</li>
         <li>Hub does <b>not</b> forward messages between WhatsApp and Arattai.</li>
         <li>Aspera AI (Polish, summarize, suggest reply) works on Arattai, Gmail, and Zoho Mail. WhatsApp AI requires turning Safe Mode off. Hub <b>never auto-sends</b>.</li>
@@ -844,12 +901,13 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="cta fade">
       <h2>Get <span class="grad">Aspera Hub</span></h2>
-      <p>One Linux window for WhatsApp, Arattai, Gmail and Zoho — warm where it counts, lean on thin clients, free forever.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb for Linux</a>
-        <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
+      <p>One warm window for WhatsApp, Arattai, Gmail and Zoho — on <b>Linux, Windows, and macOS</b>. Free forever.</p>
+      <div class="os-downloads">
+        <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></a>
+        <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Download Setup.exe</span></a>
+        <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">Download .zip</span></a>
       </div>
-      <p class="fine"><span data-version>v0.5.93</span> · Debian / Ubuntu / Mint · amd64 · MIT licensed · <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest" style="color:var(--green-2)">Windows</a> · <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest" style="color:var(--green-2)">macOS</a> preview</p>
+      <p class="fine"><span data-version>v0.5.93</span> · Linux · Windows · macOS · MIT licensed</p>
     </div>
   </div>
 </section>
@@ -862,8 +920,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="foot-grid">
       <div class="foot-col">
         <a href="#top" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-family:var(--fd);font-size:18px;font-weight:700;text-decoration:none" aria-label="Aspera Hub home"><img src="favicon-64.png" alt="" width="28" height="28" style="display:block;border-radius:7px"><span class="grad">Aspera Hub</span></a>
-        <p>Free Linux workspace by Aspera Technologies. One warm window for WhatsApp, Arattai, Gmail, and Zoho.</p>
-        <p style="color:var(--t3);font-size:12px;margin-top:4px">asperahub.com · Built in the spirit of the Linux community</p>
+        <p>Free workspace by Aspera Technologies for <b>Linux, Windows, and macOS</b>. One warm window for WhatsApp, Arattai, Gmail, and Zoho.</p>
+        <p style="color:var(--t3);font-size:12px;margin-top:4px">asperahub.com · Free forever on every platform</p>
       </div>
       <div class="foot-col">
         <h5>Product</h5>
@@ -877,9 +935,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       </div>
       <div class="foot-col">
         <h5>Download</h5>
-        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb">Latest .deb</a>
-        <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All releases</a>
+        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/asperadock_0.5.93_amd64.deb">Linux .deb</a>
+        <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHubSetup.exe">Windows Setup</a>
+        <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.93/AsperaHub-macOS.zip">macOS zip</a>
         <a href="#install">Install guide</a>
+        <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All releases</a>
       </div>
       <div class="foot-col">
         <h5>Source</h5>
