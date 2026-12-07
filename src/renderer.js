@@ -2519,10 +2519,18 @@ document.getElementById('zoho-crm-test-btn')?.addEventListener('click', async ()
   }
 });
 document.getElementById('zoho-crm-clear-btn')?.addEventListener('click', async () => {
-  if (!confirm('Clear Zoho CRM credentials from this PC?')) return;
+  if (
+    !confirm(
+      'Clear Zoho CRM / company fleet from this PC?\n\nThis removes the Fleet API URL, device token, and any local Zoho keys stored here.',
+    )
+  ) {
+    return;
+  }
   try {
     await window.asperadock.zohoCrmClear();
-    setZohoCrmFeedback('Cleared.');
+    // Refresh state before painting — broadcast may not have landed yet.
+    state = await window.asperadock.getState();
+    setZohoCrmFeedback('Cleared fleet URL, device token, and local Zoho keys.');
     fillSettingsForm();
   } catch (err) {
     setZohoCrmFeedback(String(err?.message || err), true);
