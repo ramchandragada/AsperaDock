@@ -44,6 +44,7 @@ export default async function handler(req, res) {
   }
 
   let inviteId = '';
+  let inviteLabel = '';
   if (auth.mode === 'invite') {
     const consumed = await consumeInvite(auth.inviteCode, process.env);
     if (!consumed.ok) {
@@ -52,6 +53,7 @@ export default async function handler(req, res) {
       return;
     }
     inviteId = consumed.invite.id;
+    inviteLabel = String(consumed.invite.label || '').trim();
   }
 
   const body = await readJsonBody(req);
@@ -59,7 +61,8 @@ export default async function handler(req, res) {
     const enrolled = await enrollDevice(
       {
         machineId: body.machineId || body.deviceId || '',
-        label: body.label || '',
+        // Prefer IT label from /admin invite (e.g. "Ram Windows laptop")
+        label: inviteLabel || body.label || '',
         hostname: body.hostname || '',
         platform: body.platform || '',
         hubVersion: body.hubVersion || body.version || '',
