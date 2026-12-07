@@ -92,7 +92,10 @@ module.exports = {
       name: '@electron-forge/maker-squirrel',
       platforms: ['win32'],
       config: {
+        // NuGet / AUMID package id (no spaces). Toast header resolves via
+        // Start Menu shortcut titled below — keep in sync with windowsAppId.js.
         name: 'asperadock',
+        title: 'Aspera Hub',
         authors: 'Aspera',
         exe: 'asperadock.exe',
         setupExe: 'AsperaHubSetup.exe',

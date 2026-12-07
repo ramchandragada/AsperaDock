@@ -37,6 +37,17 @@ npm run make -- --targets @electron-forge/maker-squirrel
 npm run publish:windows
 ```
 
+## Notifications (AppUserModelID)
+
+Squirrel writes Start Menu shortcuts with AUMID
+`com.squirrel.asperadock.asperadock`. The app must call
+`app.setAppUserModelId` with that same string **before** `ready`, and the
+shortcut title must be **Aspera Hub** (`forge` squirrel `title`). Otherwise
+Windows toast headers show `com.squirrel.asperadock.asperad…`.
+
+After upgrading, if the old toast header remains: reinstall once (or delete
+the old Start Menu shortcut and re-run Setup) so shortcuts pick up the title.
+
 ## Support posture
 
 - Primary CTA and docs remain Debian / Ubuntu / Mint.

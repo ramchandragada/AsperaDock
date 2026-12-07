@@ -135,6 +135,7 @@ import {
   linuxNeedsDelayedMaximize,
   linuxUsesOpaqueOverlays,
 } from './linuxDesktop.js';
+import { windowsSquirrelAppUserModelId } from './windowsAppId.js';
 import {
   clearMessagingLeftSearchJs,
   composeReplyJs,
@@ -407,6 +408,7 @@ import fs from 'node:fs';
 registerChromeScheme();
 
 const require = createRequire(import.meta.url);
+
 // Windows Squirrel first-run hook. Never hard-require it — Forge+Vite does not
 // ship node_modules into the asar, so a bare require crashes Linux .deb installs.
 if (process.platform === 'win32') {
@@ -416,6 +418,19 @@ if (process.platform === 'win32') {
     }
   } catch {
     // ignore — module absent in packaged Linux builds
+  }
+  // Must match the Start Menu shortcut AUMID Squirrel writes, or Windows toast
+  // headers show "com.squirrel.asperadock.asperad…" instead of "Aspera Hub".
+  // Call before ready — Linux path untouched.
+  try {
+    app.setAppUserModelId(windowsSquirrelAppUserModelId());
+  } catch {
+    // ignore on older Electron
+  }
+  try {
+    app.setName('Aspera Hub');
+  } catch {
+    // ignore
   }
 }
 
