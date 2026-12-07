@@ -23,6 +23,12 @@ test('synthesizeManifestFromGithubRelease builds manifest from release assets', 
           'https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.39/AsperaHubSetup.exe',
         size: 888,
       },
+      {
+        name: 'AsperaHub-macOS.zip',
+        browser_download_url:
+          'https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.39/AsperaHub-macOS.zip',
+        size: 777,
+      },
     ],
   });
   assert.ok(manifest);
@@ -32,6 +38,7 @@ test('synthesizeManifestFromGithubRelease builds manifest from release assets', 
   assert.equal(manifest.files.deb.size, 123456789);
   assert.equal(manifest.files.deb.sha256, undefined);
   assert.equal(manifest.files.win.size, 888);
+  assert.equal(manifest.files.mac.size, 777);
 });
 
 test('synthesizeManifestFromGithubRelease returns null without install artifacts', () => {
