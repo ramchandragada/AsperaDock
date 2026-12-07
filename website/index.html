@@ -421,6 +421,146 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 .failover{font-size:13px;color:var(--t2);margin-top:10px;line-height:1.6}
 .failover b{color:var(--t1)}
 
+/* ── Density & continuity (desktop + mobile) ── */
+.sec{padding:52px 0}
+.sec-head{margin-bottom:28px}
+.sec-head .sh-sub{max-width:640px}
+.hero{padding:48px 0 36px}
+.hero-grid{gap:40px;align-items:start}
+.hero-tag{margin-bottom:14px}
+.hero-h1{margin-bottom:14px}
+.hero-sub{margin-bottom:16px;line-height:1.65}
+.privacy-line{margin:0 0 12px}
+.trust-bar{margin:0 0 14px;padding:10px 12px;gap:8px 14px}
+.os-downloads{margin-bottom:14px}
+.hero-ctas{margin-bottom:18px}
+.stats{gap:18px 26px}
+.runs{margin-top:28px;padding-top:22px}
+.runs-lab{margin-bottom:12px}
+.temp{gap:14px}
+.tcard{padding:22px}
+.recent{gap:10px}
+.fgrid,.msg-grid{gap:12px}
+.feat,.msg-card{padding:18px}
+.feat .fi,.msg-card .fi{margin-bottom:12px}
+.flow{margin-top:18px;gap:12px}
+.flow-step{padding:18px}
+.who-card,.aud-card{padding:20px}
+.audience{gap:12px}
+.settings-strip{margin-top:22px;padding:18px}
+.ram-demo{margin-top:22px}
+.ram-chart{height:132px}
+.cta{padding:36px 24px;border-radius:18px}
+.cta p{margin:0 auto 18px}
+.mission{max-width:720px}
+.mission p{margin-bottom:12px;font-size:16px;line-height:1.65}
+#guide.sec{padding:18px 0 6px}
+#recent.sec{padding-top:28px}
+.app-desc{margin-top:18px;gap:10px}
+.app-desc article{padding:14px 16px}
+.toc{gap:8px;margin-bottom:0}
+.keys{gap:8px 20px}
+.key-row{padding:10px 0}
+.faq details{margin-bottom:8px}
+.faq summary{padding:14px 16px;font-size:15px}
+.faq .ans{padding:0 16px 14px;font-size:14px}
+.plat article{padding:18px}
+.build-card{padding:18px}
+.foot-grid{padding:36px 0 24px;gap:24px}
+.lim{margin-top:20px;padding:18px}
+.sec-list{gap:12px}
+.sec-list li{padding:14px 16px}
+
+@media(max-width:900px){
+  .container{padding:0 18px}
+  .sec{padding:40px 0}
+  .sec-head{margin-bottom:20px}
+  .hero{padding:28px 0 24px}
+  .hero-grid{gap:24px}
+  .hero-h1{font-size:clamp(30px,7.5vw,44px);letter-spacing:-1px}
+  .hero-sub{font-size:15.5px;max-width:none}
+  .trust-bar{display:grid;grid-template-columns:1fr 1fr;max-width:none}
+  .os-downloads{max-width:none}
+  .stats{gap:14px 20px}
+  .stats span:first-child{font-size:20px}
+  .runs{margin-top:22px;padding-top:18px}
+  .toc{
+    justify-content:flex-start;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    padding-bottom:6px;
+    max-width:none;
+  }
+  .toc a{flex:0 0 auto}
+  .cta{padding:28px 18px}
+  .ram-demo .ram-hd{flex-direction:column;align-items:flex-start}
+  .ram-toggles{width:100%;justify-content:stretch}
+  .ram-toggles button{flex:1}
+  .nav-btns .btn-s{display:none}
+  .settings-chips{gap:6px}
+  .settings-chips span{padding:6px 10px;font-size:12px}
+  #guide.sec{padding:14px 0 4px}
+  #recent.sec{padding-top:24px}
+}
+
+@media(max-width:560px){
+  .container{padding:0 14px}
+  .sec{padding:32px 0}
+  .sec-head{margin-bottom:16px}
+  .sh{font-size:clamp(24px,7vw,30px);letter-spacing:-.6px;margin-bottom:8px}
+  .sh-sub{font-size:14.5px}
+  .hero{padding:20px 0 18px}
+  .hero-tag{margin-bottom:10px;font-size:11px;padding:4px 10px}
+  .hero-h1{margin-bottom:10px}
+  .hero-sub{font-size:14.5px;margin-bottom:12px;line-height:1.6}
+  .privacy-line{padding:10px 12px;font-size:13px;margin-bottom:10px}
+  .trust-bar{padding:8px 10px;gap:6px 8px;margin-bottom:12px}
+  .trust-bar li{font-size:11.5px}
+  .os-dl{padding:12px 12px;gap:10px;border-radius:12px}
+  .os-dl .os-name{font-size:15px}
+  .os-dl .os-file{font-size:11px}
+  .brand-ico.lg{width:28px;height:28px;border-radius:8px}
+  .hero-ctas{gap:8px;margin-bottom:14px}
+  .hero-ctas .btn{padding:10px 14px;font-size:13px}
+  .stats{gap:12px 16px}
+  .stats span:first-child{font-size:18px}
+  .stats span:last-child{font-size:10px}
+  .runs-lab{margin-bottom:10px;font-size:10px}
+  .os-banner{gap:8px}
+  .os-banner span{padding:6px 10px;font-size:12.5px}
+  .tag,.achip{padding:7px 10px 7px 7px;font-size:13px;gap:7px}
+  .brand-ico{width:24px;height:24px;border-radius:7px}
+  .tw-wrap{margin:0 auto;max-width:420px}
+  .win{border-radius:14px}
+  .wbody{grid-template-columns:96px 1fr;height:220px}
+  .rail{gap:6px;padding:8px 10px}
+  .app{width:28px;height:28px;border-radius:7px}
+  .rail .word{display:none}
+  .rail .utils{margin-left:auto;gap:8px}
+  .feat,.msg-card,.who-card,.aud-card,.tcard,.rcard,.build-card,.plat article{padding:16px 14px;border-radius:14px}
+  .aud-card h3{font-size:18px}
+  .cta{padding:24px 14px;border-radius:14px}
+  .cta h2{margin-bottom:8px}
+  .cta p{font-size:14.5px;margin-bottom:14px}
+  .mission p{font-size:15px}
+  .faq summary{padding:12px 14px;font-size:14.5px}
+  .term pre{padding:14px;font-size:12px;line-height:1.7}
+  .foot-grid{padding:28px 0 18px;gap:20px}
+  .foot-bottom{padding:14px 0;gap:8px;font-size:11.5px}
+  .cmp{font-size:13px}
+  .cmp th,.cmp td{padding:10px 8px}
+  .keys{grid-template-columns:1fr}
+  .key-row{grid-template-columns:1fr;gap:4px}
+  .key-row kbd{justify-self:start}
+  .btn-p,.btn-s{min-height:44px}
+  .hb{padding:10px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  .mob a{padding:14px 0;font-size:16px}
+  #guide.sec{padding:12px 0 2px}
+  #recent.sec{padding-top:20px}
+}
+
 </style>
 <noscript><style>.fade{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -613,7 +753,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 
 
 <!-- JUMP -->
-<section class="sec" style="padding:28px 0 0" id="guide">
+<section class="sec" id="guide">
   <div class="container">
     <div class="toc fade">
       <a href="#crm-desk">CRM-aware desk</a>
@@ -710,7 +850,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 </section>
 
 <!-- RECENT -->
-<section class="sec" id="recent" style="padding-top:40px">
+<section class="sec" id="recent">
   <div class="container">
     <div class="sec-head fade">
       <h2 class="sh">What’s new in recent builds</h2>
