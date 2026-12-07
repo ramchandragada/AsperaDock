@@ -33,7 +33,7 @@ Token hashes are stored in **private** Vercel Blob under a secret pathname (`@ve
 | `POST` | `/api/devices/register` | Enroll PC (shared token) → `{ deviceToken, device }` |
 | `POST` | `/api/zoho-deals/lookup` | Search Deals (`{ "q": "keyword" }`) |
 | `GET` | `/api/health` | Auth + Zoho env ready |
-| `GET` | `/ahf7k2m9qx4p` | Device console (password login; slug in `lib/adminUiPath.js`) |
+| `GET` | `/ahf7k2m9qx4p` | Device console (`public/ahf7k2m9qx4p.html`; slug in `lib/adminUiPath.js`) |
 | `POST` | `/api/admin/login` | Admin session cookie |
 | `GET` | `/api/admin/devices` | List devices (admin session) |
 | `POST` | `/api/admin/devices/:id/revoke` | Immediate revoke |
