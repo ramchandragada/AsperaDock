@@ -14689,7 +14689,7 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
     return {
       ok: false,
       error:
-        'Paste a one-time invite (ahf-inv_…) from /admin into Fleet token, then Connect.',
+        'Paste a one-time invite (ahf-inv_…) from the fleet console into Fleet token, then Connect.',
     };
   }
   const tokenBeforeEnroll = token;
@@ -14707,7 +14707,7 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
         ok: false,
         error:
           (probed.error || 'Fleet token rejected.') +
-          ' Clear the token field, paste a fresh one-time invite from /admin, then Connect again.',
+          ' Clear the token field, paste a fresh one-time invite from the fleet console, then Connect again.',
       };
     }
   }

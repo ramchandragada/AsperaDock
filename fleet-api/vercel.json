@@ -8,8 +8,8 @@
   },
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/admin/", "destination": "/admin.html" }
+    { "source": "/ahf7k2m9qx4p", "destination": "/admin.html" },
+    { "source": "/ahf7k2m9qx4p/", "destination": "/admin.html" }
   ],
   "headers": [
     {
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "source": "/admin",
+      "source": "/ahf7k2m9qx4p",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]

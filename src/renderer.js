@@ -2382,7 +2382,7 @@ async function pullZohoCrmFromFleet() {
   // Password fields show dots for "[configured]" — Connect must get a fresh invite paste.
   if (!pasted) {
     setZohoCrmFeedback(
-      'Clear the Fleet token field, paste a fresh one-time invite (ahf-inv_… from /admin), then click Connect company fleet again.',
+      'Clear the Fleet token field, paste a fresh one-time invite (ahf-inv_… from the fleet console), then click Connect company fleet again.',
       true,
     );
     tokenInput?.focus();
@@ -2391,7 +2391,7 @@ async function pullZohoCrmFromFleet() {
   }
   if (!/^ahf-inv_/i.test(pasted) && !/^ahf_[a-f0-9]{16}_/i.test(pasted)) {
     setZohoCrmFeedback(
-      'Paste a one-time invite from /admin (starts with ahf-inv_). The master fleet token will not work.',
+      'Paste a one-time invite from the fleet console (starts with ahf-inv_). The master fleet token will not work.',
       true,
     );
     return;
