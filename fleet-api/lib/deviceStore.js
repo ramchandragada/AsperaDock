@@ -1,18 +1,13 @@
 /**
  * Fleet device registry.
- * Uses one Vercel Blob JSON file when BLOB_READ_WRITE_TOKEN is set;
+ * Uses one private Vercel Blob JSON file when BLOB_READ_WRITE_TOKEN is set;
  * falls back to in-memory for local tests.
  * Stores token hashes only — never plaintext device tokens.
- *
- * Note: current @vercel/blob SDK only allows access:"public". The registry
- * pathname includes a secret segment so the URL is not guessable.
  */
 import crypto from 'node:crypto';
 
 /** @type {{ version: number, devices: Record<string, object> } | null} */
 let memoryRegistry = null;
-/** @type {string | null} */
-let cachedBlobUrl = null;
 
 function useMemory(env = process.env) {
   return !String(env.BLOB_READ_WRITE_TOKEN || '').trim();
@@ -36,7 +31,6 @@ function emptyRegistry() {
 /** Reset in-memory store (tests only). */
 export function resetMemoryDeviceStore() {
   memoryRegistry = emptyRegistry();
-  cachedBlobUrl = null;
 }
 
 export function hashDeviceToken(token) {
@@ -82,6 +76,13 @@ function publicDevice(record) {
   };
 }
 
+async function streamToText(stream) {
+  if (!stream) return '';
+  if (typeof stream === 'string') return stream;
+  const res = new Response(stream);
+  return res.text();
+}
+
 async function readRegistry(env = process.env) {
   if (useMemory(env)) {
     if (!memoryRegistry) memoryRegistry = emptyRegistry();
@@ -90,43 +91,45 @@ async function readRegistry(env = process.env) {
 
   const token = env.BLOB_READ_WRITE_TOKEN;
   const pathname = registryPath(env);
-  const { list, put } = await import('@vercel/blob');
+  const { get, put } = await import('@vercel/blob');
 
-  // Prefer cached URL from last put; otherwise discover via list.
-  let url = cachedBlobUrl;
-  if (!url) {
-    const page = await list({ prefix: pathname, token, limit: 10 });
-    const hit = (page.blobs || []).find((b) => b.pathname === pathname);
-    url = hit?.url || null;
-  }
-
-  if (!url) {
-    const fresh = emptyRegistry();
-    const saved = await put(pathname, JSON.stringify(fresh), {
-      access: 'public',
-      contentType: 'application/json',
-      addRandomSuffix: false,
-      allowOverwrite: true,
-      cacheControlMaxAge: 60,
+  try {
+    const result = await get(pathname, {
+      access: 'private',
       token,
+      useCache: false,
     });
-    cachedBlobUrl = saved.url;
-    return fresh;
+    if (!result || result.statusCode === 404) {
+      // fall through to create
+    } else {
+      const text = await streamToText(result.stream);
+      const json = text ? JSON.parse(text) : null;
+      if (json && typeof json === 'object') {
+        if (!json.devices || typeof json.devices !== 'object') {
+          return { version: 1, devices: {} };
+        }
+        return json;
+      }
+    }
+  } catch (error) {
+    const msg = String(error?.message || error || '');
+    if (!/404|not found|BlobNotFound/i.test(msg)) {
+      // If get fails for other reasons, still try create-on-write path below
+      // only when clearly missing.
+      if (!/not found|404/i.test(msg)) throw error;
+    }
   }
 
-  const res = await fetch(url, { cache: 'no-store' });
-  if (res.status === 404) {
-    return emptyRegistry();
-  }
-  if (!res.ok) {
-    throw new Error(`Device registry read failed (${res.status})`);
-  }
-  const json = await res.json().catch(() => null);
-  if (!json || typeof json !== 'object') return emptyRegistry();
-  if (!json.devices || typeof json.devices !== 'object') {
-    return { version: 1, devices: {} };
-  }
-  return json;
+  const fresh = emptyRegistry();
+  await put(pathname, JSON.stringify(fresh), {
+    access: 'private',
+    contentType: 'application/json',
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    cacheControlMaxAge: 60,
+    token,
+  });
+  return fresh;
 }
 
 async function writeRegistry(registry, env = process.env) {
@@ -135,15 +138,14 @@ async function writeRegistry(registry, env = process.env) {
     return registry;
   }
   const { put } = await import('@vercel/blob');
-  const saved = await put(registryPath(env), JSON.stringify(registry), {
-    access: 'public',
+  await put(registryPath(env), JSON.stringify(registry), {
+    access: 'private',
     contentType: 'application/json',
     addRandomSuffix: false,
     allowOverwrite: true,
     cacheControlMaxAge: 60,
     token: env.BLOB_READ_WRITE_TOKEN,
   });
-  cachedBlobUrl = saved.url;
   return registry;
 }
 
