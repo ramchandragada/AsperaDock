@@ -1,0 +1,95 @@
+# Windows Aspera Hub (preview) — isolated from Linux Deploy.
+#
+# Rules:
+#  - Never builds or replaces the .deb.
+#  - Never runs on ubuntu Deploy runners.
+#  - Publish only merges files.win into an existing release that already has .deb.
+#  - PR builds upload CI artifacts only (no GitHub Release mutation).
+
+name: Windows Aspera Hub
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'forge.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'assets/icon.ico'
+      - 'scripts/publish-windows.mjs'
+      - 'src/windowsRelease.js'
+      - 'src/updatePackaging.js'
+      - '.github/workflows/windows.yml'
+  workflow_run:
+    workflows: ['Deploy Aspera Hub']
+    types: [completed]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-asperadock-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    # After Deploy: only continue when Linux deploy succeeded.
+    if: >
+      github.event_name != 'workflow_run' ||
+      github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # workflow_run checks out default branch; pin to the deploy commit when present.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install npm deps
+        run: npm ci
+
+      - name: Build Windows Setup.exe
+        run: npm run make -- --targets @electron-forge/maker-squirrel
+
+      - name: Upload CI artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AsperaHubSetup-windows
+          path: |
+            out/make/squirrel.windows/**/AsperaHubSetup.exe
+            out/make/squirrel.windows/**/RELEASES
+            out/make/squirrel.windows/**/*-full.nupkg
+          if-no-files-found: error
+
+      - name: Merge Windows into existing Linux release
+        # Only after a successful Linux Deploy (or manual dispatch on master).
+        if: >
+          github.event_name == 'workflow_run' ||
+          (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/master')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/publish-windows.mjs
+
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "## Windows Aspera Hub"
+            echo ""
+            echo "- Linux Deploy / \`.deb\` path is unchanged."
+            echo "- Artifact: \`AsperaHubSetup.exe\`"
+            if [ "${{ github.event_name }}" = "pull_request" ]; then
+              echo "- PR build only — no release upload."
+            else
+              echo "- Merged \`files.win\` into \`latest.json\` (required \`files.deb\` preserved)."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -77,6 +77,12 @@ export function synthesizeManifestFromGithubRelease(release) {
     if (lower.endsWith('.deb')) files.deb = meta;
     else if (lower.endsWith('.appimage')) files.appimage = meta;
     else if (lower.endsWith('.rpm')) files.rpm = meta;
+    else if (
+      lower === 'asperahubsetup.exe' ||
+      (lower.endsWith('.exe') && lower.includes('setup'))
+    ) {
+      files.win = meta;
+    }
   }
 
   if (!Object.keys(files).length) return null;

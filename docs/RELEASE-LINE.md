@@ -20,6 +20,9 @@ and multi-CRM isolation — flooding support and interrupting work.
 2. Push to `master` runs **Deploy Aspera Hub** (`.github/workflows/deploy.yml`)
 3. That workflow builds the `.deb` and publishes via `scripts/publish-update.mjs`
 4. `publish-update` runs **`scripts/assert-release-from-master.mjs`** first
+5. **Windows preview only:** `Windows Aspera Hub` may then attach `AsperaHubSetup.exe`
+   and merge `files.win` into `latest.json` — it must **never** remove `files.deb`
+   (see `docs/WINDOWS.md`). Linux Deploy stays the sole owner of the `.deb`.
 
 ### Manual (laptop / agent)
 

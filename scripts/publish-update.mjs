@@ -17,7 +17,9 @@
  * Publish flow (avoids update 404 races):
  *   assert on master → draft release → upload .deb → upload latest.json → verify → publish
  *
- * See docs/RELEASE-LINE.md — never publish from an unmerged feature branch.
+ * Linux-only artifact owner. Windows Setup.exe is attached later by
+ * scripts/publish-windows.mjs (merge-safe; never strips files.deb).
+ * See docs/RELEASE-LINE.md and docs/WINDOWS.md.
  */
 
 import fs from 'node:fs';
@@ -219,10 +221,16 @@ function assertDraftAssetsPresent(expectedNames) {
   return true;
 }
 
+// Never pick up Windows .exe here — that path is scripts/publish-windows.mjs.
 const artifacts = walk(makeDir).filter((f) => /\.(AppImage|deb|rpm)$/i.test(f));
 if (!artifacts.length) {
   console.error('No .AppImage/.deb/.rpm artifacts found under out/make.');
   process.exit(1);
+}
+if (walk(makeDir).some((f) => /\.exe$/i.test(f))) {
+  console.warn(
+    'Note: Windows .exe present under out/make — ignored by Linux publish (use publish-windows.mjs).',
+  );
 }
 
 const publishDir = path.join(root, 'out', 'publish');
@@ -286,7 +294,8 @@ const body = [
   notesBlock,
   '',
   '## Install',
-  '- **Debian / Ubuntu / Mint:** download the `.deb` and install (or let Aspera Hub auto-update).',
+  '- **Debian / Ubuntu / Mint (fleet):** download the `.deb` and install (or let Aspera Hub auto-update).',
+  '- **Windows (preview):** `AsperaHubSetup.exe` when attached by the Windows workflow — Linux `.deb` remains the primary release.',
   '',
   '_Electron runtime is bundled — users never update Electron separately._',
 ].join('\n');

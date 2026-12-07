@@ -8,11 +8,12 @@
  * How it works:
  *  - Fetches a small JSON manifest (latest.json) from updateFeedUrl.
  *  - Compares versions (semver-ish) against app.getVersion().
- *  - Downloads the matching artifact for this install type (AppImage / deb / rpm),
+ *  - Downloads the matching artifact for this install type (AppImage / deb / rpm / win),
  *    verifies SHA-256, then installs:
  *      AppImage → overwrite in place + relaunch (fully seamless)
  *      deb/rpm  → systemd-run + pkexec (or xdg-open .deb) + relaunch
  *                 (never pkexec as a direct Electron child — NO_NEW_PRIVS)
+ *      win      → open AsperaHubSetup.exe (Windows preview; Linux .deb untouched)
  *      dev/zip  → notify + reveal file (manual)
  *
  * Manifest shape (host anywhere static):
@@ -23,7 +24,8 @@
  *   "mandatory": false,
  *   "files": {
  *     "appimage": { "url": "https://.../AsperaDock-0.2.0.AppImage", "sha256": "…", "size": 123 },
- *     "deb":      { "url": "https://.../asperadock_0.2.0_amd64.deb",  "sha256": "…", "size": 123 }
+ *     "deb":      { "url": "https://.../asperadock_0.2.0_amd64.deb",  "sha256": "…", "size": 123 },
+ *     "win":      { "url": "https://.../AsperaHubSetup.exe", "sha256": "…", "size": 123 }
  *   }
  * }
  */
@@ -63,6 +65,10 @@ import {
   shouldJumpToNewerUpdate,
   MAX_UPDATE_LATEST_HOPS,
 } from './updateFeedResolve.js';
+import {
+  detectPackagingKind,
+  pickUpdateArtifact,
+} from './updatePackaging.js';
 
 export {
   compareVersions,
@@ -72,6 +78,7 @@ export {
   shouldJumpToNewerUpdate,
   MAX_UPDATE_LATEST_HOPS,
 } from './updateFeedResolve.js';
+export { detectPackagingKind, pickUpdateArtifact } from './updatePackaging.js';
 
 /** Default feed: GitHub Releases (no custom server). */
 const DEFAULT_FEED = GITHUB_UPDATE_FEED;
@@ -174,32 +181,24 @@ function feedUrl() {
  * Pure feed URL resolver — see updateFeedResolve.js (re-exported).
  */
 
-/** appimage | deb | rpm | dev | unknown */
+/** appimage | deb | rpm | win | dev | unknown */
 export function detectPackaging() {
-  if (!app.isPackaged) return 'dev';
-  if (process.env.APPIMAGE) return 'appimage';
-  const exec = process.execPath || '';
-  // deb/rpm installs live under /opt or /usr
-  if (exec.startsWith('/opt/') || exec.startsWith('/usr/')) {
-    // Best-effort: detect dpkg vs rpm world.
-    if (fs.existsSync('/usr/bin/dpkg') || fs.existsSync('/var/lib/dpkg')) return 'deb';
-    if (fs.existsSync('/usr/bin/rpm') || fs.existsSync('/var/lib/rpm')) return 'rpm';
-    return 'deb';
-  }
-  return 'unknown';
+  return detectPackagingKind({
+    isPackaged: app.isPackaged,
+    platform: process.platform,
+    execPath: process.execPath || '',
+    env: process.env,
+    hasDpkg:
+      fs.existsSync('/usr/bin/dpkg') || fs.existsSync('/var/lib/dpkg'),
+    hasRpm: fs.existsSync('/usr/bin/rpm') || fs.existsSync('/var/lib/rpm'),
+  });
 }
 
 function pickFileForPackaging(manifest) {
-  const files = manifest?.files || {};
-  const kind = detectPackaging();
-  if (kind === 'appimage' && files.appimage) return { kind, ...files.appimage };
-  if (kind === 'deb' && files.deb) return { kind, ...files.deb };
-  if (kind === 'rpm' && files.rpm) return { kind, ...files.rpm };
-  // dev / unknown → prefer appimage, then deb, so a manual download still works.
-  if (files.appimage) return { kind: 'appimage', ...files.appimage };
-  if (files.deb) return { kind: 'deb', ...files.deb };
-  if (files.rpm) return { kind: 'rpm', ...files.rpm };
-  return null;
+  return pickUpdateArtifact(manifest, {
+    packagingKind: detectPackaging(),
+    platform: process.platform,
+  });
 }
 
 function broadcast(event, payload = {}) {
@@ -1366,6 +1365,22 @@ export async function installUpdate({ silentOnFail = false } = {}) {
       return { ok: true };
     }
 
+    if (kind === 'win') {
+      // Squirrel Setup.exe replaces the app; quit so files are not locked.
+      await shell.openPath(downloadedPath);
+      broadcast('manual-install', { path: downloadedPath, kind: 'win' });
+      clearConsumedUpdateArtifact(downloadedPath);
+      pendingUpdate = null;
+      setTimeout(() => {
+        try {
+          app.quit();
+        } catch {
+          // ignore
+        }
+      }, 400);
+      return { ok: true, manual: true, path: downloadedPath };
+    }
+
     // dev / unknown / zip → reveal for manual install.
     await shell.openPath(downloadedPath);
     broadcast('manual-install', { path: downloadedPath });
@@ -1375,15 +1390,15 @@ export async function installUpdate({ silentOnFail = false } = {}) {
     broadcast('error', { message });
     reportError('update-install', { message });
     if (!silentOnFail) {
+      const linuxHint =
+        process.platform === 'linux'
+          ? `Fix (terminal):\nsudo dpkg -i "${stagedPath || downloadedPath}"\n\nThen reopen Aspera Hub.`
+          : `Open AsperaHubSetup.exe from the updates folder, then reopen Aspera Hub.\n\n${stagedPath || downloadedPath}`;
       const r = await showUpdateBox({
         type: 'error',
         title: 'Update failed to install',
         message: 'Aspera Hub could not install the update automatically.',
-        detail:
-          `${message}\n\n` +
-          'Fix (terminal):\n' +
-          `sudo dpkg -i "${stagedPath || downloadedPath}"\n\n` +
-          'Then reopen Aspera Hub.',
+        detail: `${message}\n\n${linuxHint}`,
         buttons: ['Open folder', 'OK'],
         defaultId: 0,
       });
