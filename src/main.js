@@ -14689,6 +14689,13 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
     setZohoCrmFleetToken(body.fleetToken);
   }
   let token = getZohoCrmFleetToken();
+  if (!token) {
+    return {
+      ok: false,
+      error:
+        'Paste a one-time invite (ahf-inv_…) from /admin into Fleet token, then Connect.',
+    };
+  }
   const tokenBeforeEnroll = token;
   const looksLikeInvite = /^ahf-inv_/i.test(token);
   // Invite codes cannot call /health — enroll first, then verify with device token.
@@ -14698,8 +14705,14 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
       fleetUrl,
       fleetToken: token,
     });
-    if (!probed.ok && !/invite|enroll/i.test(String(probed.error || ''))) {
-      return { ok: false, error: probed.error || 'Fleet connect failed.' };
+    if (!probed.ok) {
+      // Stale/revoked device token left after /admin Delete — force a new invite.
+      return {
+        ok: false,
+        error:
+          (probed.error || 'Fleet token rejected.') +
+          ' Clear the token field, paste a fresh one-time invite from /admin, then Connect again.',
+      };
     }
   }
 

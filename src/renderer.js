@@ -2320,9 +2320,9 @@ function paintZohoCrmStatus(status) {
   if (!el) return;
   if (status?.fleetLookup || status?.mode === 'fleet-lookup') {
     const synced = status.fleetSyncedAt
-      ? ` · connected ${new Date(status.fleetSyncedAt).toLocaleString()}`
+      ? ` · last connect ${new Date(status.fleetSyncedAt).toLocaleString()}`
       : '';
-    el.textContent = `Status: Connected via company fleet (Vercel)${synced}`;
+    el.textContent = `Status: Fleet token saved on this PC (Vercel)${synced}. If lookup fails, paste a fresh invite and Connect again.`;
     return;
   }
   if (status?.configured) {
@@ -2377,11 +2377,30 @@ async function saveZohoCrmCredentials() {
 }
 
 async function pullZohoCrmFromFleet() {
+  const tokenInput = document.getElementById('set-zoho-crm-fleet-token');
+  const pasted = secretFieldValue('set-zoho-crm-fleet-token');
+  // Password fields show dots for "[configured]" — Connect must get a fresh invite paste.
+  if (!pasted) {
+    setZohoCrmFeedback(
+      'Clear the Fleet token field, paste a fresh one-time invite (ahf-inv_… from /admin), then click Connect company fleet again.',
+      true,
+    );
+    tokenInput?.focus();
+    tokenInput?.select?.();
+    return;
+  }
+  if (!/^ahf-inv_/i.test(pasted) && !/^ahf_[a-f0-9]{16}_/i.test(pasted)) {
+    setZohoCrmFeedback(
+      'Paste a one-time invite from /admin (starts with ahf-inv_). The master fleet token will not work.',
+      true,
+    );
+    return;
+  }
   setZohoCrmFeedback('Connecting to company fleet…');
   try {
     const result = await window.asperadock.zohoCrmFleetPull({
       fleetUrl: document.getElementById('set-zoho-crm-fleet-url')?.value || '',
-      fleetToken: secretFieldValue('set-zoho-crm-fleet-token'),
+      fleetToken: pasted,
     });
     if (!result?.ok) {
       setZohoCrmFeedback(result?.error || 'Fleet connect failed.', true);
@@ -2389,7 +2408,6 @@ async function pullZohoCrmFromFleet() {
     }
     paintZohoCrmStatus(result);
     // Clear the invite from the password field after enroll (device token stays encrypted on disk).
-    const tokenInput = document.getElementById('set-zoho-crm-fleet-token');
     if (tokenInput) tokenInput.value = '';
     let msg =
       result?.message ||
