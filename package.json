@@ -1,7 +1,7 @@
 {
   "name": "asperadock",
   "productName": "Aspera Hub",
-  "version": "0.5.101",
+  "version": "0.5.102",
   "description": "Aspera Hub — free Linux company workspace for WhatsApp, Arattai, Google Workspace, and Zoho (Windows/macOS previews isolated)",
   "homepage": "https://asperahub.com",
   "main": ".vite/build/main.js",

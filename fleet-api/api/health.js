@@ -1,7 +1,8 @@
 import { authorizeFleetRequest } from '../lib/auth.js';
+import { adminAuthConfigured } from '../lib/adminAuth.js';
 import { zohoEnvReady } from '../lib/zohoLookup.js';
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
@@ -12,7 +13,9 @@ export default function handler(req, res) {
     return;
   }
 
-  const auth = authorizeFleetRequest(req.headers || {}, process.env);
+  const auth = await authorizeFleetRequest(req.headers || {}, process.env, {
+    touch: true,
+  });
   if (!auth.ok) {
     res.statusCode = auth.status;
     res.end(JSON.stringify({ error: auth.error }));
@@ -25,6 +28,9 @@ export default function handler(req, res) {
     JSON.stringify({
       ok: zohoReady,
       mode: 'lookup-proxy',
+      authMode: auth.mode,
+      deviceId: auth.deviceId || null,
+      adminConfigured: adminAuthConfigured(process.env),
       message: zohoReady
         ? 'Fleet lookup proxy ready. Zoho secrets stay on the server.'
         : 'Zoho CRM credentials are incomplete on the server.',

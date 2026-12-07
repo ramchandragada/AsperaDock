@@ -5,7 +5,18 @@ import {
   handleZohoCredentialsRequest,
   timingSafeEqualString,
 } from '../fleet-api/lib/credentials.js';
-import { authorizeFleetRequest } from '../fleet-api/lib/auth.js';
+import { authorizeEnrollmentRequest, authorizeFleetRequest } from '../fleet-api/lib/auth.js';
+import {
+  createAdminSessionToken,
+  verifyAdminPassword,
+  verifyAdminSessionToken,
+} from '../fleet-api/lib/adminAuth.js';
+import {
+  enrollDevice,
+  resetMemoryDeviceStore,
+  revokeDevice,
+  verifyDeviceToken,
+} from '../fleet-api/lib/deviceStore.js';
 import { handleZohoDealsLookup, zohoEnvReady } from '../fleet-api/lib/zohoLookup.js';
 import {
   buildFleetCredentialsUrl,
@@ -15,6 +26,7 @@ import {
 import {
   buildFleetHealthUrl,
   buildFleetLookupUrl,
+  buildFleetRegisterUrl,
   parseFleetLookupBody,
 } from '../src/zohoCrm/fleetLookup.js';
 
@@ -31,27 +43,29 @@ test('extractBearerToken parses Authorization header', () => {
   assert.equal(extractBearerToken(''), '');
 });
 
-test('authorizeFleetRequest rejects missing or wrong bearer', () => {
+test('authorizeFleetRequest rejects missing or wrong bearer', async () => {
   const env = { FLEET_BEARER_TOKEN: 'fleet-secret' };
-  assert.equal(authorizeFleetRequest({}, env).ok, false);
+  assert.equal((await authorizeFleetRequest({}, env)).ok, false);
   assert.equal(
-    authorizeFleetRequest({ authorization: 'Bearer wrong' }, env).ok,
+    (await authorizeFleetRequest({ authorization: 'Bearer wrong' }, env)).ok,
     false,
   );
-  assert.equal(
-    authorizeFleetRequest({ authorization: 'Bearer fleet-secret' }, env).ok,
-    true,
+  const ok = await authorizeFleetRequest(
+    { authorization: 'Bearer fleet-secret' },
+    env,
   );
+  assert.equal(ok.ok, true);
+  assert.equal(ok.mode, 'shared');
 });
 
-test('credential export disabled by default (lookup-proxy)', () => {
+test('credential export disabled by default (lookup-proxy)', async () => {
   const env = {
     FLEET_BEARER_TOKEN: 'fleet-secret',
     ZOHO_CRM_CLIENT_ID: 'id',
     ZOHO_CRM_CLIENT_SECRET: 'sec',
     ZOHO_CRM_REFRESH_TOKEN: 'ref',
   };
-  const blocked = handleZohoCredentialsRequest(
+  const blocked = await handleZohoCredentialsRequest(
     { authorization: 'Bearer fleet-secret' },
     env,
   );
@@ -59,7 +73,7 @@ test('credential export disabled by default (lookup-proxy)', () => {
   assert.match(String(blocked.body.error), /lookup/i);
 });
 
-test('credential export works only with FLEET_ALLOW_CREDENTIAL_EXPORT=1', () => {
+test('credential export works only with FLEET_ALLOW_CREDENTIAL_EXPORT=1', async () => {
   const env = {
     FLEET_BEARER_TOKEN: 'fleet-secret',
     FLEET_ALLOW_CREDENTIAL_EXPORT: '1',
@@ -68,7 +82,7 @@ test('credential export works only with FLEET_ALLOW_CREDENTIAL_EXPORT=1', () => 
     ZOHO_CRM_REFRESH_TOKEN: 'ref',
     ZOHO_CRM_DC: 'in',
   };
-  const ok = handleZohoCredentialsRequest(
+  const ok = await handleZohoCredentialsRequest(
     { authorization: 'Bearer fleet-secret' },
     env,
   );
@@ -121,9 +135,65 @@ test('buildFleetLookupUrl and health URL', () => {
     'https://fleet.vercel.app/api/health',
   );
   assert.equal(
+    buildFleetRegisterUrl('https://fleet.vercel.app'),
+    'https://fleet.vercel.app/api/devices/register',
+  );
+  assert.equal(
     buildFleetCredentialsUrl('https://fleet.vercel.app'),
     'https://fleet.vercel.app/api/zoho-credentials',
   );
+});
+
+test('device enroll + revoke blocks device token', async () => {
+  resetMemoryDeviceStore();
+  const env = { FLEET_BEARER_TOKEN: 'office-enroll' };
+  const enrolled = await enrollDevice(
+    { machineId: 'pc-1', hostname: 'desk-1', platform: 'linux' },
+    env,
+  );
+  assert.equal(enrolled.ok ?? true, true);
+  assert.match(enrolled.deviceToken, /^ahf_/);
+  const authOk = await authorizeFleetRequest(
+    { authorization: `Bearer ${enrolled.deviceToken}` },
+    env,
+  );
+  assert.equal(authOk.ok, true);
+  assert.equal(authOk.mode, 'device');
+  await revokeDevice(enrolled.device.id, env);
+  const authBad = await authorizeFleetRequest(
+    { authorization: `Bearer ${enrolled.deviceToken}` },
+    env,
+  );
+  assert.equal(authBad.ok, false);
+  assert.equal((await verifyDeviceToken(enrolled.deviceToken, env)).revoked, true);
+});
+
+test('enrollment requires shared office token, not device token', async () => {
+  resetMemoryDeviceStore();
+  const env = { FLEET_BEARER_TOKEN: 'office-enroll' };
+  const enrolled = await enrollDevice({ machineId: 'pc-2' }, env);
+  const denied = await authorizeEnrollmentRequest(
+    { authorization: `Bearer ${enrolled.deviceToken}` },
+    env,
+  );
+  assert.equal(denied.ok, false);
+  const allowed = await authorizeEnrollmentRequest(
+    { authorization: 'Bearer office-enroll' },
+    env,
+  );
+  assert.equal(allowed.ok, true);
+});
+
+test('admin session token verifies with secret', () => {
+  const env = {
+    FLEET_ADMIN_PASSWORD: 'admin-pass',
+    FLEET_ADMIN_SESSION_SECRET: 'session-secret-value-32chars-min!!',
+  };
+  assert.equal(verifyAdminPassword('admin-pass', env), true);
+  assert.equal(verifyAdminPassword('nope', env), false);
+  const token = createAdminSessionToken(env);
+  assert.equal(verifyAdminSessionToken(token, env).ok, true);
+  assert.equal(verifyAdminSessionToken('junk', env).ok, false);
 });
 
 test('parseFleetLookupBody validates deals payload', () => {

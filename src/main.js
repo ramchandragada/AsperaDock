@@ -17,6 +17,7 @@ import {
   webContents as electronWebContents,
 } from 'electron';
 import path from 'node:path';
+import os from 'node:os';
 import { createRequire } from 'node:module';
 import { buildAppMenuHtml } from './appMenuHtml.js';
 import {
@@ -72,8 +73,10 @@ import {
   zohoCrmAuthStatus,
 } from './zohoCrm/keys.js';
 import {
+  getZohoCrmFleetMachineId,
   getZohoCrmFleetToken,
   hasZohoCrmFleetLookup,
+  setZohoCrmFleetDeviceId,
   setZohoCrmFleetToken,
   zohoCrmFleetStatus,
 } from './zohoCrm/fleet.js';
@@ -82,6 +85,7 @@ import {
 } from './zohoCrm/fleetPull.js';
 import {
   lookupDealsViaFleet,
+  registerFleetDevice,
   testFleetLookupConnection,
 } from './zohoCrm/fleetLookup.js';
 import {
@@ -14672,7 +14676,7 @@ dockHandle('dock:zoho-crm-save', (_e, payload) => {
   };
 });
 dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
-  // Connect / test company fleet (lookup proxy). Does NOT download Zoho secrets.
+  // Connect / enroll company fleet (lookup proxy). Does NOT download Zoho secrets.
   const body = payload && typeof payload === 'object' ? payload : {};
   const urlFromBody = normalizeFleetApiUrl(
     body.fleetUrl ?? body.zohoCrmFleetUrl ?? '',
@@ -14684,7 +14688,7 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
   if (body.fleetToken != null) {
     setZohoCrmFleetToken(body.fleetToken);
   }
-  const token = getZohoCrmFleetToken();
+  let token = getZohoCrmFleetToken();
   const probed = await testFleetLookupConnection({
     fleetUrl,
     fleetToken: token,
@@ -14692,6 +14696,52 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
   if (!probed.ok) {
     return { ok: false, error: probed.error || 'Fleet connect failed.' };
   }
+
+  // Prefer per-device token so IT can revoke one PC from /admin.
+  let enrollMessage = probed.message;
+  if (probed.authMode !== 'device') {
+    const enrolled = await registerFleetDevice({
+      fleetUrl,
+      fleetToken: token,
+      machineId: getZohoCrmFleetMachineId(),
+      hostname: os.hostname(),
+      platform: `${process.platform}/${os.release()}`,
+      hubVersion: app.getVersion(),
+      username: (() => {
+        try {
+          return os.userInfo().username || '';
+        } catch {
+          return '';
+        }
+      })(),
+      label: os.hostname(),
+    });
+    if (enrolled.ok && enrolled.deviceToken) {
+      setZohoCrmFleetToken(enrolled.deviceToken);
+      if (enrolled.device?.id) setZohoCrmFleetDeviceId(enrolled.device.id);
+      token = enrolled.deviceToken;
+      enrollMessage = enrolled.message || enrollMessage;
+      const verify = await testFleetLookupConnection({
+        fleetUrl,
+        fleetToken: token,
+      });
+      if (!verify.ok) {
+        return {
+          ok: false,
+          error:
+            verify.error ||
+            'Enrolled, but the new device token failed health check.',
+        };
+      }
+      enrollMessage = verify.message || enrollMessage;
+    } else if (enrolled.error) {
+      // Older fleet deploy without /register — shared token still works.
+      enrollMessage = `${probed.message || 'Connected.'} (Device enroll skipped: ${enrolled.error})`;
+    }
+  } else if (probed.deviceId) {
+    setZohoCrmFleetDeviceId(probed.deviceId);
+  }
+
   // Drop any previously fetched Zoho secrets so this PC cannot hold CRM master keys.
   clearZohoCrmAuth();
   clearZohoCrmAccessCache();
@@ -14712,7 +14762,7 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
     dc: sanitizeZohoCrmDc(settings.zohoCrmDc),
     fleetUrl,
     fleetSyncedAt: syncedAt,
-    message: probed.message,
+    message: enrollMessage,
   };
 });
 dockHandle('dock:zoho-crm-clear', () => {

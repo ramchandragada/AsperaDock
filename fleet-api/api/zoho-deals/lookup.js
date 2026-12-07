@@ -10,7 +10,6 @@ async function readJsonBody(req) {
       return {};
     }
   }
-  // Node Serverless sometimes needs manual read
   const chunks = [];
   for await (const chunk of req) chunks.push(chunk);
   if (!chunks.length) return {};
@@ -32,7 +31,9 @@ export default async function handler(req, res) {
     return;
   }
 
-  const auth = authorizeFleetRequest(req.headers || {}, process.env);
+  const auth = await authorizeFleetRequest(req.headers || {}, process.env, {
+    touch: true,
+  });
   if (!auth.ok) {
     res.statusCode = auth.status;
     res.end(JSON.stringify({ error: auth.error }));
@@ -41,7 +42,6 @@ export default async function handler(req, res) {
 
   const body = await readJsonBody(req);
   const result = await handleZohoDealsLookup(body, process.env);
-  res.statusCode = result.ok ? 200 : result.error?.includes('Unauthorized') ? 401 : 200;
-  // Always 200 with ok:false for search misses / Zoho errors so Hub can show message.
+  res.statusCode = 200;
   res.end(JSON.stringify(result));
 }

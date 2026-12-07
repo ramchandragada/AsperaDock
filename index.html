@@ -507,9 +507,9 @@
               <button type="button" class="secondary" id="zoho-crm-fleet-pull-btn">Connect company fleet</button>
             </div>
             <p class="hint-text">
-              Company path (~100 PCs): set Vercel URL + fleet token, then <strong>Connect company fleet</strong>.
-              Hub asks Vercel for Deal answers only — Zoho API keys never land on this PC.
-              Lost laptop: revoke the fleet token on Vercel to cut CRM lookup.
+              Company path (~100 PCs): set Vercel URL + shared office fleet token, then <strong>Connect company fleet</strong>.
+              Hub registers this PC and stores a per-device token — Zoho API keys never land here.
+              Lost laptop: open the fleet <code>/admin</code> console and revoke that PC.
             </p>
             <label class="field">
               <span>Client ID</span>
