@@ -14372,19 +14372,14 @@ crmLookupHandle('crm-lookup:close', () => {
   return { ok: true };
 });
 crmLookupHandle('crm-lookup:open-deal', (_e, url) => {
+  // Open in the system browser so staff can Alt-Tab back to WhatsApp/Arattai
+  // in Hub instead of losing the chat to a Zoho Hub tab.
   const href = String(url || '').trim();
   if (!/^https?:\/\//i.test(href)) return { ok: false, error: 'Invalid deal URL' };
-  closeCrmLookupWindow();
-  const zoho =
-    orderedServices().find((s) => s.appId === 'zoho-crm') ||
-    orderedServices().find((s) => String(s.appId || '').startsWith('zoho')) ||
-    null;
-  const opened = openUrlAsHubAppTab(href, zoho);
-  if (!opened?.ok) {
-    activateService(zoho?.id || activeServiceId);
-    const entry = views.get(zoho?.id || activeServiceId);
-    entry?.view?.webContents?.loadURL(href).catch(() => {});
+  if (!openExternalSafe(href)) {
+    return { ok: false, error: 'Could not open that Zoho link in the browser.' };
   }
+  closeCrmLookupWindow();
   return { ok: true };
 });
 aiResultHandle('ai-result:suggest-reply', () => runSuggestRepliesFromAiResult());
