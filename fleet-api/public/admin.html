@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Aspera Hub Fleet Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f1ec;
+      --bg-elev: #fffcf7;
+      --ink: #1c2430;
+      --muted: #5b6675;
+      --line: #d9d3c7;
+      --accent: #0f6e56;
+      --accent-ink: #ffffff;
+      --danger: #9b1c1c;
+      --warn: #8a5a00;
+      --ok: #0f6e56;
+      --shadow: 0 18px 40px rgba(28, 36, 48, 0.08);
+      --radius: 14px;
+      --font: "IBM Plex Sans", "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #dceee7 0%, transparent 55%),
+        radial-gradient(900px 420px at 100% 0%, #efe6d4 0%, transparent 50%),
+        var(--bg);
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 18px 64px; }
+    header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; margin-bottom: 22px; flex-wrap: wrap;
+    }
+    .brand { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin-top: 4px; font-size: 0.95rem; }
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .login-card { max-width: 420px; margin: 12vh auto 0; }
+    label { display: block; font-size: 0.9rem; margin-bottom: 8px; color: var(--muted); }
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font: inherit;
+      color: var(--ink);
+    }
+    input[type="password"]:focus {
+      outline: 2px solid color-mix(in srgb, var(--accent) 35%, white);
+      border-color: var(--accent);
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    button {
+      font: inherit;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 500;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    button.danger { background: var(--danger); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    .msg { margin-top: 12px; color: var(--danger); min-height: 1.2em; font-size: 0.92rem; }
+    .msg.ok { color: var(--ok); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat b { display: block; font-size: 1.4rem; margin-top: 4px; }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .mono { font-family: var(--mono); font-size: 0.84rem; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      border: 1px solid var(--line);
+    }
+    .pill.active { color: var(--ok); background: #e7f5f0; border-color: #b7e0d2; }
+    .pill.revoked { color: var(--danger); background: #fdecec; border-color: #f0c2c2; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .empty { color: var(--muted); padding: 24px 4px; }
+    .token-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #1c2430;
+      color: #f5f1e8;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      word-break: break-all;
+      display: none;
+    }
+    .token-box.show { display: block; }
+    @media (max-width: 720px) {
+      .stats { grid-template-columns: 1fr; }
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 10px; background: #fff; }
+      td { border: 0; padding: 6px 4px; }
+      td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 0.75rem; margin-bottom: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">Aspera Hub Fleet</div>
+        <div class="sub">Track installed PCs · revoke lost laptops · Zoho keys stay on the server</div>
+      </div>
+      <div class="actions" id="top-actions" hidden>
+        <button type="button" class="secondary" id="refresh-btn">Refresh</button>
+        <button type="button" class="secondary" id="logout-btn">Log out</button>
+      </div>
+    </header>
+
+    <section class="panel login-card" id="login-view">
+      <h1 style="margin:0 0 6px;font-size:1.25rem;">Admin login</h1>
+      <p class="sub" style="margin:0 0 16px;">Password is set in Vercel as <span class="mono">FLEET_ADMIN_PASSWORD</span>.</p>
+      <form id="login-form">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <div class="actions">
+          <button type="submit" id="login-btn">Sign in</button>
+        </div>
+        <div class="msg" id="login-msg" role="status"></div>
+      </form>
+    </section>
+
+    <section id="app-view" hidden>
+      <div class="stats">
+        <div class="stat"><span>Total PCs</span><b id="stat-total">0</b></div>
+        <div class="stat"><span>Active</span><b id="stat-active">0</b></div>
+        <div class="stat"><span>Revoked</span><b id="stat-revoked">0</b></div>
+      </div>
+      <div class="panel">
+        <div class="token-box" id="token-box"></div>
+        <div class="msg" id="app-msg" role="status"></div>
+        <div id="table-wrap">
+          <p class="empty">Loading devices…</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const loginView = document.getElementById('login-view');
+    const appView = document.getElementById('app-view');
+    const topActions = document.getElementById('top-actions');
+    const loginMsg = document.getElementById('login-msg');
+    const appMsg = document.getElementById('app-msg');
+    const tokenBox = document.getElementById('token-box');
+
+    function setMsg(el, text, ok) {
+      el.textContent = text || '';
+      el.classList.toggle('ok', Boolean(ok));
+    }
+
+    function fmt(ts) {
+      if (!ts) return '—';
+      try {
+        return new Date(ts).toLocaleString();
+      } catch {
+        return String(ts);
+      }
+    }
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...(opts.headers || {}) },
+        ...opts,
+      });
+      const json = await res.json().catch(() => ({}));
+      return { res, json };
+    }
+
+    async function checkSession() {
+      const { res, json } = await api('/api/admin/session');
+      if (res.status === 503) {
+        setMsg(loginMsg, json.error || 'Admin not configured on server.', false);
+        return false;
+      }
+      return res.ok && json.ok;
+    }
+
+    function renderDevices(devices) {
+      const wrap = document.getElementById('table-wrap');
+      if (!devices.length) {
+        wrap.innerHTML = '<p class="empty">No enrolled PCs yet. When Hub clicks <strong>Connect company fleet</strong>, the PC appears here.</p>';
+        return;
+      }
+      const rows = devices.map((d) => `
+        <tr>
+          <td data-label="Label"><strong>${escapeHtml(d.label || d.hostname || d.id)}</strong><div class="mono">${escapeHtml(d.id)}</div></td>
+          <td data-label="Host">${escapeHtml(d.hostname || '—')}<div class="sub">${escapeHtml(d.platform || '')} · Hub ${escapeHtml(d.hubVersion || '?')}</div></td>
+          <td data-label="User">${escapeHtml(d.username || '—')}</td>
+          <td data-label="Last seen">${escapeHtml(fmt(d.lastSeenAt))}<div class="sub">${escapeHtml(d.lastIp || '')}</div></td>
+          <td data-label="Status"><span class="pill ${d.status}">${escapeHtml(d.status)}</span></td>
+          <td data-label="Actions">
+            <div class="row-actions">
+              ${d.status === 'active'
+                ? `<button type="button" class="danger" data-revoke="${escapeHtml(d.id)}">Revoke</button>`
+                : `<button type="button" data-restore="${escapeHtml(d.id)}">Restore + new token</button>`}
+              <button type="button" class="secondary" data-delete="${escapeHtml(d.id)}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+      wrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>PC</th><th>Host</th><th>User</th><th>Last seen</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadDevices() {
+      setMsg(appMsg, '', true);
+      const { res, json } = await api('/api/admin/devices');
+      if (!res.ok) {
+        if (res.status === 401) {
+          showLogin();
+          return;
+        }
+        setMsg(appMsg, json.error || 'Failed to load devices', false);
+        return;
+      }
+      document.getElementById('stat-total').textContent = json.summary?.total ?? 0;
+      document.getElementById('stat-active').textContent = json.summary?.active ?? 0;
+      document.getElementById('stat-revoked').textContent = json.summary?.revoked ?? 0;
+      renderDevices(json.devices || []);
+    }
+
+    function showApp() {
+      loginView.hidden = true;
+      appView.hidden = false;
+      topActions.hidden = false;
+      loadDevices();
+    }
+
+    function showLogin() {
+      appView.hidden = true;
+      topActions.hidden = true;
+      loginView.hidden = false;
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true;
+      setMsg(loginMsg, 'Signing in…', true);
+      const password = document.getElementById('password').value;
+      const { res, json } = await api('/api/admin/login', {
+        method: 'POST',
+        body: JSON.stringify({ password }),
+      });
+      btn.disabled = false;
+      if (!res.ok) {
+        setMsg(loginMsg, json.error || 'Login failed', false);
+        return;
+      }
+      document.getElementById('password').value = '';
+      setMsg(loginMsg, '', true);
+      showApp();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', async () => {
+      await api('/api/admin/logout', { method: 'POST', body: '{}' });
+      showLogin();
+    });
+    document.getElementById('refresh-btn').addEventListener('click', () => loadDevices());
+
+    document.getElementById('table-wrap').addEventListener('click', async (e) => {
+      const revokeId = e.target?.getAttribute?.('data-revoke');
+      const restoreId = e.target?.getAttribute?.('data-restore');
+      const deleteId = e.target?.getAttribute?.('data-delete');
+      if (revokeId) {
+        if (!confirm('Revoke this PC immediately? Zoho lookup will stop on that machine.')) return;
+        const { res, json } = await api(`/api/admin/devices/${encodeURIComponent(revokeId)}/revoke`, { method: 'POST', body: '{}' });
+        setMsg(appMsg, res.ok ? 'Device revoked.' : (json.error || 'Revoke failed'), res.ok);
+        tokenBox.classList.remove('show');
+        await loadDevices();
+      }
+      if (restoreId) {
+        if (!confirm('Issue a new token for this PC? You must paste it into Hub on that machine.')) return;
+        const { res, json } = await api(`/api/admin/devices/${encodeURIComponent(restoreId)}/restore`, { method: 'POST', body: '{}' });
+        if (res.ok && json.deviceToken) {
+          tokenBox.textContent = `New device token (copy once):\n${json.deviceToken}`;
+          tokenBox.classList.add('show');
+          setMsg(appMsg, json.message || 'Restored. Copy the token below.', true);
+        } else {
+          setMsg(appMsg, json.error || 'Restore failed', false);
+        }
+        await loadDevices();
+      }
+      if (deleteId) {
+        if (!confirm('Delete this device record permanently?')) return;
+        const { res, json } = await api(`/api/admin/devices/${encodeURIComponent(deleteId)}/delete`, { method: 'POST', body: '{}' });
+        setMsg(appMsg, res.ok ? 'Deleted.' : (json.error || 'Delete failed'), res.ok);
+        tokenBox.classList.remove('show');
+        await loadDevices();
+      }
+    });
+
+    checkSession().then((ok) => {
+      if (ok) showApp();
+      else showLogin();
+    });
+  </script>
+</body>
+</html>

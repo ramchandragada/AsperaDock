@@ -2389,8 +2389,8 @@ async function pullZohoCrmFromFleet() {
     }
     paintZohoCrmStatus(result);
     setZohoCrmFeedback(
-      result.message ||
-        'Connected to company fleet. Zoho secrets stay on Vercel — not on this PC.',
+      result?.message ||
+        'Connected to company fleet. This PC is enrolled — Zoho secrets stay on Vercel.',
     );
     fillSettingsForm();
   } catch (err) {

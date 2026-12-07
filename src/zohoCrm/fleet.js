@@ -53,10 +53,25 @@ function hasEnc(entry) {
   return Boolean(entry && typeof entry === 'object' && entry.enc);
 }
 
+function ensureMachineId(blob) {
+  if (blob.machineId && typeof blob.machineId === 'string') return blob.machineId;
+  const id = `pc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  blob.machineId = id;
+  writeBlob(blob);
+  return id;
+}
+
+export function getZohoCrmFleetMachineId() {
+  const blob = readBlob();
+  return ensureMachineId(blob);
+}
+
 export function zohoCrmFleetStatus() {
   const blob = readBlob();
   return {
     hasFleetToken: hasEnc(blob.fleetToken),
+    fleetDeviceId: String(blob.deviceId || ''),
+    fleetMachineId: String(blob.machineId || ''),
   };
 }
 
@@ -80,7 +95,22 @@ export function setZohoCrmFleetToken(token) {
     return { ok: true, ...zohoCrmFleetStatus() };
   }
   const blob = readBlob();
+  ensureMachineId(blob);
   blob.fleetToken = encrypt(value);
+  writeBlob(blob);
+  return { ok: true, ...zohoCrmFleetStatus() };
+}
+
+/**
+ * Persist device id returned by fleet enroll (not secret).
+ * @param {string} deviceId
+ */
+export function setZohoCrmFleetDeviceId(deviceId) {
+  const blob = readBlob();
+  ensureMachineId(blob);
+  const id = String(deviceId || '').trim();
+  if (id) blob.deviceId = id;
+  else delete blob.deviceId;
   writeBlob(blob);
   return { ok: true, ...zohoCrmFleetStatus() };
 }

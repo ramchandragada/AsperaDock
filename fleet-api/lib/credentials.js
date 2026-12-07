@@ -44,7 +44,7 @@ export function buildZohoCredentialsResponse(env = {}) {
  * @param {{ authorization?: string }} headers
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
  */
-export function handleZohoCredentialsRequest(headers = {}, env = process.env) {
+export async function handleZohoCredentialsRequest(headers = {}, env = process.env) {
   const allowExport =
     String(env.FLEET_ALLOW_CREDENTIAL_EXPORT || '').trim() === '1';
   if (!allowExport) {
@@ -58,7 +58,7 @@ export function handleZohoCredentialsRequest(headers = {}, env = process.env) {
     };
   }
 
-  const auth = authorizeFleetRequest(headers, env);
+  const auth = await authorizeFleetRequest(headers, env);
   if (!auth.ok) {
     return { status: auth.status, body: { error: auth.error } };
   }

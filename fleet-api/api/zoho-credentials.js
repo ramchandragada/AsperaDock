@@ -1,6 +1,6 @@
 import { handleZohoCredentialsRequest } from '../lib/credentials.js';
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
 
@@ -11,7 +11,7 @@ export default function handler(req, res) {
     return;
   }
 
-  const result = handleZohoCredentialsRequest(req.headers || {}, process.env);
+  const result = await handleZohoCredentialsRequest(req.headers || {}, process.env);
   res.statusCode = result.status;
   res.end(JSON.stringify(result.body));
 }
