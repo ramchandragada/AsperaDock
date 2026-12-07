@@ -1,24 +1,14 @@
 /**
- * Pure helpers for the fleet Zoho credentials endpoint (testable without Vercel).
+ * Legacy credential-export endpoint helpers.
+ * Disabled unless FLEET_ALLOW_CREDENTIAL_EXPORT=1 (emergency admin only).
+ * Preferred path: POST /api/zoho-deals/lookup (secrets never leave the server).
  */
-import crypto from 'node:crypto';
+import { authorizeFleetRequest, extractBearerToken, timingSafeEqualString } from './auth.js';
 
-export function timingSafeEqualString(a, b) {
-  const left = Buffer.from(String(a ?? ''), 'utf8');
-  const right = Buffer.from(String(b ?? ''), 'utf8');
-  if (left.length !== right.length) return false;
-  return crypto.timingSafeEqual(left, right);
-}
-
-export function extractBearerToken(authorizationHeader) {
-  const raw = String(authorizationHeader || '').trim();
-  const match = /^Bearer\s+(.+)$/i.exec(raw);
-  return match ? match[1].trim() : '';
-}
+export { extractBearerToken, timingSafeEqualString };
 
 /**
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
- * @returns {{ ok: true, body: object } | { ok: false, status: number, error: string }}
  */
 export function buildZohoCredentialsResponse(env = {}) {
   const expected = String(env.FLEET_BEARER_TOKEN || '').trim();
@@ -51,19 +41,26 @@ export function buildZohoCredentialsResponse(env = {}) {
 }
 
 /**
- * Authorize + build response for a request.
  * @param {{ authorization?: string }} headers
  * @param {NodeJS.ProcessEnv | Record<string, string | undefined>} env
  */
 export function handleZohoCredentialsRequest(headers = {}, env = process.env) {
-  const expected = String(env.FLEET_BEARER_TOKEN || '').trim();
-  if (!expected) {
-    return { status: 503, body: { error: 'Fleet token is not configured on the server.' } };
+  const allowExport =
+    String(env.FLEET_ALLOW_CREDENTIAL_EXPORT || '').trim() === '1';
+  if (!allowExport) {
+    return {
+      status: 410,
+      body: {
+        error:
+          'Credential export is disabled. Hub must use POST /api/zoho-deals/lookup so Zoho secrets stay on the server.',
+        mode: 'lookup-proxy',
+      },
+    };
   }
 
-  const provided = extractBearerToken(headers.authorization || headers.Authorization);
-  if (!provided || !timingSafeEqualString(provided, expected)) {
-    return { status: 401, body: { error: 'Unauthorized' } };
+  const auth = authorizeFleetRequest(headers, env);
+  if (!auth.ok) {
+    return { status: auth.status, body: { error: auth.error } };
   }
 
   const built = buildZohoCredentialsResponse(env);

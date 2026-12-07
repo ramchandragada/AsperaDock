@@ -2,7 +2,7 @@
   "name": "aspera-hub-fleet-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Vercel API that serves Zoho CRM OAuth secrets to Aspera Hub fleet PCs",
+  "description": "Vercel lookup proxy: Aspera Hub → fleet API → Zoho CRM (secrets stay on server)",
   "type": "module",
   "engines": {
     "node": ">=18"

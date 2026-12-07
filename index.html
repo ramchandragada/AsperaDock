@@ -504,11 +504,12 @@
               <input id="set-zoho-crm-fleet-token" type="password" autocomplete="off" placeholder="FLEET_BEARER_TOKEN from Vercel" />
             </label>
             <div class="settings-inline-actions">
-              <button type="button" class="secondary" id="zoho-crm-fleet-pull-btn">Fetch from cloud</button>
+              <button type="button" class="secondary" id="zoho-crm-fleet-pull-btn">Connect company fleet</button>
             </div>
             <p class="hint-text">
-              Office Mint PCs: set the Vercel URL + fleet token once, then Fetch.
-              Zoho Client ID / Secret / refresh token stay in Vercel env — not pasted here.
+              Company path (~100 PCs): set Vercel URL + fleet token, then <strong>Connect company fleet</strong>.
+              Hub asks Vercel for Deal answers only — Zoho API keys never land on this PC.
+              Lost laptop: revoke the fleet token on Vercel to cut CRM lookup.
             </p>
             <label class="field">
               <span>Client ID</span>
@@ -520,7 +521,7 @@
             </label>
             <label class="field">
               <span>Refresh Token</span>
-              <input id="set-zoho-crm-refresh" type="password" autocomplete="off" placeholder="Paste refresh token, or use Grant code / Fetch from cloud" />
+              <input id="set-zoho-crm-refresh" type="password" autocomplete="off" placeholder="Admin fallback only — prefer company fleet" />
             </label>
             <label class="field">
               <span>Grant code (one-time)</span>
@@ -540,9 +541,8 @@
                 <code>ZohoCRM.modules.deals.READ</code> and
                 <code>ZohoSearch.securesearch.READ</code>,
                 and generate a token with <code>access_type=offline</code>.
-                Secrets stay encrypted on this PC — never paste them into chat or git.
-                Preferred fleet path: store Zoho secrets in a Vercel project env and use
-                <strong>Fetch from cloud</strong> above.
+                Prefer <strong>Connect company fleet</strong> so Zoho secrets stay only on Vercel.
+                Manual Client ID / Secret / refresh token is admin fallback only — never paste into chat or git.
               </p>
             </details>
           </section>
