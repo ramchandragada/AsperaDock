@@ -110,6 +110,23 @@ img{max-width:100%}
 .plat article p{font-size:14px;color:var(--t2);line-height:1.65;margin:0 0 14px}
 .plat .os-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2);margin-bottom:8px}
 .cta .os-downloads{max-width:640px;margin:0 auto 16px}
+/* Build your own / open source */
+.build{max-width:960px;margin:0 auto}
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:880px){.build-grid{grid-template-columns:1fr}}
+.build-card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:22px 20px;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.build-card h3{font-size:17px;margin-bottom:8px}
+.build-card p,.build-card li{font-size:14px;color:var(--t2);line-height:1.65}
+.build-card ul{margin:0;padding-left:18px}
+.build-card a{color:var(--green-2);font-weight:600;text-decoration:none}
+.build-card a:hover{text-decoration:underline}
+.build-links{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.build-links a{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.build .term{margin-top:0}
+.build-note{margin-top:16px;font-size:13.5px;color:var(--t3);text-align:center;line-height:1.6}
+.build-plats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.build-plats code{font-family:var(--fm);font-size:12px;background:#eef0ff;color:#4338ca;padding:6px 10px;border-radius:8px;border:1px solid #d8daf5}
+
 
 .stats{display:flex;gap:30px;flex-wrap:wrap}
 .stats > div{display:flex;flex-direction:column;gap:2px}
@@ -335,7 +352,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 {"@context":"https://schema.org","@graph":[
   {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux, Windows, macOS","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.93","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
   {"@type":"FAQPage","mainEntity":[
-    {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license."}},
+    {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license — free to use, modify, and distribute."}},
+    {"@type":"Question","name":"Can I build Aspera Hub from source?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clone github.com/ramchandragada/AsperaDock, run npm install and npm start. Package with npm run make:linux, make:windows, or make:macos. See CONTRIBUTING.md."}},
     {"@type":"Question","name":"Which platforms are supported?","acceptedAnswer":{"@type":"Answer","text":"Linux (Debian, Ubuntu, Mint .deb), Windows (Setup.exe), and macOS (zip for Apple Silicon). Same Hub workspace on every OS."}},
     {"@type":"Question","name":"Does Aspera AI cost money?","acceptedAnswer":{"@type":"Answer","text":"Hub never charges. AI is optional and bring-your-own-key. Polish and summarize never auto-send."}},
     {"@type":"Question","name":"What is Aspera Notes?","acceptedAnswer":{"@type":"Answer","text":"A floating copy pad (Ctrl+Shift+N) for links and repeated text. Hub never sends from Notes."}},
@@ -392,6 +410,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <a href="#messaging">Notes · AI</a>
       <a href="#tools">Tools</a>
       <a href="#apps">Apps</a>
+      <a href="#source">Source</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -411,6 +430,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <a href="#security" onclick="closeM()">Security</a>
     <a href="#shortcuts" onclick="closeM()">Shortcuts</a>
     <a href="#compare" onclick="closeM()">Compare</a>
+    <a href="#source" onclick="closeM()">Build your own</a>
     <a href="#install" onclick="closeM()">Install</a>
     <a href="#faq" onclick="closeM()">FAQ</a>
     <a href="#install" onclick="closeM()" style="color:var(--green-2);font-weight:700">Download for Linux · Windows · macOS</a>
@@ -520,6 +540,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <a href="#security">Security</a>
       <a href="#shortcuts">Shortcuts</a>
       <a href="#compare">Compare</a>
+      <a href="#source">Build your own</a>
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -805,7 +826,79 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <p>Aspera Hub is free — and it always will be. We built it so people on <b>Linux, Windows, and macOS</b> have a secure, easy, lifetime-free workspace for the apps they already trust. No paywall. No freemium. No ads.</p>
       <p class="quote">One Hub. Three platforms. Free forever.</p>
       <p>Aspera Hub is the warm workspace for WhatsApp, Arattai, Gmail, and Zoho — made for desktops that need speed without a heavy suite.</p>
-      <p style="font-size:14px;color:var(--t3)">Built by Aspera Technologies · asperahub.com</p>
+      <p style="font-size:14px;color:var(--t3)">Built by Aspera Technologies · asperahub.com · <a href="#source" style="color:var(--green-2)">Build your own</a></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- BUILD YOUR OWN / OPEN SOURCE -->
+<section class="sec sec-alt" id="source">
+  <div class="container">
+    <div class="sec-head fade">
+      <h2 class="sh">Build your own <span class="grad">Hub</span></h2>
+      <p class="sh-sub">Aspera Hub is <b style="color:var(--t1)">open source under the MIT license</b> — free to use, free to modify, and free to distribute. Prefer a ready installer? Jump to <a href="#install" style="color:var(--green-2);font-weight:600">Download</a>.</p>
+    </div>
+    <div class="build">
+      <div class="build-grid">
+        <article class="build-card fade">
+          <h3>Your rights</h3>
+          <ul>
+            <li><b style="color:var(--t1)">Use</b> — run Hub anywhere, forever, no fee.</li>
+            <li><b style="color:var(--t1)">Modify</b> — change the code for your team or product.</li>
+            <li><b style="color:var(--t1)">Distribute</b> — share your builds; keep the MIT notice.</li>
+          </ul>
+          <p style="margin-top:12px">No paywall. No freemium. No ads. The same promise on Linux, Windows, and macOS.</p>
+        </article>
+        <article class="build-card fade">
+          <h3>GitHub repository</h3>
+          <p>Source of truth for code, issues, and releases:</p>
+          <div class="build-links">
+            <a href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener">github.com/ramchandragada/AsperaDock</a>
+            <a href="https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>
+            <a href="https://github.com/ramchandragada/AsperaDock/blob/master/README.md" target="_blank" rel="noopener">README — features &amp; develop</a>
+            <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING — tests &amp; packaging</a>
+            <a href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Issues — bugs &amp; ideas</a>
+            <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">Releases — .deb · Setup.exe · Mac zip</a>
+          </div>
+        </article>
+        <article class="build-card fade">
+          <h3>What you need</h3>
+          <ul>
+            <li><b style="color:var(--t1)">Git</b> and <b style="color:var(--t1)">Node.js 18+</b> (22 recommended)</li>
+            <li>Linux, Windows, or macOS build machine</li>
+            <li>For installers: run <code style="font-family:var(--fm);font-size:12px;background:#eef0ff;color:#4338ca;padding:1px 6px;border-radius:4px">make</code> on that OS (see below)</li>
+          </ul>
+          <p style="margin-top:12px">Official GitHub Releases are still the easiest path for most people. Build from source when you want to customize, audit, or package yourself.</p>
+        </article>
+      </div>
+
+      <div class="term fade">
+        <div class="term-hd"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">build from source</span><button class="copy" id="cloneBtn" type="button">📋 Copy</button></div>
+<pre id="clone-cmd"><span class="c"># Clone the MIT-licensed source</span>
+<span class="g">git clone</span> https://github.com/ramchandragada/AsperaDock.git
+<span class="g">cd</span> AsperaDock
+
+<span class="c"># Install deps and run in development</span>
+<span class="g">npm install</span>
+<span class="g">npm start</span>
+
+<span class="c"># Optional: unit tests (no Electron window)</span>
+<span class="g">npm test</span>
+
+<span class="c"># Package an installer for THIS machine’s OS</span>
+<span class="g">npm run make:linux</span>     <span class="c"># → .deb in out/make/</span>
+<span class="g">npm run make:windows</span>   <span class="c"># → AsperaHubSetup.exe (on Windows)</span>
+<span class="g">npm run make:macos</span>     <span class="c"># → .zip (on macOS)</span></pre>
+      </div>
+
+      <div class="build-plats fade">
+        <code>out/make/</code>
+        <code>npm run make:linux</code>
+        <code>npm run make:windows</code>
+        <code>npm run make:macos</code>
+      </div>
+      <p class="build-note fade">Keep the copyright and MIT license notice when you redistribute. Architecture and security notes live in the repo (<code style="font-family:var(--fm);font-size:12px">ARCHITECTURE.md</code>, <code style="font-family:var(--fm);font-size:12px">SECURITY.md</code>, <code style="font-family:var(--fm);font-size:12px">CONTRIBUTING.md</code>). Do not run the packaged app as root.</p>
     </div>
   </div>
 </section>
@@ -861,7 +954,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="sec-head fade"><h2 class="sh">Good to know</h2></div>
     <div class="faq">
-      <details class="fade" open><summary>Is it really free?</summary><div class="ans">Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license. 100% free for life.</div></details>
+      <details class="fade" open><summary>Is it really free?</summary><div class="ans">Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license — free to use, modify, and distribute. 100% free for life. See <a href="#source">Build your own</a> for the GitHub repo and build steps.</div></details>
+      <details class="fade"><summary>Can I build Aspera Hub from source?</summary><div class="ans">Yes. Clone <a href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener">ramchandragada/AsperaDock</a>, run <code>npm install</code> then <code>npm start</code>. Package with <code>npm run make:linux</code>, <code>make:windows</code>, or <code>make:macos</code> on that OS. Full steps are in <a href="#source">Build your own</a> and <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>.</div></details>
       <details class="fade"><summary>Which platforms are supported?</summary><div class="ans"><b>Linux, Windows, and macOS.</b> Linux: Debian / Ubuntu / Mint <b>.deb</b> (amd64). Windows: <b>AsperaHubSetup.exe</b>. macOS: <b>AsperaHub-macOS.zip</b> (Apple Silicon). Same Hub features on every OS.</div></details>
       <details class="fade"><summary>Which Linux distros work best?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
       <details class="fade"><summary>How is it different from Rambox or a browser?</summary><div class="ans">You choose which apps stay warm. Browsers may discard background tabs without asking; heavy suites often keep everything loaded. Hub also gives you badges, a notification center, tray, mute that sticks, focus, lock, smart downloads, link open choices, Notes, Chrome extensions, Google web search, Low Memory Mode, and isolated logins — free on Linux, Windows, and macOS. It does not forward chats between WhatsApp and Arattai.</div></details>
@@ -930,6 +1024,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <a href="#tools">Everyday tools</a>
         <a href="#apps">Apps</a>
         <a href="#compare">Compare</a>
+        <a href="#source">Build your own</a>
         <a href="#install">Install</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -943,7 +1038,9 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       </div>
       <div class="foot-col">
         <h5>Source</h5>
+        <a href="#source">Build your own</a>
         <a href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
         <a href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Report an issue</a>
         <a href="https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>
       </div>
@@ -1017,6 +1114,18 @@ else{window.addEventListener('load',scrollHash);}
     var ver=(document.getElementById('deb-ver')||{}).textContent||HUB_VERSION;
     copyText('sudo apt install ./asperadock_'+ver+'_amd64.deb', btn, '📋 Copy');
   });
+})();
+
+(function(){
+  var btn=document.getElementById('cloneBtn');
+  if(!btn) return;
+  var text=[
+    'git clone https://github.com/ramchandragada/AsperaDock.git',
+    'cd AsperaDock',
+    'npm install',
+    'npm start'
+  ].join('\n');
+  btn.addEventListener('click',function(){ copyText(text, btn, '📋 Copy'); });
 })();
 
 (function(){
