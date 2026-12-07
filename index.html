@@ -500,16 +500,16 @@
               <input id="set-zoho-crm-fleet-url" type="url" autocomplete="off" placeholder="https://your-fleet.vercel.app" />
             </label>
             <label class="field">
-              <span>Fleet token</span>
-              <input id="set-zoho-crm-fleet-token" type="password" autocomplete="off" placeholder="FLEET_BEARER_TOKEN from Vercel" />
+              <span>Fleet token / one-time invite</span>
+              <input id="set-zoho-crm-fleet-token" type="password" autocomplete="off" placeholder="Paste one-time invite from IT (ahf-inv_…)" />
             </label>
             <div class="settings-inline-actions">
               <button type="button" class="secondary" id="zoho-crm-fleet-pull-btn">Connect company fleet</button>
             </div>
             <p class="hint-text">
-              Company path (~100 PCs): set Vercel URL + shared office fleet token, then <strong>Connect company fleet</strong>.
-              Hub registers this PC and stores a per-device token — Zoho API keys never land here.
-              Lost laptop: open the fleet <code>/admin</code> console and revoke that PC.
+              Company path: Fleet API URL + a <strong>one-time invite</strong> from IT (<code>/admin</code> → Create invite), then <strong>Connect company fleet</strong>.
+              The invite dies after one use; this PC keeps a private device token. Do not reuse WhatsApp/email invites on other PCs.
+              Lost laptop: revoke that PC in fleet <code>/admin</code>.
             </p>
             <label class="field">
               <span>Client ID</span>

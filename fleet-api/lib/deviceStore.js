@@ -25,7 +25,18 @@ function registryPath(env = process.env) {
 }
 
 function emptyRegistry() {
-  return { version: 1, devices: {} };
+  return { version: 1, devices: {}, invites: {} };
+}
+
+function normalizeRegistry(json) {
+  if (!json || typeof json !== 'object') return emptyRegistry();
+  return {
+    version: Number(json.version) || 1,
+    devices:
+      json.devices && typeof json.devices === 'object' ? json.devices : {},
+    invites:
+      json.invites && typeof json.invites === 'object' ? json.invites : {},
+  };
 }
 
 /** Reset in-memory store (tests only). */
@@ -105,10 +116,7 @@ async function readRegistry(env = process.env) {
       const text = await streamToText(result.stream);
       const json = text ? JSON.parse(text) : null;
       if (json && typeof json === 'object') {
-        if (!json.devices || typeof json.devices !== 'object') {
-          return { version: 1, devices: {} };
-        }
-        return json;
+        return normalizeRegistry(json);
       }
     }
   } catch (error) {
@@ -287,6 +295,120 @@ export async function deleteDevice(deviceId, env = process.env) {
   const registry = await readRegistry(env);
   if (!registry.devices[id]) return { ok: false, error: 'Device not found' };
   delete registry.devices[id];
+  await writeRegistry(registry, env);
+  return { ok: true };
+}
+
+/** One-time invite: ahf-inv_<id>_<secret> — enroll only, never lookup. */
+export function formatInviteCode(inviteId, secret) {
+  return `ahf-inv_${inviteId}_${secret}`;
+}
+
+export function parseInviteCode(token) {
+  const raw = String(token || '').trim();
+  const match = /^ahf-inv_([a-f0-9]{12})_([a-f0-9]{24,64})$/i.exec(raw);
+  if (!match) return null;
+  return { inviteId: match[1].toLowerCase(), secret: match[2].toLowerCase() };
+}
+
+function publicInvite(record) {
+  if (!record) return null;
+  const now = Date.now();
+  const expired = record.expiresAt && Date.parse(record.expiresAt) < now;
+  let status = 'open';
+  if (record.usedAt) status = 'used';
+  else if (expired) status = 'expired';
+  return {
+    id: record.id,
+    label: record.label || '',
+    createdAt: record.createdAt || null,
+    expiresAt: record.expiresAt || null,
+    usedAt: record.usedAt || null,
+    usedDeviceId: record.usedDeviceId || '',
+    status,
+  };
+}
+
+export async function createInvite(
+  { label = '', ttlMinutes = 60 } = {},
+  env = process.env,
+) {
+  const ttl = Math.min(24 * 60, Math.max(5, Number(ttlMinutes) || 60));
+  const inviteId = crypto.randomBytes(6).toString('hex');
+  const secret = crypto.randomBytes(16).toString('hex');
+  const code = formatInviteCode(inviteId, secret);
+  const now = Date.now();
+  const record = {
+    id: inviteId,
+    codeHash: hashDeviceToken(code),
+    label: String(label || '').trim(),
+    createdAt: new Date(now).toISOString(),
+    expiresAt: new Date(now + ttl * 60 * 1000).toISOString(),
+    usedAt: null,
+    usedDeviceId: '',
+  };
+  const registry = await readRegistry(env);
+  registry.invites[inviteId] = record;
+  await writeRegistry(registry, env);
+  return { invite: publicInvite(record), inviteCode: code, ttlMinutes: ttl };
+}
+
+export async function listInvites(env = process.env) {
+  const registry = await readRegistry(env);
+  return Object.values(registry.invites || {})
+    .map(publicInvite)
+    .sort((a, b) =>
+      String(b.createdAt || '').localeCompare(String(a.createdAt || '')),
+    );
+}
+
+export async function consumeInvite(code, env = process.env) {
+  const parsed = parseInviteCode(code);
+  if (!parsed) {
+    return { ok: false, error: 'Not an invite code.' };
+  }
+  const registry = await readRegistry(env);
+  const record = registry.invites?.[parsed.inviteId];
+  if (!record) {
+    return { ok: false, error: 'Invite not found or already removed.' };
+  }
+  const expected = String(record.codeHash || '');
+  const provided = hashDeviceToken(String(code || '').trim());
+  if (
+    !expected ||
+    expected.length !== provided.length ||
+    !crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(provided))
+  ) {
+    return { ok: false, error: 'Invalid invite code.' };
+  }
+  if (record.usedAt) {
+    return { ok: false, error: 'This invite was already used.' };
+  }
+  if (record.expiresAt && Date.parse(record.expiresAt) < Date.now()) {
+    return { ok: false, error: 'This invite has expired. Ask IT for a new one.' };
+  }
+  return { ok: true, invite: record, registry };
+}
+
+export async function markInviteUsed(inviteId, deviceId, env = process.env) {
+  const registry = await readRegistry(env);
+  const record = registry.invites?.[inviteId];
+  if (!record) return { ok: false, error: 'Invite not found' };
+  record.usedAt = new Date().toISOString();
+  record.usedDeviceId = String(deviceId || '');
+  // Burn hash so the plaintext code cannot be replayed even if usedAt is raced
+  record.codeHash = hashDeviceToken(`used-${inviteId}-${Date.now()}`);
+  registry.invites[inviteId] = record;
+  await writeRegistry(registry, env);
+  return { ok: true, invite: publicInvite(record) };
+}
+
+export async function deleteInvite(inviteId, env = process.env) {
+  const id = String(inviteId || '').trim().toLowerCase();
+  if (!id) return { ok: false, error: 'Invite id required' };
+  const registry = await readRegistry(env);
+  if (!registry.invites?.[id]) return { ok: false, error: 'Invite not found' };
+  delete registry.invites[id];
   await writeRegistry(registry, env);
   return { ok: true };
 }

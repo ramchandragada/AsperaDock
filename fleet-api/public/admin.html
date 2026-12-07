@@ -174,7 +174,21 @@
         <div class="stat"><span>Active</span><b id="stat-active">0</b></div>
         <div class="stat"><span>Revoked</span><b id="stat-revoked">0</b></div>
       </div>
+      <div class="panel" style="margin-bottom:16px;">
+        <h2 style="margin:0 0 8px;font-size:1.05rem;">One-time invites</h2>
+        <p class="sub" style="margin:0 0 12px;">
+          Do <strong>not</strong> WhatsApp the master fleet token. Create an invite for each PC (expires, one use).
+          Share only: fleet URL + this invite — or paste it yourself on AnyDesk.
+        </p>
+        <div class="actions" style="margin-top:0;">
+          <button type="button" id="create-invite-btn">Create invite (60 min)</button>
+          <button type="button" class="secondary" id="refresh-invites-btn">Refresh invites</button>
+        </div>
+        <div class="token-box" id="invite-box"></div>
+        <div id="invite-wrap" style="margin-top:14px;"><p class="empty">Loading invites…</p></div>
+      </div>
       <div class="panel">
+        <h2 style="margin:0 0 12px;font-size:1.05rem;">Enrolled PCs</h2>
         <div class="token-box" id="token-box"></div>
         <div class="msg" id="app-msg" role="status"></div>
         <div id="table-wrap">
@@ -190,6 +204,7 @@
     const loginMsg = document.getElementById('login-msg');
     const appMsg = document.getElementById('app-msg');
     const tokenBox = document.getElementById('token-box');
+    const inviteBox = document.getElementById('invite-box');
 
     function setMsg(el, text, ok) {
       el.textContent = text || '';
@@ -266,6 +281,41 @@
         .replace(/"/g, '&quot;');
     }
 
+    function renderInvites(invites) {
+      const wrap = document.getElementById('invite-wrap');
+      if (!invites.length) {
+        wrap.innerHTML = '<p class="empty">No invites yet. Create one before enabling a staff PC.</p>';
+        return;
+      }
+      wrap.innerHTML = `
+        <table>
+          <thead><tr><th>Label</th><th>Created</th><th>Expires</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            ${invites.map((inv) => `
+              <tr>
+                <td data-label="Label"><strong>${escapeHtml(inv.label || inv.id)}</strong><div class="mono">${escapeHtml(inv.id)}</div></td>
+                <td data-label="Created">${escapeHtml(fmt(inv.createdAt))}</td>
+                <td data-label="Expires">${escapeHtml(fmt(inv.expiresAt))}</td>
+                <td data-label="Status"><span class="pill ${inv.status === 'open' ? 'active' : 'revoked'}">${escapeHtml(inv.status)}</span></td>
+                <td data-label="Actions"><button type="button" class="secondary" data-del-invite="${escapeHtml(inv.id)}">Delete</button></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>`;
+    }
+
+    async function loadInvites() {
+      const { res, json } = await api('/api/admin/invites');
+      if (!res.ok) {
+        if (res.status === 401) {
+          showLogin();
+          return;
+        }
+        return;
+      }
+      renderInvites(json.invites || []);
+    }
+
     async function loadDevices() {
       setMsg(appMsg, '', true);
       const { res, json } = await api('/api/admin/devices');
@@ -288,6 +338,7 @@
       appView.hidden = false;
       topActions.hidden = false;
       loadDevices();
+      loadInvites();
     }
 
     function showLogin() {
@@ -320,7 +371,40 @@
       await api('/api/admin/logout', { method: 'POST', body: '{}' });
       showLogin();
     });
-    document.getElementById('refresh-btn').addEventListener('click', () => loadDevices());
+    document.getElementById('refresh-btn').addEventListener('click', () => {
+      loadDevices();
+      loadInvites();
+    });
+    document.getElementById('refresh-invites-btn').addEventListener('click', () => loadInvites());
+    document.getElementById('create-invite-btn').addEventListener('click', async () => {
+      const label = prompt('Optional label (staff name / desk)', '') || '';
+      const { res, json } = await api('/api/admin/invites', {
+        method: 'POST',
+        body: JSON.stringify({ label, ttlMinutes: 60 }),
+      });
+      if (!res.ok) {
+        setMsg(appMsg, json.error || 'Could not create invite', false);
+        return;
+      }
+      inviteBox.textContent =
+        `One-time invite (copy once · ${json.ttlMinutes || 60} min):\n` +
+        `${json.inviteCode}\n\n` +
+        `Fleet URL:\nhttps://aspera-hub-fleet.vercel.app`;
+      inviteBox.classList.add('show');
+      setMsg(appMsg, json.message || 'Invite created.', true);
+      await loadInvites();
+    });
+    document.getElementById('invite-wrap').addEventListener('click', async (e) => {
+      const id = e.target?.getAttribute?.('data-del-invite');
+      if (!id) return;
+      if (!confirm('Delete this invite?')) return;
+      const { res, json } = await api(`/api/admin/invites/${encodeURIComponent(id)}/delete`, {
+        method: 'POST',
+        body: '{}',
+      });
+      setMsg(appMsg, res.ok ? 'Invite deleted.' : (json.error || 'Delete failed'), res.ok);
+      await loadInvites();
+    });
 
     document.getElementById('table-wrap').addEventListener('click', async (e) => {
       const revokeId = e.target?.getAttribute?.('data-revoke');

@@ -25,10 +25,11 @@ GitHub tokens and Sentry DSN are redacted in renderer state (`[configured]`). Sa
 Company path: **Aspera Hub → Vercel fleet API → Zoho CRM**.
 
 - Zoho Client ID / Secret / Refresh Token stay in Vercel env only.
-- Hub PCs store Fleet API URL + a **per-device** Bearer token (enrolled from the shared office token).
+- Hub PCs store Fleet API URL + a **per-device** Bearer token.
+- Enroll with a **one-time invite** from `/admin` (not the master `FLEET_BEARER_TOKEN` over WhatsApp).
 - Deal lookup uses `POST /api/zoho-deals/lookup`; Hub never downloads Zoho secrets.
-- Device registry + revoke UI: `https://<fleet>/admin` (password = `FLEET_ADMIN_PASSWORD`).
-- Lost laptop: revoke that device in `/admin` (other PCs keep working). Also rotate `FLEET_BEARER_TOKEN` if the enrollment secret may be stolen.
+- Device registry + invites + revoke UI: `https://<fleet>/admin` (password = `FLEET_ADMIN_PASSWORD`).
+- Lost laptop: revoke that device in `/admin`. Rotate `FLEET_BEARER_TOKEN` if it was ever shared in chat.
 - `GET /api/zoho-credentials` stays disabled unless `FLEET_ALLOW_CREDENTIAL_EXPORT=1` (emergency).
 
 ## Vendor quarantine
