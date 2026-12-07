@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'website/index.html'), 'utf8');
 const vercel = fs.readFileSync(path.join(root, 'website/vercel.json'), 'utf8');
+const siteJs = fs.readFileSync(path.join(root, 'website/site.js'), 'utf8');
+const siteConfig = fs.readFileSync(path.join(root, 'website/site-config.js'), 'utf8');
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
 const REQUIRED = [
   'Aspera Notes',
@@ -82,7 +85,24 @@ test('website audit P0 copy and a11y guards', () => {
   assert.match(html, /assets\/og-1200x630\.jpg/);
   assert.match(html, /application\/ld\+json/);
   assert.equal(html.includes('fonts.googleapis.com'), false);
-  assert.match(html, /sudo apt install \.\/asperadock_'\+ver\+'/);
+  // apt copy lives in site.js (filled from site-config / #deb-ver), not inline HTML
+  assert.match(siteJs, /sudo apt install \.\/asperadock_" \+ ver \+ "/);
+  assert.match(html, /id="deb-ver"/);
+  assert.match(html, /site-config\.js/);
+  assert.match(html, /site\.js/);
   assert.match(vercel, /stale-while-revalidate/);
   assert.match(vercel, /frame-ancestors 'none'/);
+});
+
+test('website download version lives in site-config only', () => {
+  // package.json = Electron app release. site-config.js = download buttons / filenames.
+  // They can differ briefly (site points at last verified installers while a new app build ships).
+  const m = siteConfig.match(/var VERSION = "(\d+\.\d+\.\d+)"/);
+  assert.ok(m, 'site-config.js must define VERSION');
+  assert.match(siteConfig, /AsperaHubSetup-" \+ VERSION \+ "\.exe/);
+  assert.match(siteConfig, /AsperaHub-macOS-" \+ VERSION \+ "\.dmg/);
+  assert.match(siteConfig, /asperadock_" \+ VERSION \+ "_amd64\.deb/);
+  // No leftover hard-coded release versions in the HTML (only site-config holds them).
+  assert.equal(/\b0\.5\.\d+\b/.test(html), false, 'index.html must not hard-code 0.5.x');
+  assert.ok(pkg.version, 'package.json version present');
 });
