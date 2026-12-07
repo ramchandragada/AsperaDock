@@ -1,7 +1,0 @@
-<!-- TODO: replace with real micro-visual for feat-link-choices -->
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" role="img" aria-label="Placeholder: feat-link-choices">
-  <rect width="640" height="400" rx="16" fill="#f5f4ff" stroke="#e4e2f5"/>
-  <rect x="48" y="48" width="544" height="240" rx="12" fill="#1a1d2e"/>
-  <text x="320" y="180" text-anchor="middle" fill="#a5b4fc" font-family="system-ui,sans-serif" font-size="18">feat-link-choices</text>
-  <text x="320" y="340" text-anchor="middle" fill="#64748b" font-family="system-ui,sans-serif" font-size="14">TODO: replace with real capture</text>
-</svg>
