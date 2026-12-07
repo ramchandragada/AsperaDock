@@ -97,9 +97,16 @@ module.exports = {
         name: 'asperadock',
         title: 'Aspera Hub',
         authors: 'Aspera',
+        description:
+          'Aspera Hub — company workspace for WhatsApp, Arattai, Google Workspace, and Zoho',
         exe: 'asperadock.exe',
         setupExe: 'AsperaHubSetup.exe',
+        // Multi-size ICO (16…256) — single 256px ICO breaks Setup/shortcuts.
         setupIcon: './assets/icon.ico',
+        // Branded Setup.exe progress window (replaces Electron default spinner).
+        loadingGif: './assets/install-spinner.gif',
+        // Control Panel → Programs and Features icon (fetched at install time).
+        iconUrl: 'https://asperahub.com/assets/icon.ico',
         noMsi: true,
       },
     },

@@ -59,3 +59,4 @@ writeFileSync(
 console.log('wrote src/appIconData.js');
 
 console.log('Brand icons rendered.');
+console.log('Next (Windows): node scripts/render-windows-installer-assets.mjs');

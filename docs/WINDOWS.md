@@ -48,6 +48,21 @@ Windows toast headers show `com.squirrel.asperadock.asperad…`.
 After upgrading, if the old toast header remains: reinstall once (or delete
 the old Start Menu shortcut and re-run Setup) so shortcuts pick up the title.
 
+## Setup.exe install window
+
+Squirrel’s install UI is driven by Forge maker options (not a Hub window):
+
+| Option | Asset | Purpose |
+|--------|-------|---------|
+| `loadingGif` | `assets/install-spinner.gif` | Animated pane while Setup copies files |
+| `setupIcon` | `assets/icon.ico` (16…256 px) | Setup.exe + shortcut icon |
+| `iconUrl` | `https://asperahub.com/assets/icon.ico` | Programs and Features icon |
+
+Regenerate the multi-size ICO with `node scripts/render-windows-installer-assets.mjs`
+(after brand PNGs). Regenerate the spinner with `python3 scripts/gen-install-spinner.py`
+(Pillow). Never ship a single-size 256-only `.ico` — Windows shell falls back to a
+blank/broken glyph in the install window and Start Menu.
+
 ## Support posture
 
 - Primary CTA and docs remain Debian / Ubuntu / Mint.

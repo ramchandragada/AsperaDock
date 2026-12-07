@@ -24,6 +24,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="icon" type="image/x-icon" href="assets/icon.ico">
 <link rel="canonical" href="https://asperahub.com/">
 <title>Aspera Hub — Linux, Windows & macOS · one warm workspace</title>
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -350,7 +351,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <noscript><style>.fade{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux, Windows, macOS","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.94","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
+  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux, Windows, macOS","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.95","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
   {"@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license — free to use, modify, and distribute."}},
     {"@type":"Question","name":"Can I build Aspera Hub from source?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clone github.com/ramchandragada/AsperaDock, run npm install and npm start. Package with npm run make:linux, make:windows, or make:macos. See CONTRIBUTING.md."}},
@@ -448,16 +449,16 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <h1 class="hero-h1">Aspera Hub<br><span class="grad">one warm workspace.</span></h1>
         <p class="hero-sub"><b>Aspera Hub</b> is one desktop window for the apps your office already uses — <b>WhatsApp, Arattai, Gmail, and Zoho</b> — on <b>Linux, Windows, and macOS</b>. Keep today’s apps <b>warm</b>; park the rest <b>cold</b>. Notes, AI Polish, extensions, and smart updates included.</p>
         <div class="os-downloads" aria-label="Download Aspera Hub for every platform">
-          <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/asperadock_0.5.94_amd64.deb"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></a>
-          <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></a>
-          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">.zip · Apple Silicon</span></a>
+          <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/asperadock_0.5.95_amd64.deb"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></a>
+          <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></a>
+          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">.zip · Apple Silicon</span></a>
         </div>
         <div class="hero-ctas">
           <a class="btn btn-s" href="#install"><svg><use href="#g-dl"/></svg> Install guide</a>
           <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
         </div>
         <div class="stats">
-          <div><span class="grad" data-version>v0.5.94</span><span>Latest</span></div>
+          <div><span class="grad" data-version>v0.5.95</span><span>Latest</span></div>
           <div><span class="grad">3 OS</span><span>Linux · Windows · Mac</span></div>
           <div><span class="grad">Free</span><span>Forever · MIT</span></div>
           <div><span class="grad">Open</span><span>Source</span></div>
@@ -918,19 +919,19 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <div class="os-kicker">Linux</div>
         <h3>Debian · Ubuntu · Mint</h3>
         <p>Install the <b>.deb</b>, then launch Aspera Hub from your app menu. Tuned for Mint Cinnamon / XFCE fleets.</p>
-        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/asperadock_0.5.94_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb</a>
+        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/asperadock_0.5.95_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb</a>
       </article>
       <article>
         <div class="os-kicker">Windows</div>
         <h3>Windows 10 / 11</h3>
         <p>Run <b>AsperaHubSetup.exe</b>. On first open, Windows SmartScreen may ask you to confirm — choose <b>Run anyway</b>, then open Hub.</p>
-        <a class="btn btn-p" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHubSetup.exe"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download Windows</a>
+        <a class="btn btn-p" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHubSetup.exe"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download Windows</a>
       </article>
       <article>
         <div class="os-kicker">macOS</div>
         <h3>Apple Silicon</h3>
         <p>Unzip <b>AsperaHub-macOS.zip</b>, drag Aspera Hub into Applications. If Gatekeeper blocks, right-click → Open.</p>
-        <a class="btn btn-p" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHub-macOS.zip"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download macOS</a>
+        <a class="btn btn-p" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHub-macOS.zip"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download macOS</a>
       </article>
     </div>
     <div class="inst" style="margin-top:36px">
@@ -938,7 +939,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="term fade">
         <div class="term-hd"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">bash</span><button class="copy" id="copyBtn" type="button">📋 Copy</button></div>
 <pre id="cmd"><span class="c"># Linux — or just double-click the downloaded .deb</span>
-<span class="g">sudo apt install</span> ./asperadock_<span class="v" id="deb-ver">0.5.94</span>_amd64.deb
+<span class="g">sudo apt install</span> ./asperadock_<span class="v" id="deb-ver">0.5.95</span>_amd64.deb
 
 <span class="c"># Alternative if apt install of a local file is unavailable</span>
 <span class="g">sudo dpkg -i</span> asperadock_*_amd64.deb
@@ -997,11 +998,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <h2>Get <span class="grad">Aspera Hub</span></h2>
       <p>One warm window for WhatsApp, Arattai, Gmail and Zoho — on <b>Linux, Windows, and macOS</b>. Free forever.</p>
       <div class="os-downloads">
-        <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/asperadock_0.5.94_amd64.deb"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></a>
-        <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Download Setup.exe</span></a>
-        <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">Download .zip</span></a>
+        <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/asperadock_0.5.95_amd64.deb"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></a>
+        <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHubSetup.exe"><span class="os-name">Windows</span><span class="os-file">Download Setup.exe</span></a>
+        <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHub-macOS.zip"><span class="os-name">macOS</span><span class="os-file">Download .zip</span></a>
       </div>
-      <p class="fine"><span data-version>v0.5.94</span> · Linux · Windows · macOS · MIT licensed</p>
+      <p class="fine"><span data-version>v0.5.95</span> · Linux · Windows · macOS · MIT licensed</p>
     </div>
   </div>
 </section>
@@ -1030,9 +1031,9 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       </div>
       <div class="foot-col">
         <h5>Download</h5>
-        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/asperadock_0.5.94_amd64.deb">Linux .deb</a>
-        <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHubSetup.exe">Windows Setup</a>
-        <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.94/AsperaHub-macOS.zip">macOS zip</a>
+        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/asperadock_0.5.95_amd64.deb">Linux .deb</a>
+        <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHubSetup.exe">Windows Setup</a>
+        <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.95/AsperaHub-macOS.zip">macOS zip</a>
         <a href="#install">Install guide</a>
         <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All releases</a>
       </div>
@@ -1054,7 +1055,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 </footer>
 
 <script>
-var HUB_VERSION='0.5.94';
+var HUB_VERSION='0.5.95';
 function copyText(text, btn, label){
   function ok(){btn.textContent='✓ Copied';setTimeout(function(){btn.textContent=label;},1600);}
   function fail(){btn.textContent='Copy failed';setTimeout(function(){btn.textContent=label;},1600);}
