@@ -189,13 +189,13 @@ export function buildCrmLookupHtml(dark = false) {
           '</div>' +
           (fields.length ? '<div class="fields">' + fields.join('') + '</div>' : '') +
           '<div class="actions">' +
-          '<button type="button" class="btn primary open-deal" data-index="' + index + '">Open deal</button>' +
+          '<button type="button" class="btn primary open-in-browser" data-index="' + index + '">Open in browser</button>' +
           '<button type="button" class="btn copy-message" data-index="' + index + '">Copy message</button>' +
           '<button type="button" class="btn copy-stage" data-index="' + index + '">Copy stage</button>' +
           '</div></article>';
       }).join('');
 
-      body.querySelectorAll('.open-deal').forEach((btn) => {
+      body.querySelectorAll('.open-in-browser').forEach((btn) => {
         btn.addEventListener('click', () => {
           const deal = deals[Number(btn.dataset.index)];
           if (deal?.webUrl) api.openDeal(deal.webUrl);

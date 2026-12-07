@@ -91,7 +91,8 @@ test('India is the default Zoho CRM data center', () => {
 test('CRM lookup popup renders deal stage UI hooks', () => {
   const html = buildCrmLookupHtml(false);
   assert.match(html, /Zoho CRM Deals/);
-  assert.match(html, /Open deal/);
+  assert.match(html, /Open in browser/);
+  assert.doesNotMatch(html, /Open deal/);
   assert.match(html, /Copy message/);
   assert.match(html, /Copy all for WhatsApp/);
   assert.match(html, /Copy stage/);
