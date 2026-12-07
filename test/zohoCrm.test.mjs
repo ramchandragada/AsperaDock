@@ -12,6 +12,7 @@ import { buildCrmLookupHtml } from '../src/crmLookupHtml.js';
 import {
   formatDealWhatsAppMessage,
   formatDealsWhatsAppDigest,
+  dealFactsForPrompt,
   buildDealWhatsAppPrepPrompt,
   sanitizePreparedWhatsAppMessage,
 } from '../src/zohoCrm/waDealMessage.js';
@@ -107,15 +108,67 @@ test('CRM lookup popup renders deal stage UI hooks', () => {
 test('WhatsApp deal message includes name stage state', () => {
   const msg = formatDealWhatsAppMessage({
     name: 'FERNWEH',
+    accountName: 'ASPERA TECHNOLOGIES PRIVATE LIMITED',
     stage: 'Renewal Done',
     state: 'TELANGANA',
     premise: 'TS-3-CHANDRALOK',
   });
   assert.match(msg, /\*Work Update\*/);
   assert.match(msg, /\*FERNWEH\*/);
+  assert.match(msg, /\*Account:\* ASPERA TECHNOLOGIES PRIVATE LIMITED/);
   assert.match(msg, /\*Stage:\* Renewal Done/);
   assert.match(msg, /\*State:\* TELANGANA/);
   assert.match(msg, /\*Premise:\* TS-3-CHANDRALOK/);
+});
+
+test('WhatsApp deal message skips junk premise and internal CRM fields', () => {
+  const msg = formatDealWhatsAppMessage({
+    name: 'Nuts Industries',
+    accountName: 'ASPERA TECHNOLOGIES PRIVATE LIMITED',
+    stage: 'ARN - PENDING',
+    state: 'KARNATAKA',
+    premise: 'false',
+    amount: 1000,
+    probability: 0,
+    ownerName: 'Kaivalya Khedgikar',
+    createdTime: 'Dec 07, 2026, 07:56 AM',
+  });
+  assert.match(msg, /\*Nuts Industries\*/);
+  assert.match(msg, /\*Account:\*/);
+  assert.match(msg, /\*Stage:\* ARN - PENDING/);
+  assert.match(msg, /\*State:\* KARNATAKA/);
+  assert.doesNotMatch(msg, /Premise/i);
+  assert.doesNotMatch(msg, /Amount/i);
+  assert.doesNotMatch(msg, /Probability/i);
+  assert.doesNotMatch(msg, /Owner/i);
+  assert.doesNotMatch(msg, /Created/i);
+  assert.doesNotMatch(msg, /1000/);
+  assert.doesNotMatch(msg, /Kaivalya/);
+});
+
+test('dealFactsForPrompt is customer-facing only', () => {
+  const facts = dealFactsForPrompt({
+    name: 'Nuts Industries',
+    accountName: 'ASPERA TECHNOLOGIES PRIVATE LIMITED',
+    stage: 'ARN - PENDING',
+    state: 'KARNATAKA',
+    premise: 'false',
+    amount: 1000,
+    probability: 0,
+    ownerName: 'Kaivalya',
+    createdTime: 'Dec 07, 2026',
+    closingDate: '2026-12-31',
+  });
+  assert.match(facts, /Deal name: Nuts Industries/);
+  assert.match(facts, /Account:/);
+  assert.match(facts, /Stage: ARN - PENDING/);
+  assert.match(facts, /State: KARNATAKA/);
+  assert.doesNotMatch(facts, /Premise/);
+  assert.doesNotMatch(facts, /Amount/);
+  assert.doesNotMatch(facts, /Probability/);
+  assert.doesNotMatch(facts, /Owner/);
+  assert.doesNotMatch(facts, /Created/);
+  assert.doesNotMatch(facts, /Closing/);
 });
 
 test('WhatsApp digest lists name stage state for all deals', () => {
@@ -140,12 +193,19 @@ test('deal prep prompt keeps facts and forbids invention', () => {
     stage: 'Renewal Done',
     state: 'TELANGANA',
     premise: 'TS-3-CHANDRALOK',
+    amount: 1000,
+    probability: 0,
+    ownerName: 'Someone',
   });
   assert.match(prompt, /FERNWEH/);
   assert.match(prompt, /Renewal Done/);
   assert.match(prompt, /\*Work Update\*/);
   assert.match(prompt, /Do not invent/);
   assert.match(prompt, /paste-ready/i);
+  assert.match(prompt, /NEVER mention Amount/);
+  assert.doesNotMatch(prompt, /^Amount:/m);
+  assert.doesNotMatch(prompt, /Probability:/);
+  assert.doesNotMatch(prompt, /Owner:/);
 });
 
 test('sanitizePreparedWhatsAppMessage strips fences and preamble', () => {
