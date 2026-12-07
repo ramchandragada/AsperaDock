@@ -34,9 +34,10 @@ test('macOS README documents Sequoia Open Anyway install', () => {
 
 test('Install AppleScript clears quarantine after copy only', () => {
   const body = readFileSync(join(macDir, 'Install Aspera Hub.applescript'), 'utf8');
-  assert.match(body, /cp -R/);
+  assert.match(body, /ditto/);
   assert.match(body, /xattr -cr.*dest|quoted form of dest/);
   assert.match(body, /Open Anyway/);
+  assert.match(body, /1–2 minutes|1-2 minutes/);
   assert.doesNotMatch(body, /xattr -cr " & quoted form of hubApp/);
 });
 
