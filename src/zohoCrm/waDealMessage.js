@@ -4,10 +4,35 @@
  */
 
 /**
- * Single-deal message for pasting to a client in WhatsApp.
+ * Customer-facing paste: name, account, stage, state, and a real Premise only.
+ * Never Amount / Probability / Owner / Created (internal CRM noise).
  */
 export function formatDealWhatsAppMessage(deal = {}) {
   const name = String(deal.name || '').trim() || 'Deal';
+  const account = String(deal.accountName || '').trim();
+  // Inline filter — this function is .toString()-injected into the lookup popup.
+  const meaningfulPremise = (value) => {
+    const v = String(value ?? '').trim();
+    if (!v) return '';
+    const low = v.toLowerCase();
+    if (
+      low === 'false' ||
+      low === 'true' ||
+      low === '0' ||
+      low === '1' ||
+      low === 'n/a' ||
+      low === 'na' ||
+      low === 'null' ||
+      low === 'undefined' ||
+      low === '-' ||
+      low === 'none' ||
+      low === 'no' ||
+      low === 'yes'
+    ) {
+      return '';
+    }
+    return v;
+  };
   const row = (label, value) => {
     const v = String(value || '').trim();
     return v ? `*${label}:* ${v}` : '';
@@ -16,9 +41,10 @@ export function formatDealWhatsAppMessage(deal = {}) {
     `*Work Update*`,
     '',
     `*${name}*`,
+    row('Account', account),
     row('Stage', deal.stage),
     row('State', deal.state),
-    row('Premise', deal.premise),
+    row('Premise', meaningfulPremise(deal.premise)),
   ].filter((p, i, arr) => !(p === '' && arr[i - 1] === ''));
 
   while (parts.length && parts[parts.length - 1] === '') parts.pop();
@@ -53,6 +79,7 @@ export function formatDealsWhatsAppDigest(deals = [], query = '') {
 
 /**
  * Compact fact sheet for the AI prep prompt (not paste-ready itself).
+ * Customer-facing only — same fields as formatDealWhatsAppMessage.
  * Self-contained — no imports; safe if ever stringified.
  */
 export function dealFactsForPrompt(deal = {}) {
@@ -61,18 +88,33 @@ export function dealFactsForPrompt(deal = {}) {
     const v = String(value ?? '').trim();
     if (v) lines.push(`${label}: ${v}`);
   };
+  const meaningfulPremise = (value) => {
+    const v = String(value ?? '').trim();
+    if (!v) return '';
+    const low = v.toLowerCase();
+    if (
+      low === 'false' ||
+      low === 'true' ||
+      low === '0' ||
+      low === '1' ||
+      low === 'n/a' ||
+      low === 'na' ||
+      low === 'null' ||
+      low === 'undefined' ||
+      low === '-' ||
+      low === 'none' ||
+      low === 'no' ||
+      low === 'yes'
+    ) {
+      return '';
+    }
+    return v;
+  };
   add('Deal name', deal.name);
+  add('Account', deal.accountName);
   add('Stage', deal.stage);
   add('State', deal.state);
-  add('Premise', deal.premise);
-  add('Account', deal.accountName);
-  if (deal.amount != null && deal.amount !== '') add('Amount', deal.amount);
-  add('Closing date', deal.closingDate);
-  add('Owner', deal.ownerName);
-  if (deal.probability != null && deal.probability !== '') {
-    add('Probability', `${deal.probability}%`);
-  }
-  add('Created', deal.createdTime);
+  add('Premise', meaningfulPremise(deal.premise));
   return lines.join('\n');
 }
 
@@ -107,11 +149,13 @@ export function buildDealWhatsAppPrepPrompt(deal = {}) {
   const fallback = formatDealWhatsAppMessage(deal);
   return [
     'You are Aspera AI inside Aspera Hub, helping an employee paste a short',
-    'WhatsApp note about a Zoho CRM deal to a colleague or client.',
+    'WhatsApp note about a Zoho CRM deal to a customer or colleague.',
     'Rewrite the deal facts into a warm, clear, human WhatsApp message.',
     'Rules:',
-    '- Use ONLY the facts provided. Do not invent amounts, dates, stages, codes, or names.',
-    '- Keep every provided fact that is relevant (name, stage, state, premise).',
+    '- Use ONLY the facts provided. Do not invent stages, states, codes, or names.',
+    '- Include only: deal name, account (if given), stage, state, and premise when it is a real code/name.',
+    '- NEVER mention Amount, Probability, Owner, Created date, Closing date, or boolean premise (true/false).',
+    '- Skip Premise entirely when it is missing or useless (false/true/yes/no/n/a).',
     '- Lead with *Work Update* as the title (exact casing). Do not say "Deal update".',
     '- Sound like a helpful colleague — not a CRM export or corporate robot.',
     '- WhatsApp formatting: short lines, *bold* sparingly for names/labels. No markdown fences.',
@@ -142,8 +186,9 @@ export function buildDealsWhatsAppDigestPrepPrompt(deals = [], query = '') {
     'WhatsApp digest of Zoho CRM deals to a colleague.',
     'Rewrite the deal list into a clear, human WhatsApp message.',
     'Rules:',
-    '- Use ONLY the facts provided. Do not invent amounts, dates, stages, codes, or names.',
+    '- Use ONLY the facts provided. Do not invent stages, states, codes, or names.',
     '- Cover every deal in the list (name + stage + state when present).',
+    '- NEVER mention Amount, Probability, Owner, Created date, or Closing date.',
     '- Sound like a helpful colleague — not a CRM export.',
     '- WhatsApp formatting: short lines, *bold* sparingly. No markdown fences.',
     '- Light emoji only if natural (0–2). No emoji walls.',
