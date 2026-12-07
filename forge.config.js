@@ -57,7 +57,9 @@ module.exports = {
   rebuildConfig: {},
   makers: [
     {
+      // Linux fleet only — Deploy workflow pins --targets maker-deb.
       name: '@electron-forge/maker-deb',
+      platforms: ['linux'],
       config: {
         options: {
           name: 'asperadock',
@@ -83,6 +85,19 @@ module.exports = {
           productDescription:
             'Aspera Hub — free Linux company workspace for WhatsApp, Arattai, Google Workspace, and Zoho. Tuned for Linux Mint (Cinnamon & XFCE).',
         },
+      },
+    },
+    {
+      // Windows preview — never run from Linux Deploy. See docs/WINDOWS.md.
+      name: '@electron-forge/maker-squirrel',
+      platforms: ['win32'],
+      config: {
+        name: 'asperadock',
+        authors: 'Aspera',
+        exe: 'asperadock.exe',
+        setupExe: 'AsperaHubSetup.exe',
+        setupIcon: './assets/icon.ico',
+        noMsi: true,
       },
     },
   ],
