@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://asperahub.com/assets/og-1200x630.jpg">
 <meta name="theme-color" content="#f8f7ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://api.github.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="icon" type="image/png" href="favicon-64.png">
 <link rel="icon" type="image/x-icon" href="assets/icon.ico">
@@ -347,16 +347,94 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 .note-warn{max-width:760px;margin:16px auto 0;font-size:13px;color:var(--t3);text-align:center;font-family:var(--fm)}
 @media(prefers-contrast:more){:root{--t2:#334155;--t3:#334155}}
 
+
+/* Trust bar */
+.trust-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:flex-start;margin:0 0 22px;padding:12px 16px;background:rgba(255,255,255,.72);border:1px solid var(--border);border-radius:14px;max-width:560px}
+.trust-bar li{list-style:none;font-size:12.5px;color:var(--t2);font-weight:500;display:flex;align-items:center;gap:6px}
+.trust-bar strong{color:var(--t1);font-weight:700;font-family:var(--fd)}
+.privacy-line{display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;max-width:540px;padding:12px 14px;border-radius:12px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.2);font-size:14px;line-height:1.55;color:var(--t2)}
+.privacy-line b{color:var(--t1);font-weight:600}
+.privacy-line svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--green-2)}
+/* Hero media slots */
+.hero-media{display:flex;flex-direction:column;gap:14px}
+.hero-demo,.hero-shot{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);background:#0f172a;box-shadow:0 30px 80px -24px rgba(99,102,241,.35)}
+.hero-demo video,.hero-demo img,.hero-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.hero-shot img{aspect-ratio:4/3}
+.media-todo{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#e2e8f0;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.35);padding:5px 9px;border-radius:8px;pointer-events:none}
+.hero-demo.is-still video{display:none}
+.hero-demo.is-still .hero-demo-fallback{display:block}
+.hero-demo-fallback{display:none;width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){
+  .hero-demo video{display:none}
+  .hero-demo .hero-demo-fallback{display:block}
+}
+/* Audience dual track */
+.audience{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:800px){.audience{grid-template-columns:1fr}}
+.aud-card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 24px;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.aud-card .aud-kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-2);margin-bottom:10px}
+.aud-card h3{font-size:22px;margin-bottom:10px}
+.aud-card ul{margin:12px 0 0;padding-left:18px}
+.aud-card li{font-size:14px;color:var(--t2);line-height:1.65;margin-bottom:6px}
+.aud-card li b{color:var(--t1);font-weight:600}
+/* Settings overview */
+.settings-strip{margin-top:36px;background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:24px 22px}
+.settings-strip h3{font-size:18px;margin-bottom:8px}
+.settings-strip p{font-size:14px;color:var(--t2);margin-bottom:14px}
+.settings-chips{display:flex;flex-wrap:wrap;gap:8px}
+.settings-chips span{font-size:12.5px;font-weight:600;color:var(--t1);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:7px 12px}
+/* Feature with micro visual */
+.feat-viz{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
+@media(max-width:700px){.feat-viz{grid-template-columns:1fr}}
+.feat-viz .viz{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#f5f4ff}
+.feat-viz .viz img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.feat.with-viz{grid-column:1/-1;display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:center}
+@media(max-width:700px){.feat.with-viz{grid-template-columns:1fr}}
+.feat.with-viz .viz{border-radius:12px;overflow:hidden;border:1px solid var(--border);margin:0}
+.feat.with-viz .viz img{display:block;width:100%;height:auto}
+.dc-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dc-row code{font-family:var(--fm);font-size:12px;background:#eef0ff;color:#4338ca;padding:5px 9px;border-radius:8px;border:1px solid #d8daf5}
+/* RAM demo */
+.ram-demo{margin-top:36px;background:#0f172a;border:1px solid #1e293b;border-radius:var(--r-lg);padding:22px 20px 18px;color:#e2e8f0;box-shadow:0 24px 60px -28px rgba(15,23,42,.55)}
+.ram-demo .ram-hd{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ram-demo h3{font-size:18px;color:#f8fafc;margin:0}
+.ram-demo .ram-sub{font-size:13px;color:#94a3b8;margin:4px 0 0;max-width:420px}
+.ram-toggles{display:inline-flex;gap:6px;background:#111827;padding:4px;border-radius:999px;border:1px solid #334155}
+.ram-toggles button{appearance:none;border:0;background:transparent;color:#94a3b8;font:600 12.5px var(--fb);padding:8px 14px;border-radius:999px;cursor:pointer}
+.ram-toggles button.on{background:#6366f1;color:#fff}
+.ram-chart{position:relative;height:160px;margin:8px 0 6px}
+.ram-chart svg{width:100%;height:100%;display:block}
+.ram-chart .axis{stroke:#334155;stroke-width:1}
+.ram-chart .hub{fill:none;stroke:#34d399;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ram-chart .suite{fill:none;stroke:#f87171;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.35}
+.ram-demo[data-active="suite"] .ram-chart .suite{opacity:1}
+.ram-demo[data-active="suite"] .ram-chart .hub{opacity:.35}
+.ram-demo[data-active="hub"] .ram-chart .hub{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .ram-chart .hub,.ram-chart .suite{transition:none}
+}
+.ram-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#94a3b8;margin-top:4px}
+.ram-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.ram-legend .l-hub{background:#34d399}.ram-legend .l-suite{background:#f87171}
+.ram-live{font-size:13px;color:#cbd5e1;margin-top:10px;min-height:1.4em}
+/* Compare icons */
+.cmp .mark{font-weight:700}
+.cmp .yes .mark{color:#059669}
+.cmp .no .mark{color:#dc2626}
+.cmp .partial .mark{color:#b45309}
+.failover{font-size:13px;color:var(--t2);margin-top:10px;line-height:1.6}
+.failover b{color:var(--t1)}
+
 </style>
 <noscript><style>.fade{opacity:1!important;transform:none!important}</style></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux, Windows, macOS","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"0.5.101","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
+  {"@type":"SoftwareApplication","name":"Aspera Hub","url":"https://asperahub.com/","applicationCategory":"DesktopApplication","operatingSystem":"Linux, Windows, macOS","license":"https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE","softwareVersion":"","downloadUrl":"https://github.com/ramchandragada/AsperaDock/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"author":{"@type":"Organization","name":"Aspera Technologies"}},
   {"@type":"FAQPage","mainEntity":[
     {"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license — free to use, modify, and distribute."}},
     {"@type":"Question","name":"Can I build Aspera Hub from source?","acceptedAnswer":{"@type":"Answer","text":"Yes. Clone github.com/ramchandragada/AsperaDock, run npm install and npm start. Package with npm run make:linux, make:windows, or make:macos. See CONTRIBUTING.md."}},
     {"@type":"Question","name":"Which platforms are supported?","acceptedAnswer":{"@type":"Answer","text":"Linux (Debian, Ubuntu, Mint .deb), Windows (Setup.exe), and macOS (zip for Apple Silicon). Same Hub workspace on every OS."}},
-    {"@type":"Question","name":"macOS says Aspera Hub is damaged or could not verify malware — what do I do?","acceptedAnswer":{"@type":"Answer","text":"That is Gatekeeper quarantine on the unsigned preview, not a corrupt file. Open AsperaHub-macOS-0.5.101.dmg, Control-click Install Aspera Hub → Open. If Sequoia only shows Done, go to System Settings → Privacy & Security → Open Anyway, then open Install Aspera Hub again. Do not move the app to the Bin."}},
+    {"@type":"Question","name":"macOS says Aspera Hub is damaged or could not verify malware — what do I do?","acceptedAnswer":{"@type":"Answer","text":"That is Gatekeeper quarantine on the unsigned preview, not a corrupt file. Open the macOS .dmg from GitHub Releases, Control-click Install Aspera Hub → Open. If Sequoia only shows Done, go to System Settings → Privacy & Security → Open Anyway, then open Install Aspera Hub again. Do not move the app to the Bin."}},
     {"@type":"Question","name":"Does Aspera AI cost money?","acceptedAnswer":{"@type":"Answer","text":"Hub never charges. AI is optional and bring-your-own-key. Polish and summarize never auto-send."}},
     {"@type":"Question","name":"What is Aspera Notes?","acceptedAnswer":{"@type":"Answer","text":"A floating copy pad (Ctrl+Shift+N) for links and repeated text. Hub never sends from Notes."}},
     {"@type":"Question","name":"Can Hub forward a WhatsApp message to Arattai?","acceptedAnswer":{"@type":"Answer","text":"No. Cross-app Forward is not available. Copy the text or file yourself, or use Aspera Notes as a paste pad."}},
@@ -452,59 +530,50 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <span class="hero-tag">Free forever · Linux · Windows · macOS</span>
         <h1 class="hero-h1">Aspera Hub<br><span class="grad">WhatsApp-first work desk.</span></h1>
         <p class="hero-sub"><b>Aspera Hub</b> — the office desk for WhatsApp-first teams: <b>chat, mail, and CRM</b> in one warm window. Right-click a company name → live Zoho stage → copy a customer update → open the deal in your browser → Alt-Tab back to the chat.</p>
+        <p class="privacy-line fade"><svg aria-hidden="true"><use href="#g-shield"/></svg><span><b>No Hub cloud account</b> — your WhatsApp and Zoho logins never leave your PC.</span></p>
+        <ul class="trust-bar fade" aria-label="Trust signals">
+          <li><strong data-trust-stars>—</strong> GitHub stars</li>
+          <li><strong data-trust-release>—</strong> latest</li>
+          <li><strong data-trust-downloads>GitHub Releases</strong></li>
+          <li><strong data-trust-offices>Used across Aspera's own offices</strong></li>
+        </ul>
         <div class="os-downloads" aria-label="Download Aspera Hub for every platform">
-          <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/asperadock_0.5.101_amd64.deb"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></a>
-          <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHubSetup-0.5.101.exe"><span class="os-name">Windows</span><span class="os-file">Setup-0.5.101.exe · 64-bit</span></a>
-          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHub-macOS-0.5.101.dmg"><span class="os-name">macOS</span><span class="os-file">.dmg · Apple Silicon · Install Aspera Hub</span></a>
+          <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></a>
+          <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></a>
+          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="os-name">macOS</span><span class="os-file">.dmg · Apple Silicon · Install Aspera Hub</span></a>
         </div>
         <div class="hero-ctas">
           <a class="btn btn-s" href="#install"><svg><use href="#g-dl"/></svg> Install guide</a>
           <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
         </div>
         <div class="stats">
-          <div><span class="grad" data-version>v0.5.101</span><span>Latest</span></div>
+          <div><span class="grad" data-version>—</span><span>Latest</span></div>
           <div><span class="grad">3 OS</span><span>Linux · Windows · Mac</span></div>
           <div><span class="grad">Free</span><span>Forever · MIT</span></div>
           <div><span class="grad">Open</span><span>Source</span></div>
         </div>
       </div>
 
-      <!-- Synthetic product window (no real accounts or messages) -->
-      <div class="tw-wrap fade" aria-label="Aspera Hub interface preview">
-        <div class="chip-float chip-warm"><svg><use href="#g-flame"/></svg> <span style="color:var(--t1)"><b>5</b> apps warm</span></div>
-        <div class="chip-float chip-cold"><svg><use href="#g-snow"/></svg> <span style="color:var(--t1)">rest hibernating</span></div>
-        <div class="win">
-          <div class="win-hdr"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Aspera Hub</span></div>
-          <div class="rail">
-            <span class="app on" style="background:linear-gradient(160deg,#2bd06a,#128a3f)"><svg><use href="#g-chat"/></svg><svg class="fl"><use href="#g-flame"/></svg><span class="bdg">3</span></span>
-            <span class="app" style="background:linear-gradient(160deg,#2bd06a,#128a3f)"><svg><use href="#g-chat"/></svg><svg class="fl"><use href="#g-flame"/></svg></span>
-            <span class="app" style="background:linear-gradient(160deg,#ffab4d,#e0722a)"><svg><use href="#g-chat"/></svg><svg class="fl"><use href="#g-flame"/></svg></span>
-            <span class="app" style="background:linear-gradient(160deg,#f3574a,#c62f24)"><svg><use href="#g-mail"/></svg><svg class="fl"><use href="#g-flame"/></svg><span class="bdg">9</span></span>
-            <span class="app" style="background:linear-gradient(160deg,#f0863a,#d9660f)"><svg><use href="#g-users"/></svg></span>
-            <span class="app" style="background:linear-gradient(160deg,#3b83d6,#1f5aa0)"><svg><use href="#g-grid"/></svg></span>
-            <span class="word">ASPERA</span>
-            <span class="utils"><svg><use href="#g-plus"/></svg><svg><use href="#g-search"/></svg><svg><use href="#g-bell"/></svg><svg><use href="#g-menu"/></svg></span>
-          </div>
-          <div class="wbody">
-            <div class="side">
-              <div class="conv sel"><span class="ava"></span><span class="stk"><span class="bar" style="width:74%"></span><span class="bar s" style="width:50%"></span></span></div>
-              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:62%"></span><span class="bar s" style="width:44%"></span></span><span class="upill">2</span></div>
-              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:80%"></span><span class="bar s" style="width:38%"></span></span></div>
-              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:56%"></span><span class="bar s" style="width:52%"></span></span></div>
-              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:70%"></span><span class="bar s" style="width:40%"></span></span></div>
-            </div>
-            <div class="chat">
-              <div class="chat-hd"><span class="ava" style="width:28px;height:28px"></span><span class="stk" style="max-width:150px"><span class="bar" style="width:110px"></span></span><span class="on-dot"></span></div>
-              <div class="msgs">
-                <div class="msg in"><span class="bar" style="width:120px"></span><span class="bar s" style="width:70px"></span></div>
-                <div class="msg out"><span class="bar" style="width:140px;background:rgba(165,180,252,.5)"></span></div>
-                <div class="msg in"><span class="bar" style="width:90px"></span></div>
-                <div class="msg out"><span class="bar" style="width:130px;background:rgba(165,180,252,.5)"></span><span class="bar s" style="width:60px;background:rgba(165,180,252,.32)"></span></div>
-              </div>
-              <div class="winput"><span class="bar s" style="width:40%"></span><span class="send"><svg><use href="#g-dl"/></svg></span></div>
-            </div>
-          </div>
-        </div>
+      <div class="hero-media fade">
+        <figure class="hero-demo" data-hero-demo>
+          <!-- TODO: replace with real capture — right-click company in WhatsApp → Zoho stage → Copy message -->
+          <!-- TODO: replace with real capture video (MP4/WebM) + poster of: WA right-click → Zoho stage → Copy message -->
+          <video
+            poster="assets/placeholders/hero-crm-demo-poster.svg"
+            muted
+            playsinline
+            loop
+            preload="none"
+            aria-label="Demo: WhatsApp right-click to Zoho CRM glance and copy message">
+          </video>
+          <img class="hero-demo-fallback" src="assets/placeholders/hero-crm-demo-poster.svg" alt="Placeholder still of CRM glance flow" width="1280" height="720" loading="lazy" decoding="async">
+          <span class="media-todo">TODO: real capture</span>
+        </figure>
+        <figure class="hero-shot">
+          <!-- TODO: replace with real high-res Aspera Hub product screenshot -->
+          <img src="assets/placeholders/hero-product-shot.svg" alt="Placeholder for Aspera Hub product screenshot" width="1200" height="900" loading="lazy" decoding="async">
+          <span class="media-todo">TODO: product screenshot</span>
+        </figure>
       </div>
     </div>
 
@@ -567,8 +636,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     </div>
     <div class="flow fade">
       <div class="flow-step"><div class="n">1</div><h3>Today</h3><p>Zoho CRM lookup — read stage, paste a customer-ready update, open the deal in the system browser. Secrets never need to sit on every PC.</p></div>
-      <div class="flow-step"><div class="n">2</div><h3>Same shape next</h3><p>Zoho Books outstanding, HubSpot deals, Tally/Busy <b>lookup</b> — connector pattern, not a promise laundry list. Hub stays the desk; browser/CRM stays the system of record.</p></div>
-      <div class="flow-step"><div class="n">3</div><h3>Who first</h3><p>Zoho + multi-WhatsApp sales desks → Books / WorkDrive → other CRMs via fleet connectors. Generic “all apps” last — don’t lead there or you look like Rambox.</p></div>
+      <div class="flow-step"><div class="n">2</div><h3>Same shape next</h3><p>Zoho Books outstanding, HubSpot deals, Tally/Busy <b>lookup</b> — same connector pattern. Hub stays the desk; browser/CRM stays the system of record.</p></div>
+      <div class="flow-step"><div class="n">3</div><h3>Built for sales desks first</h3><p>Zoho + multi-WhatsApp teams → Books / WorkDrive → other CRMs via fleet connectors. Multi-app convenience is the foundation; chat → CRM glance is the wedge.</p></div>
     </div>
     <p class="sh-sub fade" style="margin:28px auto 0;text-align:center;max-width:720px">Category name we own: <b style="color:var(--t1)">WhatsApp-first work desk</b> / <b style="color:var(--t1)">CRM-aware Hub</b> — not “unified inbox,” not “WhatsApp CRM.”</p>
   </div>
@@ -594,10 +663,37 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       </div>
       <div class="tcard lean fade">
         <h3><span class="ti"><svg><use href="#g-bolt"/></svg></span> Low Memory Mode</h3>
-        <p>Optional lean mode for <b>8&nbsp;GB thin clients</b> (HP t640, Cutefish, Mint XFCE). Cuts warm apps, throttles idle tabs, and pauses messengers when Hub is unused — so CPU doesn’t sit near 90% in the background.</p>
+        <p>Optional lean mode for <b>8&nbsp;GB thin clients</b> (HP t640, Cutefish, Mint XFCE). Cuts warm apps, throttles idle tabs, and pauses messengers when Hub is unused — so CPU doesn’t sit near 90% in the background. Optional <b>per-app memory monitor</b> shows what each dock app is using.</p>
         <p class="tcap">RAM + CPU · Softens startup &amp; tab-switch spikes</p>
       </div>
     </div>
+
+    <div class="ram-demo fade" id="ram-demo" data-active="hub" aria-label="Warm versus cold RAM comparison">
+      <div class="ram-hd">
+        <div>
+          <h3>Warm vs Cold RAM</h3>
+          <p class="ram-sub">Switch apps all day — Hub stays flat. A heavy suite keeps climbing.</p>
+        </div>
+        <div class="ram-toggles" role="group" aria-label="Compare memory behavior">
+          <button type="button" data-ram-mode="hub" class="on" aria-pressed="true">Aspera Hub</button>
+          <button type="button" data-ram-mode="suite" aria-pressed="false">Browser / heavy suite</button>
+        </div>
+      </div>
+      <div class="ram-chart" aria-hidden="true">
+        <svg viewBox="0 0 640 160" preserveAspectRatio="none">
+          <line class="axis" x1="8" y1="140" x2="632" y2="140"/>
+          <line class="axis" x1="8" y1="20" x2="8" y2="140"/>
+          <path class="hub" data-ram-hub d="M20 118 C 90 116, 140 114, 200 112 S 320 108, 400 110 S 520 108, 620 106"/>
+          <path class="suite" data-ram-suite d="M20 120 C 80 118, 140 100, 200 86 S 300 50, 380 36 S 500 22, 620 14"/>
+        </svg>
+      </div>
+      <div class="ram-legend">
+        <span><i class="l-hub"></i>Hub (warm capped · cold hibernates)</span>
+        <span><i class="l-suite"></i>Browser tabs / heavy Electron suite</span>
+      </div>
+      <p class="ram-live" data-ram-label>Hub keeps warm apps flat — cold apps hibernate.</p>
+    </div>
+
   </div>
 </section>
 
@@ -609,35 +705,45 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <p class="sh-sub">Shipped for office fleets — downloads, links, mute, thin-client CPU, and updates that jump straight to latest.</p>
     </div>
     <div class="recent">
-      <div class="rcard fade"><div class="rk">Downloads</div><p>Re-downloading the same file asks <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for quick open and drag-out.</p></div>
-      <div class="rcard fade"><div class="rk">Links</div><p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember your preference.</p></div>
-      <div class="rcard fade"><div class="rk">Thin clients</div><p><b>Low Memory Mode</b> reduces CPU when Hub is idle or unfocused — WhatsApp/Arattai pause instead of burning the machine.</p></div>
-      <div class="rcard fade"><div class="rk">Updates</div><p>Progress shows <b>% · MB</b>, stalled downloads <b>resume</b>, and Hub jumps to <b>absolute latest</b> — no stepping through mid-versions.</p></div>
+      <div class="rcard fade"><div class="rk">CRM glance</div><p>Right-click a company in chat → live Zoho stage → <b>Copy message</b> → <b>Open in browser</b> → Alt-Tab back.</p></div>
+      <div class="rcard fade"><div class="rk">Fleet</div><p>Company Zoho secrets stay on the <b>Vercel proxy</b>; per-PC invites and revoke from admin.</p></div>
+      <div class="rcard fade"><div class="rk">AI failover</div><p>Providers run in order so Polish keeps working if one key or API is down.</p></div>
+      <div class="rcard fade"><div class="rk">Updates</div><p>Progress shows <b>% · MB</b>, stalled transfers <b>resume</b>, jumps to <b>absolute latest</b>.</p></div>
     </div>
   </div>
 </section>
 
-<!-- WHO -->
+
+<!-- WHO — dual audience -->
 <section class="sec" id="who">
   <div class="container">
     <div class="sec-head fade">
-      <h2 class="sh">Built for how people <span class="grad">actually work</span></h2>
-      <p class="sh-sub">Not another browser window farm. The same Hub on <b>Linux, Windows, and macOS</b> — for WhatsApp-first sales desks, multi-account offices, and fleets that need chat + CRM without five forever-open browsers.</p>
+      <h2 class="sh">Who it’s for</h2>
+      <p class="sh-sub">One Hub for <b>sales desks and fleets</b> — and for <b>individuals</b> who just want chat + mail in a quiet window that respects RAM.</p>
     </div>
-    <div class="os-banner fade" aria-label="Supported platforms">
-      <span><em>Linux</em> · Mint · Ubuntu · Debian</span>
-      <span><em>Windows</em> · Setup.exe</span>
-      <span><em>macOS</em> · Apple Silicon</span>
-    </div>
-    <div class="who" style="margin-top:28px">
-      <div class="who-card fade"><div class="num">01 · Daily drivers</div><h3>Messaging + mail all day</h3><p>Keep WhatsApp, Arattai, and Gmail <b>warm</b> so switching is instant. Park Zoho CRM or Books <b>cold</b> until you need them — they stop quietly eating RAM.</p></div>
-      <div class="who-card fade"><div class="num">02 · Multi-account</div><h3>Separate logins, one Hub</h3><p>Named <b>profiles</b> isolate sessions. Run personal and work WhatsApp, or several Gmail accounts, side by side — cookies never bleed between them.</p></div>
-      <div class="who-card fade"><div class="num">03 · Every desk</div><h3>Linux · Windows · macOS</h3><p>Download for your OS and get the same warm workspace. Linux fleets keep the <b>.deb</b>; Windows gets Setup.exe; Mac gets a zip — one product, three platforms.</p></div>
-    </div>
-    <div class="flow">
-      <div class="flow-step fade"><div class="n">1</div><h3>Install once</h3><p>Pick <b>Linux, Windows, or macOS</b>, install, launch <b>Aspera Hub</b>. Electron is bundled — you never manage Chromium yourself.</p></div>
-      <div class="flow-step fade"><div class="n">2</div><h3>Add your catalog apps</h3><p>WhatsApp, Arattai, Gmail, Zoho Mail, CRM, Books, WorkDrive, Zoho One. Flame-mark the handful you live in. Cap: <b>10 apps</b> in the dock.</p></div>
-      <div class="flow-step fade"><div class="n">3</div><h3>Work lighter</h3><p>Unread badges, tray, mute that sticks, focus, lock, <b>Notes</b>, <b>AI Polish</b>, Chrome extensions, and lean mode for 8&nbsp;GB PCs — without five browser windows forever.</p></div>
+    <div class="audience">
+      <article class="aud-card fade">
+        <div class="aud-kicker">For teams &amp; enterprise</div>
+        <h3>Chat → CRM glance, company fleet</h3>
+        <ul>
+          <li><b>Chat-native Zoho CRM glance</b> — stage, copy customer-ready message, open deal in browser</li>
+          <li><b>Company fleet</b> — Vercel proxy, per-PC device tokens, revoke / invite admin</li>
+          <li><b>Aspera Connect</b> companion — click-to-call when installed</li>
+          <li><b>Thin-client fleets</b> — Low Memory Mode for 8&nbsp;GB desks (Mint Cinnamon / XFCE)</li>
+          <li><b>Security defaults</b> — WhatsApp Safe Mode on, no auto-send, password lock</li>
+        </ul>
+      </article>
+      <article class="aud-card fade">
+        <div class="aud-kicker">For individuals</div>
+        <h3>Personal + work, one quiet window</h3>
+        <ul>
+          <li>Run <b>personal and work WhatsApp</b> side by side with named profiles</li>
+          <li>All your <b>chat and mail</b> in one Hub — not five forever-open browsers</li>
+          <li><b>Warm / cold RAM</b> so it never hogs your laptop</li>
+          <li><b>Password lock</b> for the whole workspace</li>
+          <li><b>Free forever</b> — MIT, no Hub cloud account required</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -651,20 +757,56 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     </div>
     <div class="fgrid">
       <div class="feat fade"><div class="fi"><svg><use href="#g-id"/></svg></div><h3>Separate logins</h3><p>Named profiles keep sessions isolated, so several <b>WhatsApp</b> or <b>Gmail</b> accounts never share cookies. Zoho Mail is isolated the same way.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bell"/></svg></div><h3>Notification center</h3><p>Per-app unread counts (with real app names), a global bell, and a notification center — mark all read, clear, or jump back to the chat. Inline <b>quick reply</b> works on Arattai. On WhatsApp it stays off while Safe Mode is on (the default).</p></div>
+      <div class="feat with-viz fade">
+        <div>
+          <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bell"/></svg></div>
+          <h3>Notification center</h3>
+          <p>Per-app unread counts (with real app names), a global bell, and a notification center — mark all read, clear, or jump back to the chat. Inline <b>quick reply</b> works on Arattai. On WhatsApp it stays off while Safe Mode is on (the default).</p>
+        </div>
+        <div class="viz"><!-- TODO: replace with real notification-center capture --><img src="assets/placeholders/feat-notif-center.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+      </div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-focus"/></svg></div><h3>Focus &amp; mute</h3><p>Silence notifications or clear every badge with a shortcut. Mute stays honored even on WhatsApp with Safe Mode on — notifications don’t keep popping through.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-bolt"/></svg></div><h3>Jump anywhere</h3><p>Switch apps with <code>Ctrl+1…9</code>, quick-search chats with <code>Ctrl+/</code>, find in page with <code>Ctrl+F</code>, Google the web with <code>Ctrl+E</code>.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-shield"/></svg></div><h3>Password lock</h3><p>Lock the whole workspace behind a password (toolbar button or <code>Ctrl+Shift+L</code>), and auto-lock when your <b>screen locks or your PC sleeps</b>.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-dl"/></svg></div><h3>Smart downloads</h3><p>Pick a downloads folder. Re-save the same name → <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for open and drag-out. Tray / close-to-tray included.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Link choices</h3><p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember Hub-tab, external, ask, or block per app.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-palette"/></svg></div><h3>Themes</h3><p>System, light, dark, darkest, glossy or mint — plus density and icon size so the shell matches your desktop.</p></div>
+      <div class="feat with-viz fade">
+        <div>
+          <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-shield"/></svg></div>
+          <h3>Password lock</h3>
+          <p>Lock the whole workspace behind a password (toolbar button or <code>Ctrl+Shift+L</code>), and auto-lock when your <b>screen locks or your PC sleeps</b>.</p>
+        </div>
+        <div class="viz"><!-- TODO: replace with real lock-screen capture --><img src="assets/placeholders/feat-password-lock.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="feat with-viz fade">
+        <div>
+          <div class="fi"><svg><use href="#g-dl"/></svg></div>
+          <h3>Smart downloads</h3>
+          <p>Pick a downloads folder. Re-save the same name → <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for open and drag-out.</p>
+        </div>
+        <div class="viz"><!-- TODO: replace with real downloads-prompt capture --><img src="assets/placeholders/feat-downloads.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="feat with-viz fade">
+        <div>
+          <div class="fi"><svg><use href="#g-link"/></svg></div>
+          <h3>Link choices</h3>
+          <p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember Hub-tab, external, ask, or block per app.</p>
+        </div>
+        <div class="viz"><!-- TODO: replace with real link-choices capture --><img src="assets/placeholders/feat-link-choices.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-palette"/></svg></div><h3>Themes &amp; density</h3><p>System, light, dark, darkest, glossy or mint — plus density, icon size, <b>hide labels</b>, and top app bar <b>wrap / scroll</b> so the shell matches your desktop.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-refresh"/></svg></div><h3>Safe auto-update</h3><p>GitHub Releases, <b>SHA-256</b> verified. Shows download <b>% · MB</b>, resumes stalled transfers, and always jumps to <b>absolute latest</b> — no mid-version chain.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-keys"/></svg></div><h3>Keyboard-driven</h3><p>Reorder tabs, reload, print, toggle focus, hibernate, or lock — all from the keyboard. Most shortcuts remap in the <b>Shortcuts</b> panel (Hub menu). <code>Ctrl+R</code> is reserved.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-snow"/></svg></div><h3>Low Memory Mode</h3><p>Optional lean mode for 8&nbsp;GB / thin-client PCs. Throttles idle tabs and pauses messengers when Hub isn’t focused — CPU drops instead of hovering near full load.</p></div>
+      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-keys"/></svg></div><h3>Keyboard-driven</h3><p>Reorder tabs, reload, print, toggle focus, hibernate, or lock — all from the keyboard. Most shortcuts remap in the <b>Shortcuts</b> panel (Hub menu). <code>Ctrl+R</code> is reserved. Toolbar <b>zoom</b> included.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-snow"/></svg></div><h3>Window &amp; tray</h3><p><b>Always-on-top</b>, <b>autostart</b>, and close → <b>quit or tray</b> — desktop habits that match Mint / Cinnamon fleets as well as Windows and macOS.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-bolt"/></svg></div><h3>Aspera Connect companion</h3><p>When the Connect companion is installed, Hub supports <b>click-to-call</b> from the desk — softphone without leaving the chat window.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-menu"/></svg></div><h3>Per-app Edit</h3><p>For each dock app you can edit: <b>rename</b>, <b>profile</b>, <b>notification sounds</b>, <b>unread handling</b>, <b>spell-check</b>, <b>hibernate</b>, and <b>clear session</b>.</p></div>
+    </div>
+    <div class="settings-strip fade">
+      <h3>Everything you can configure</h3>
+      <p>One place for the surfaces people actually open — General through per-app Edit.</p>
+      <div class="settings-chips" aria-label="Settings surfaces">
+        <span>General</span><span>Downloads</span><span>Startup &amp; window</span><span>Security</span><span>Aspera AI</span><span>Integrations (Zoho / fleet)</span><span>Proxy</span><span>Performance</span><span>Error reporting</span><span>Updates</span><span>Compatibility</span><span>Add apps</span><span>Profiles</span><span>Shortcuts</span><span>per-app Edit</span>
+      </div>
     </div>
   </div>
 </section>
-
 <!-- MESSAGING & AI -->
 <section class="sec sec-alt" id="messaging">
   <div class="container">
@@ -697,6 +839,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <div class="prov">
           <span>Gemini</span><span>Sarvam</span><span>Grok</span><span>DeepSeek</span><span>SambaNova</span><span>OpenRouter</span><span>Anthropic</span>
         </div>
+        <p class="failover"><b>Failover order:</b> Gemini → Sarvam → Grok → DeepSeek → SambaNova → OpenRouter → Anthropic — so AI keeps working if one provider is down.</p>
       </div>
       <div class="msg-card fade">
         <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bolt"/></svg></div>
@@ -722,10 +865,10 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="fgrid">
       <div class="feat fade"><div class="fi"><svg><use href="#g-puzzle"/></svg></div><h3>Chrome extensions</h3><p>Install from the <b>Chrome Web Store</b> into WhatsApp, Arattai, and other Hub apps. Toolbar puzzle icon opens the manager — paste a store link, then Install.</p></div>
       <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-search"/></svg></div><h3>Google web search</h3><p>Toolbar search or <code>Ctrl+E</code> opens a Google search popup. Not <code>Ctrl+K</code> — WhatsApp and Arattai already use that for chat search. Quick search (<code>Ctrl+/</code>) covers apps plus chats in <b>currently loaded</b> tabs. WhatsApp chat scrape/search stays off while Safe Mode is on.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-users"/></svg></div><h3>Zoho CRM lookup</h3><p>Chat-native CRM: select a name → right-click → live <b>Deal</b> stage / state → <b>Copy message</b> for WhatsApp → <b>Open in browser</b> (Alt-Tab back to chat). Fleet API keeps Zoho secrets on the server. Same connector shape can extend later — without turning Hub into a messaging blast tool.</p></div>
+      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-users"/></svg></div><h3>Zoho CRM lookup</h3><p>Chat-native CRM: select a name → right-click → live <b>Deal</b> stage / state → <b>Copy message</b> for WhatsApp → <b>Open in browser</b> (Alt-Tab back to chat). Fleet API keeps Zoho secrets on the server.</p><p class="failover" style="margin-top:8px"><b>Works across Zoho DCs:</b></p><div class="dc-row" aria-label="Zoho data centers"><code>in</code><code>com</code><code>eu</code><code>com.au</code><code>jp</code><code>ca</code></div></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-file"/></svg></div><h3>PDF preview</h3><p>Open PDFs in Hub’s viewer instead of bouncing to a separate app. From Aspera AI you can also <b>upload a PDF</b> and summarize it.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Copy link &amp; history</h3><p>Copy the current page URL from the toolbar. Back / forward / reload work like a browser. Print the page with <code>Ctrl+P</code>.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-grid"/></svg></div><h3>Links your way</h3><p>Outbound links can open as a Hub tab or in your system browser — choose from Settings or the right-click menu. Zoho CRM / One / Books / WorkDrive tabs can share one login so Sales and files stay side by side.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-grid"/></svg></div><h3>Zoho suite side by side</h3><p>Zoho CRM / One / Books / WorkDrive tabs can share one login so Sales and files stay side by side — link open choices live in the shell section above.</p></div>
     </div>
   </div>
 </section>
@@ -822,24 +965,24 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <thead>
           <tr><th scope="col">Capability</th><th scope="col">Aspera Hub</th><th scope="col">Browser tabs</th><th scope="col">Heavy Electron suites</th></tr>
         </thead>
-        <tbody>
-          <tr><th scope="row">Warm / cold RAM control</th><td class="yes">Yes — default 5 warm, up to 7</td><td class="no">Discards tabs unpredictably — you don’t choose which</td><td class="partial">Often loads everything</td></tr>
-          <tr><th scope="row">Low Memory Mode (thin clients)</th><td class="yes">Cuts RAM + idle CPU</td><td class="no">No</td><td class="partial">Rare</td></tr>
-          <tr><th scope="row">Isolated multi-login</th><td class="yes">Named profiles</td><td class="partial">Browser profiles (clunky)</td><td class="yes">Usually yes</td></tr>
-          <tr><th scope="row">Chat → CRM glance</th><td class="yes">Right-click Zoho Deals · copy · open in browser</td><td class="no">No</td><td class="no">Rare (not chat-native)</td></tr>
-          <tr><th scope="row">Fleet secrets (company)</th><td class="yes">Vercel proxy · invites per PC</td><td class="no">No</td><td class="no">Rare</td></tr>
-          <tr><th scope="row">Desktop shell (tray, mute, lock)</th><td class="yes">Built in</td><td class="no">Limited</td><td class="yes">Varies</td></tr>
-          <tr><th scope="row">Link open choices</th><td class="yes">Hub tab or default browser</td><td class="partial">Browser only</td><td class="partial">Varies</td></tr>
-          <tr><th scope="row">Download replace prompt</th><td class="yes">Replace / Keep both / Cancel</td><td class="partial">Browser dialogs</td><td class="partial">Varies</td></tr>
-          <tr><th scope="row">Hub pins</th><td class="yes">Arattai only (not WhatsApp)</td><td class="no">No</td><td class="no">Rare</td></tr>
-          <tr><th scope="row">Cross-app Forward</th><td class="no">Not available</td><td class="no">No</td><td class="no">Rare</td></tr>
-          <tr><th scope="row">Aspera Notes</th><td class="yes">Copy pad — Hub never sends</td><td class="no">Separate apps</td><td class="partial">Varies</td></tr>
-          <tr><th scope="row">AI Polish + summarize</th><td class="yes">BYOK; Use in chat; never auto-sends</td><td class="partial">External tools</td><td class="partial">Paid add-ons often</td></tr>
-          <tr><th scope="row">Chrome extensions</th><td class="yes">Chrome Web Store in Hub apps</td><td class="yes">Yes</td><td class="partial">Varies</td></tr>
-          <tr><th scope="row">Price</th><td class="yes">Free forever · MIT</td><td class="yes">Free browser</td><td class="partial">Often freemium / paid</td></tr>
-          <tr><th scope="row">Cloud account required</th><td class="yes">None</td><td class="yes">None</td><td class="partial">Sometimes</td></tr>
-          <tr><th scope="row">Linux · Windows · macOS</th><td class="yes">.deb · Setup.exe · Mac zip</td><td class="partial">OS browser only</td><td class="partial">Mixed</td></tr>
-          <tr><th scope="row">Verified auto-update</th><td class="yes">SHA-256 · resume · jump to latest</td><td class="partial">OS / browser</td><td class="partial">Varies</td></tr>
+                <tbody>
+          <tr><th scope="row">Warm / cold RAM control</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Default 5 warm, up to 7</td><td class="no"><span class="mark" aria-label="No">✗</span> You don’t choose which tabs stay</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Often loads everything</td></tr>
+          <tr><th scope="row">Low Memory Mode (thin clients)</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Cuts RAM + idle CPU</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span> Rare</td></tr>
+          <tr><th scope="row">Isolated multi-login</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Named profiles</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Browser profiles</td><td class="yes"><span class="mark" aria-label="Yes">✓</span></td></tr>
+          <tr><th scope="row">Chat → CRM glance</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Zoho Deals · copy · browser</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
+          <tr><th scope="row">Fleet secrets (company)</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Vercel proxy · per-PC invites</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
+          <tr><th scope="row">Desktop shell (tray, mute, lock)</th><td class="yes"><span class="mark" aria-label="Yes">✓</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="yes"><span class="mark" aria-label="Yes">✓</span></td></tr>
+          <tr><th scope="row">Link open choices</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Hub tab or default browser</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Browser only</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Download replace prompt</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Replace / Keep both / Cancel</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Hub pins</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Arattai only (not WhatsApp)</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
+          <tr><th scope="row">Cross-app Forward</th><td class="no"><span class="mark" aria-label="No">✗</span> Not available</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
+          <tr><th scope="row">Aspera Notes</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Copy pad — never sends</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">AI Polish + summarize</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> BYOK · never auto-sends</td><td class="partial"><span class="mark" aria-label="Partial">—</span> External tools</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Chrome extensions</th><td class="yes"><span class="mark" aria-label="Yes">✓</span></td><td class="yes"><span class="mark" aria-label="Yes">✓</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Price</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Free forever · MIT</td><td class="yes"><span class="mark" aria-label="Yes">✓</span> Free browser</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Often paid</td></tr>
+          <tr><th scope="row">Cloud account required</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> None</td><td class="yes"><span class="mark" aria-label="Yes">✓</span> None</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Sometimes</td></tr>
+          <tr><th scope="row">Linux · Windows · macOS</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> .deb · Setup.exe · .dmg</td><td class="partial"><span class="mark" aria-label="Partial">—</span> OS browser only</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Mixed</td></tr>
+          <tr><th scope="row">Verified auto-update</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> SHA-256 · resume · latest</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -888,7 +1031,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
             <a href="https://github.com/ramchandragada/AsperaDock/blob/master/README.md" target="_blank" rel="noopener">README — features &amp; develop</a>
             <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING — tests &amp; packaging</a>
             <a href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Issues — bugs &amp; ideas</a>
-            <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">Releases — .deb · Setup.exe · Mac zip</a>
+            <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">Releases — .deb · Setup.exe · .dmg</a>
           </div>
         </article>
         <article class="build-card fade">
@@ -918,7 +1061,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <span class="c"># Package an installer for THIS machine’s OS</span>
 <span class="g">npm run make:linux</span>     <span class="c"># → .deb in out/make/</span>
 <span class="g">npm run make:windows</span>   <span class="c"># → AsperaHubSetup-<version>.exe (on Windows)</span>
-<span class="g">npm run make:macos</span>     <span class="c"># → .zip (on macOS)</span></pre>
+<span class="g">npm run make:macos</span>     <span class="c"># → .dmg (on macOS)</span></pre>
       </div>
 
       <div class="build-plats fade">
@@ -947,19 +1090,19 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <div class="os-kicker">Linux</div>
         <h3>Debian · Ubuntu · Mint</h3>
         <p>Install the <b>.deb</b>, then launch Aspera Hub from your app menu. Tuned for Mint Cinnamon / XFCE fleets.</p>
-        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/asperadock_0.5.101_amd64.deb"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb</a>
+        <a class="btn btn-p" data-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download .deb</a>
       </article>
       <article>
         <div class="os-kicker">Windows</div>
         <h3>Windows 10 / 11</h3>
-        <p>Run <b>AsperaHubSetup-0.5.101.exe</b> (filename includes the version). On first open, Windows SmartScreen may ask you to confirm — choose <b>Run anyway</b>, then open Hub.</p>
-        <a class="btn btn-p" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHubSetup-0.5.101.exe"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download Windows</a>
+        <p>Run <b data-file-windows></b> (filename includes the version). On first open, Windows SmartScreen may ask you to confirm — choose <b>Run anyway</b>, then open Hub.</p>
+        <a class="btn btn-p" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download Windows</a>
       </article>
       <article>
         <div class="os-kicker">macOS</div>
         <h3>Apple Silicon (M1–M4)</h3>
-        <p>Download <b>AsperaHub-macOS-0.5.101.dmg</b>, open it, then <b>Control-click Install Aspera Hub → Open</b>. If Sequoia says it could not verify malware and only offers <b>Done</b>: System Settings → Privacy &amp; Security → <b>Open Anyway</b>, then open Install again. No Terminal. Do not open Hub from the disk image or move it to the Bin.</p>
-        <a class="btn btn-p" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHub-macOS-0.5.101.dmg"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download macOS</a>
+        <p>Download <b data-file-macos></b>, open it, then <b>Control-click Install Aspera Hub → Open</b>. If Sequoia says it could not verify malware and only offers <b>Done</b>: System Settings → Privacy &amp; Security → <b>Open Anyway</b>, then open Install again. No Terminal. Do not open Hub from the disk image or move it to the Bin.</p>
+        <a class="btn btn-p" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><svg aria-hidden="true" focusable="false"><use href="#g-dl"/></svg> Download macOS</a>
       </article>
     </div>
     <div class="inst" style="margin-top:36px">
@@ -967,7 +1110,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="term fade">
         <div class="term-hd"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">bash</span><button class="copy" id="copyBtn" type="button">📋 Copy</button></div>
 <pre id="cmd"><span class="c"># Linux — or just double-click the downloaded .deb</span>
-<span class="g">sudo apt install</span> ./asperadock_<span class="v" id="deb-ver">0.5.101</span>_amd64.deb
+<span class="g">sudo apt install</span> ./asperadock_<span class="v" id="deb-ver">—</span>_amd64.deb
 
 <span class="c"># Alternative if apt install of a local file is unavailable</span>
 <span class="g">sudo dpkg -i</span> asperadock_*_amd64.deb
@@ -986,7 +1129,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <details class="fade" open><summary>Is it really free?</summary><div class="ans">Yes — free, forever. No subscription, no trial wall, no ads. Open source under the MIT license — free to use, modify, and distribute. 100% free for life. See <a href="#source">Build your own</a> for the GitHub repo and build steps.</div></details>
       <details class="fade"><summary>Can I build Aspera Hub from source?</summary><div class="ans">Yes. Clone <a href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener">ramchandragada/AsperaDock</a>, run <code>npm install</code> then <code>npm start</code>. Package with <code>npm run make:linux</code>, <code>make:windows</code>, or <code>make:macos</code> on that OS. Full steps are in <a href="#source">Build your own</a> and <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a>.</div></details>
       <details class="fade"><summary>Which platforms are supported?</summary><div class="ans"><b>Linux, Windows, and macOS.</b> Linux: Debian / Ubuntu / Mint <b>.deb</b> (amd64). Windows: <b>AsperaHubSetup-&lt;version&gt;.exe</b>. macOS: <b>AsperaHub-macOS-&lt;version&gt;.dmg</b> (Apple Silicon — Install Aspera Hub; Open Anyway once on Sequoia). Same Hub features on every OS.</div></details>
-      <details class="fade" open><summary>macOS: “damaged” or “could not verify malware”?</summary><div class="ans">Gatekeeper quarantine on the unsigned Mac preview — not a bad download. Open <b>AsperaHub-macOS-0.5.101.dmg</b>, <b>Control-click Install Aspera Hub → Open → Open</b>. If Sequoia only shows <b>Done</b>: Apple menu → <b>System Settings → Privacy &amp; Security</b> → scroll to the blocked message → <b>Open Anyway</b> → confirm, then open <b>Install Aspera Hub</b> again. It copies Hub into Applications and clears quarantine (that copy often takes <b>1–2 minutes</b> with a bouncing Dock icon and no window — wait until Hub opens). Do <b>not</b> move it to the Bin.</div></details>
+      <details class="fade" open><summary>macOS: “damaged” or “could not verify malware”?</summary><div class="ans">Gatekeeper quarantine on the unsigned Mac preview — not a bad download. Open <b data-file-macos></b>, <b>Control-click Install Aspera Hub → Open → Open</b>. If Sequoia only shows <b>Done</b>: Apple menu → <b>System Settings → Privacy &amp; Security</b> → scroll to the blocked message → <b>Open Anyway</b> → confirm, then open <b>Install Aspera Hub</b> again. It copies Hub into Applications and clears quarantine (that copy often takes <b>1–2 minutes</b> with a bouncing Dock icon and no window — wait until Hub opens). Do <b>not</b> move it to the Bin.</div></details>
       <details class="fade"><summary>Which Linux distros work best?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
       <details class="fade"><summary>How is it different from Rambox, Franz, or a WhatsApp CRM extension?</summary><div class="ans"><b>Franz / Rambox / Wavebox</b> are multi-app wrappers — great for tabs, not for “right-click in chat → live Zoho deal → paste to the customer.” <b>WhatsApp CRM Chrome extensions</b> are powerful but WhatsApp-and-browser only. Hub is a <b>WhatsApp-first work desk</b>: multi WhatsApp + mail + Zoho, warm/cold RAM, fleet secrets on the server, CRM lookup from the conversation, Open in browser so you Alt-Tab back to chat. Free on Linux, Windows, and macOS. It does not forward chats between WhatsApp and Arattai.</div></details>
       <details class="fade"><summary>What is Low Memory Mode?</summary><div class="ans">An optional setting for low-RAM / thin-client PCs (about 8&nbsp;GB, HP t640, Cutefish, Mint XFCE). It reduces warm apps, turns GPU off, throttles idle tabs, and pauses messengers when Hub is unfocused — so CPU does not sit near full load while you use other apps. Leave it off on faster 16&nbsp;GB machines for snappier switching.</div></details>
@@ -1007,7 +1150,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="lim fade" style="margin-top:28px">
       <h3>Honest limits</h3>
       <ul>
-        <li>Ships for <b>Linux (.deb)</b>, <b>Windows (Setup.exe)</b>, and <b>macOS (zip)</b>. First launch on Windows/macOS may show SmartScreen / Gatekeeper until you confirm Open / Run.</li>
+        <li>Ships for <b>Linux (.deb)</b>, <b>Windows (Setup.exe)</b>, and <b>macOS (.dmg)</b>. First launch on Windows/macOS may show SmartScreen / Gatekeeper until you confirm Open / Run.</li>
         <li>Hub pins are <b>Arattai only</b> — not WhatsApp.</li>
         <li>Hub does <b>not</b> forward messages between WhatsApp and Arattai.</li>
         <li>Aspera AI (Polish, summarize, suggest reply) works on Arattai, Gmail, and Zoho Mail. WhatsApp AI requires turning Safe Mode off. Hub <b>never auto-sends</b>.</li>
@@ -1027,11 +1170,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <h2>Get <span class="grad">Aspera Hub</span></h2>
       <p>WhatsApp-first work desk — chat, mail, and Zoho CRM in one warm window on <b>Linux, Windows, and macOS</b>. Free forever.</p>
       <div class="os-downloads">
-        <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/asperadock_0.5.101_amd64.deb"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></a>
-        <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHubSetup-0.5.101.exe"><span class="os-name">Windows</span><span class="os-file">Download Setup.exe</span></a>
-        <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHub-macOS-0.5.101.dmg"><span class="os-name">macOS</span><span class="os-file">Download .dmg</span></a>
+        <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></a>
+        <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></a>
+        <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="os-name">macOS</span><span class="os-file">Download .dmg</span></a>
       </div>
-      <p class="fine"><span data-version>v0.5.101</span> · Linux · Windows · macOS · MIT licensed</p>
+      <p class="fine"><span data-version>—</span> · Linux · Windows · macOS · MIT licensed</p>
     </div>
   </div>
 </section>
@@ -1060,9 +1203,9 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       </div>
       <div class="foot-col">
         <h5>Download</h5>
-        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/asperadock_0.5.101_amd64.deb">Linux .deb</a>
-        <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHubSetup-0.5.101.exe">Windows Setup</a>
-        <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHub-macOS-0.5.101.dmg">macOS disk image</a>
+        <a data-download href="https://github.com/ramchandragada/AsperaDock/releases/latest">Linux .deb</a>
+        <a data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest">Windows Setup</a>
+        <a data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest">macOS disk image</a>
         <a href="#install">Install guide</a>
         <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All releases</a>
       </div>
@@ -1083,149 +1226,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   </div>
 </footer>
 
-<script>
-var HUB_VERSION='0.5.101';
-function copyText(text, btn, label){
-  function ok(){btn.textContent='✓ Copied';setTimeout(function(){btn.textContent=label;},1600);}
-  function fail(){btn.textContent='Copy failed';setTimeout(function(){btn.textContent=label;},1600);}
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(ok).catch(function(){
-      try{
-        var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
-        document.execCommand('copy');document.body.removeChild(ta);ok();
-      }catch(e){fail();}
-    });
-    return;
-  }
-  try{
-    var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
-    document.execCommand('copy');document.body.removeChild(ta);ok();
-  }catch(e){fail();}
-}
-function toggleM(){
-  var m=document.getElementById('mob');
-  var b=document.getElementById('hb');
-  var open=m.classList.toggle('open');
-  b.setAttribute('aria-expanded', open ? 'true' : 'false');
-  if(open){
-    var first=m.querySelector('a');
-    if(first) first.focus();
-  }else{
-    b.focus();
-  }
-}
-function closeM(){
-  var m=document.getElementById('mob');
-  var b=document.getElementById('hb');
-  if(!m.classList.contains('open')) return;
-  m.classList.remove('open');
-  b.setAttribute('aria-expanded','false');
-  b.focus();
-}
-document.addEventListener('click',function(e){var n=document.querySelector('.nav');if(n&&!n.contains(e.target)){var m=document.getElementById('mob');if(m.classList.contains('open')){m.classList.remove('open');document.getElementById('hb').setAttribute('aria-expanded','false');}}});
-document.addEventListener('keydown',function(e){if(e.key==='Escape') closeM();});
+<script src="site-config.js"></script>
+<script src="site.js"></script>
 
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}})},{threshold:.08});
-document.querySelectorAll('.fade').forEach(function(el){io.observe(el);});
-document.querySelectorAll('svg:not([aria-hidden])').forEach(function(s){if(!s.closest('a[aria-label],button[aria-label]')){s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');}});
-
-function scrollHash(){
-  if(!location.hash) return;
-  var t=document.querySelector(location.hash);
-  if(t) t.scrollIntoView({behavior:'auto',block:'start'});
-}
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(scrollHash);}
-else{window.addEventListener('load',scrollHash);}
-
-(function(){
-  var btn=document.getElementById('copyBtn');
-  if(!btn) return;
-  btn.addEventListener('click',function(){
-    var ver=(document.getElementById('deb-ver')||{}).textContent||HUB_VERSION;
-    copyText('sudo apt install ./asperadock_'+ver+'_amd64.deb', btn, '📋 Copy');
-  });
-})();
-
-(function(){
-  var btn=document.getElementById('cloneBtn');
-  if(!btn) return;
-  var text=[
-    'git clone https://github.com/ramchandragada/AsperaDock.git',
-    'cd AsperaDock',
-    'npm install',
-    'npm start'
-  ].join('\n');
-  btn.addEventListener('click',function(){ copyText(text, btn, '📋 Copy'); });
-})();
-
-(function(){
-  var REPO="ramchandragada/AsperaDock";
-  var FALLBACK="https://github.com/"+REPO+"/releases/download/v"+HUB_VERSION+"/asperadock_"+HUB_VERSION+"_amd64.deb";
-  var btns=document.querySelectorAll("[data-download]");
-  btns.forEach(function(b){if(!b.getAttribute("href")) b.setAttribute("href",FALLBACK);});
-  try{
-    fetch("https://api.github.com/repos/"+REPO+"/releases/latest",{headers:{"Accept":"application/vnd.github+json"}})
-      .then(function(r){return r.ok?r.json():null;})
-      .then(function(d){
-        if(!d) return;
-        var tag=String(d.tag_name||'').replace(/^v/,'');
-        if(d.tag_name){
-          document.querySelectorAll("[data-version]").forEach(function(e){e.textContent=d.tag_name;});
-          var dv=document.getElementById('deb-ver'); if(dv) dv.textContent=tag;
-        }
-        var assets=d.assets||[];
-        var debs=assets.filter(function(a){return /\.deb$/i.test(a.name||"");});
-        var amd=debs.filter(function(a){return /amd64/i.test(a.name||"");});
-        var pick=amd[0]||debs[0];
-        if(pick&&pick.browser_download_url){btns.forEach(function(b){b.setAttribute("href",pick.browser_download_url);});}
-        function preferVersioned(list){
-          if(!list||!list.length) return null;
-          return list.slice().sort(function(a,b){
-            var av=/-\d+\.\d+/.test(a.name||"")?1:0;
-            var bv=/-\d+\.\d+/.test(b.name||"")?1:0;
-            return bv-av;
-          })[0];
-        }
-        function pickWin(list){
-          return preferVersioned((list||[]).filter(function(a){return /^AsperaHubSetup(-[\d.]+)?\.exe$/i.test(a.name||"");}));
-        }
-        function pickMac(list){
-          return preferVersioned((list||[]).filter(function(a){return /^AsperaHub-macOS(-[\d.]+)?\.dmg$/i.test(a.name||"");}))
-            ||preferVersioned((list||[]).filter(function(a){return /^AsperaHub-macOS(-[\d.]+)?\.zip$/i.test(a.name||"");}));
-        }
-        function applyWinMac(win, mac){
-          if(win&&win.browser_download_url){
-            document.querySelectorAll("[data-win-download]").forEach(function(b){
-              b.setAttribute("href",win.browser_download_url);
-            });
-          }
-          if(mac&&mac.browser_download_url){
-            document.querySelectorAll("[data-mac-download]").forEach(function(b){
-              b.setAttribute("href",mac.browser_download_url);
-            });
-          }
-        }
-        var win=pickWin(assets);
-        var mac=pickMac(assets);
-        applyWinMac(win, mac);
-        // If latest release is missing a sidecar (race), fall back to recent releases.
-        if(!win||!mac){
-          fetch("https://api.github.com/repos/"+REPO+"/releases?per_page=8",{headers:{"Accept":"application/vnd.github+json"}})
-            .then(function(r){return r.ok?r.json():[];})
-            .then(function(rels){
-              if(!Array.isArray(rels)) return;
-              for(var i=0;i<rels.length;i++){
-                var more=rels[i].assets||[];
-                if(!win) win=pickWin(more);
-                if(!mac) mac=pickMac(more);
-                if(win&&mac) break;
-              }
-              applyWinMac(win, mac);
-            }).catch(function(){});
-        }
-      }).catch(function(){});
-  }catch(e){}
-})();
-</script>
 </body>
 </html>

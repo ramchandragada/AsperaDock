@@ -1,0 +1,19 @@
+<!-- TODO: replace with real capture — WhatsApp right-click → Zoho deal stage → Copy message -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Placeholder: CRM glance demo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eef0ff"/>
+      <stop offset="100%" stop-color="#f8f7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#g)"/>
+  <rect x="80" y="60" width="1120" height="600" rx="18" fill="#1a1d2e" stroke="#2d3046"/>
+  <rect x="100" y="90" width="280" height="540" rx="12" fill="#151831"/>
+  <rect x="400" y="90" width="780" height="80" rx="10" fill="#13162a"/>
+  <rect x="420" y="200" width="320" height="72" rx="12" fill="#243047"/>
+  <rect x="760" y="200" width="380" height="220" rx="12" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+  <text x="780" y="250" fill="#a5b4fc" font-family="system-ui,sans-serif" font-size="22" font-weight="700">Zoho deal · Negotiation</text>
+  <text x="780" y="290" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="16">Copy customer-ready message</text>
+  <text x="780" y="330" fill="#6366f1" font-family="system-ui,sans-serif" font-size="15">Open in browser → Alt-Tab</text>
+  <text x="640" y="680" text-anchor="middle" fill="#64748b" font-family="system-ui,sans-serif" font-size="18">TODO: replace with real capture</text>
+</svg>
