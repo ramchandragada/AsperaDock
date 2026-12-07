@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Attach AsperaHub-macOS.dmg (+ zip) to an existing master release and MERGE into latest.json.
+ * Attach AsperaHub-macOS-<version>.dmg (+ zip) to an existing master release and MERGE into latest.json.
  *
  * Hard rules (Linux fleet safety):
  *  - Never create a release without files.deb already present.
@@ -24,12 +24,20 @@ import {
   isMacosZipArtifact,
   mergeMacosIntoLatestManifest,
 } from '../src/macosRelease.js';
+import {
+  MACOS_DMG_NAME_RE,
+  MACOS_ZIP_NAME_RE,
+  macosDmgFileName,
+  macosZipFileName,
+} from '../src/installerArtifactNames.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const GITHUB_SLUG = process.env.GITHUB_REPOSITORY || 'ramchandragada/AsperaDock';
 const version = pkg.version;
 const tag = `v${version}`;
+const dmgName = macosDmgFileName(version);
+const zipName = macosZipFileName(version);
 
 function arg(name, fallback = '') {
   const eq = process.argv.find((a) => a.startsWith(`--${name}=`));
@@ -70,13 +78,15 @@ function run(cmd, args) {
 const makeDir = path.join(root, 'out', 'make');
 const dmgs = walk(makeDir).filter((f) => /\.dmg$/i.test(f));
 const zips = walk(makeDir).filter((f) => /\.zip$/i.test(f));
-// Prefer finalized AsperaHub-macOS.dmg (double-click Install.app inside).
+// Prefer finalized versioned DMG (Install.app inside).
 const dmgSrc =
-  dmgs.find((f) => /AsperaHub-macOS\.dmg$/i.test(f)) ||
+  dmgs.find((f) => path.basename(f).toLowerCase() === dmgName.toLowerCase()) ||
+  dmgs.find((f) => MACOS_DMG_NAME_RE.test(path.basename(f))) ||
   dmgs[0] ||
   null;
 const zipSrc =
-  zips.find((f) => /AsperaHub-macOS\.zip$/i.test(f)) ||
+  zips.find((f) => path.basename(f).toLowerCase() === zipName.toLowerCase()) ||
+  zips.find((f) => MACOS_ZIP_NAME_RE.test(path.basename(f))) ||
   zips.find((f) => /darwin/i.test(f) && /arm64|aarch64/i.test(f)) ||
   zips.find((f) => /darwin/i.test(f)) ||
   zips[0] ||
@@ -90,14 +100,14 @@ if (!dmgSrc && !zipSrc) {
 const publishDir = path.join(root, 'out', 'publish-macos');
 fs.mkdirSync(publishDir, { recursive: true });
 
-const primaryName = dmgSrc ? 'AsperaHub-macOS.dmg' : 'AsperaHub-macOS.zip';
+const primaryName = dmgSrc ? dmgName : zipName;
 const primarySrc = dmgSrc || zipSrc;
 const primaryDest = path.join(publishDir, primaryName);
 fs.copyFileSync(primarySrc, primaryDest);
 
 const extraUploads = [];
 if (dmgSrc && zipSrc) {
-  const zipDest = path.join(publishDir, 'AsperaHub-macOS.zip');
+  const zipDest = path.join(publishDir, zipName);
   fs.copyFileSync(zipSrc, zipDest);
   extraUploads.push(zipDest);
 }

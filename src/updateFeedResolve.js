@@ -78,19 +78,19 @@ export function synthesizeManifestFromGithubRelease(release) {
     else if (lower.endsWith('.appimage')) files.appimage = meta;
     else if (lower.endsWith('.rpm')) files.rpm = meta;
     else if (
-      lower === 'asperahubsetup.exe' ||
+      /^asperahubsetup(-[\d.]+)?\.exe$/.test(lower) ||
       (lower.endsWith('.exe') && lower.includes('setup'))
     ) {
       files.win = meta;
     } else if (
-      lower === 'asperahub-macos.dmg' ||
+      /^asperahub-macos(-[\d.]+)?\.dmg$/.test(lower) ||
       (lower.endsWith('.dmg') && lower.includes('macos'))
     ) {
-      // Prefer DMG (double-click Install.app) over legacy zip.
+      // Prefer DMG (Install.app inside) over zip.
       files.mac = meta;
     } else if (
       !files.mac &&
-      (lower === 'asperahub-macos.zip' ||
+      (/^asperahub-macos(-[\d.]+)?\.zip$/.test(lower) ||
         (lower.endsWith('.zip') && lower.includes('macos')))
     ) {
       files.mac = meta;

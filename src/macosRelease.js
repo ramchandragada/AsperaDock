@@ -3,7 +3,11 @@
  * Never strips files.deb (or files.win) — Linux fleet stays authoritative.
  */
 
-const MAC_ARTIFACT_RE = /AsperaHub-macOS\.(dmg|zip)/i;
+import {
+  MACOS_ARTIFACT_NAME_RE,
+  MACOS_DMG_NAME_RE,
+  MACOS_ZIP_NAME_RE,
+} from './installerArtifactNames.js';
 
 /**
  * @param {object|null|undefined} existingManifest
@@ -27,9 +31,10 @@ export function mergeMacosIntoLatestManifest(existingManifest, macMeta, opts = {
   if (!url || !sha256 || size <= 0) {
     throw new Error('Refuse macOS publish: mac meta needs url, sha256, size');
   }
-  if (!MAC_ARTIFACT_RE.test(url)) {
+  const base = decodeURIComponent(url.split(/[/?#]/).pop() || '');
+  if (!MACOS_ARTIFACT_NAME_RE.test(base)) {
     throw new Error(
-      'Refuse macOS publish: mac url must be AsperaHub-macOS.dmg (or .zip)',
+      'Refuse macOS publish: mac url must be AsperaHub-macOS-<version>.dmg (or .zip)',
     );
   }
 
@@ -48,11 +53,16 @@ export function mergeMacosIntoLatestManifest(existingManifest, macMeta, opts = {
 /** True when a path looks like the macOS dmg/zip we publish. */
 export function isMacosZipArtifact(filePath) {
   const base = String(filePath || '').split(/[/\\]/).pop() || '';
-  return /^AsperaHub-macOS\.(dmg|zip)$/i.test(base);
+  return MACOS_ARTIFACT_NAME_RE.test(base);
 }
 
 /** Prefer DMG for end users (double-click install). */
 export function isMacosDmgArtifact(filePath) {
   const base = String(filePath || '').split(/[/\\]/).pop() || '';
-  return /^AsperaHub-macOS\.dmg$/i.test(base);
+  return MACOS_DMG_NAME_RE.test(base);
+}
+
+export function isMacosZipOnlyArtifact(filePath) {
+  const base = String(filePath || '').split(/[/\\]/).pop() || '';
+  return MACOS_ZIP_NAME_RE.test(base);
 }

@@ -8,7 +8,7 @@ preview that must never disturb `.deb` installs or `latest.json`’s `files.deb`
 | Concern | Linux (fleet) | macOS (preview) |
 |---------|---------------|-----------------|
 | CI build | `Deploy Aspera Hub` on `ubuntu-latest` | `macOS Aspera Hub` on `macos-latest` |
-| Artifact | `asperadock_*_amd64.deb` | `AsperaHub-macOS.dmg` (+ `.zip` mirror) |
+| Artifact | `asperadock_*_amd64.deb` | `AsperaHub-macOS-<version>.dmg` (+ `.zip` mirror) |
 | Publish | `scripts/publish-update.mjs` owns `latest.json` | `scripts/publish-macos.mjs` **merges** `files.mac` only |
 | Maker | `@electron-forge/maker-deb` | `@electron-forge/maker-zip` → finalize DMG |
 | Updater | downloads `files.deb` | downloads `files.mac` only — **never** falls back to `.deb` |
@@ -34,7 +34,7 @@ preview that must never disturb `.deb` installs or `latest.json`’s `files.deb`
 
 **No Terminal.** Prefer **Install Aspera Hub** inside the DMG (not the Hub app).
 
-1. Download **AsperaHub-macOS.dmg** and open it.
+1. Download **AsperaHub-macOS-0.x.y.dmg** (version in the filename) and open it.
 2. **Control-click** **Install Aspera Hub** → **Open** → **Open**.
 3. If Sequoia shows *Could not verify… malware* with only **Done**:
    - Click **Done**

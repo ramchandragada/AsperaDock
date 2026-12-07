@@ -8,7 +8,7 @@ preview that must never disturb `.deb` installs or `latest.json`’s `files.deb`
 | Concern | Linux (fleet) | Windows (preview) |
 |---------|---------------|-------------------|
 | CI build | `Deploy Aspera Hub` on `ubuntu-latest` | `Windows Aspera Hub` on `windows-latest` |
-| Artifact | `asperadock_*_amd64.deb` | `AsperaHubSetup.exe` (+ Squirrel `RELEASES` / nupkg) |
+| Artifact | `asperadock_*_amd64.deb` | `AsperaHubSetup-<version>.exe` (+ Squirrel `RELEASES` / nupkg) |
 | Publish | `scripts/publish-update.mjs` owns `latest.json` | `scripts/publish-windows.mjs` **merges** `files.win` only |
 | Maker | `@electron-forge/maker-deb` (`platforms: ['linux']`) | `@electron-forge/maker-squirrel` (`platforms: ['win32']`) |
 | Updater | downloads `files.deb` | downloads `files.win` only — **never** falls back to `.deb` |

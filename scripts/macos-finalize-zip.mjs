@@ -3,7 +3,7 @@
  * After electron-forge maker-zip on macOS:
  *  1. Ad-hoc codesign Aspera Hub.app
  *  2. Compile double-click Install Aspera Hub.app (no Terminal)
- *  3. Build AsperaHub-macOS.dmg for Finder-friendly install
+ *  3. Build AsperaHub-macOS-<version>.dmg for Finder-friendly install
  *
  * Run only on darwin CI/runners. No-op elsewhere.
  */
@@ -14,6 +14,10 @@ import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const packagingMac = path.join(root, 'packaging', 'macos');
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
+const version = String(pkg.version || '').replace(/^v/i, '');
+const dmgName = `AsperaHub-macOS-${version}.dmg`;
+const zipName = `AsperaHub-macOS-${version}.zip`;
 
 function walk(dir) {
   const out = [];
@@ -103,10 +107,14 @@ fs.copyFileSync(
 fs.chmodSync(path.join(stage, 'Install Aspera Hub.command'), 0o755);
 fs.copyFileSync(path.join(packagingMac, 'README.txt'), path.join(stage, 'README.txt'));
 
-// DMG: open → double-click Install Aspera Hub (no Terminal).
-const outDmg = path.join(makeDir, 'AsperaHub-macOS.dmg');
-const outZip = path.join(makeDir, 'AsperaHub-macOS.zip');
-for (const old of [...zips, outDmg, outZip]) {
+// DMG: open → Install Aspera Hub (no Terminal). Filename includes version.
+const outDmg = path.join(makeDir, dmgName);
+const outZip = path.join(makeDir, zipName);
+const legacyUnversioned = [
+  path.join(makeDir, 'AsperaHub-macOS.dmg'),
+  path.join(makeDir, 'AsperaHub-macOS.zip'),
+];
+for (const old of [...zips, outDmg, outZip, ...legacyUnversioned]) {
   try {
     fs.rmSync(old, { force: true, recursive: true });
   } catch {
@@ -114,8 +122,6 @@ for (const old of [...zips, outDmg, outZip]) {
   }
 }
 
-const rwDmg = path.join(root, 'out', 'AsperaHub-macOS-rw.dmg');
-fs.rmSync(rwDmg, { force: true });
 run('hdiutil', [
   'create',
   '-volname',

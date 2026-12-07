@@ -13,8 +13,9 @@ fi
 xattr -cr "$APP" 2>/dev/null || true
 
 DEST="/Applications/Aspera Hub.app"
+osascript -e 'display dialog "Installing Aspera Hub into Applications…\n\nThis can take 1–2 minutes. Wait until Hub opens." buttons {"Continue"} default button 1 giving up after 8' || true
 rm -rf "$DEST"
-cp -R "$APP" /Applications/
+ditto "$APP" "$DEST"
 xattr -cr "$DEST" 2>/dev/null || true
 
 open "$DEST"

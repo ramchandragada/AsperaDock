@@ -23,12 +23,17 @@ import {
   isWindowsSetupArtifact,
   mergeWindowsIntoLatestManifest,
 } from '../src/windowsRelease.js';
+import {
+  WINDOWS_SETUP_NAME_RE,
+  windowsSetupFileName,
+} from '../src/installerArtifactNames.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const GITHUB_SLUG = process.env.GITHUB_REPOSITORY || 'ramchandragada/AsperaDock';
 const version = pkg.version;
 const tag = `v${version}`;
+const setupName = windowsSetupFileName(version);
 
 function arg(name, fallback = '') {
   const eq = process.argv.find((a) => a.startsWith(`--${name}=`));
@@ -68,9 +73,13 @@ function run(cmd, args) {
 
 const makeDir = path.join(root, 'out', 'make');
 const all = walk(makeDir);
-const setup = all.find((f) => /^AsperaHubSetup\.exe$/i.test(path.basename(f)));
+const setup =
+  all.find((f) => path.basename(f).toLowerCase() === setupName.toLowerCase()) ||
+  all.find((f) => WINDOWS_SETUP_NAME_RE.test(path.basename(f)));
 if (!setup) {
-  console.error('No AsperaHubSetup.exe under out/make. Run maker-squirrel on Windows first.');
+  console.error(
+    `No ${setupName} (or AsperaHubSetup*.exe) under out/make. Run maker-squirrel on Windows first.`,
+  );
   process.exit(1);
 }
 
@@ -85,14 +94,14 @@ const extras = all.filter((f) => {
 
 const publishDir = path.join(root, 'out', 'publish-windows');
 fs.mkdirSync(publishDir, { recursive: true });
-const setupDest = path.join(publishDir, 'AsperaHubSetup.exe');
+const setupDest = path.join(publishDir, setupName);
 fs.copyFileSync(setup, setupDest);
 const winMeta = {
-  url: `https://github.com/${GITHUB_SLUG}/releases/download/${encodeURIComponent(tag)}/AsperaHubSetup.exe`,
+  url: `https://github.com/${GITHUB_SLUG}/releases/download/${encodeURIComponent(tag)}/${setupName}`,
   sha256: sha256(setupDest),
   size: fs.statSync(setupDest).size,
 };
-console.log(`+ win: AsperaHubSetup.exe (${winMeta.sha256.slice(0, 12)}…, ${winMeta.size} bytes)`);
+console.log(`+ win: ${setupName} (${winMeta.sha256.slice(0, 12)}…, ${winMeta.size} bytes)`);
 
 const extraDests = [];
 for (const extra of extras) {
