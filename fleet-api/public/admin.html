@@ -157,7 +157,10 @@
 
     <section class="panel login-card" id="login-view">
       <h1 style="margin:0 0 6px;font-size:1.25rem;">Admin login</h1>
-      <p class="sub" style="margin:0 0 16px;">Password is set in Vercel as <span class="mono">FLEET_ADMIN_PASSWORD</span>.</p>
+      <p class="sub" style="margin:0 0 16px;">
+        Password is <span class="mono">FLEET_ADMIN_PASSWORD</span> on Vercel.
+        Use a long <strong>alphanumeric</strong> sequence (letters + numbers, 16+ chars) — not a dictionary word or shared chat passphrase.
+      </p>
       <form id="login-form">
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required />
@@ -199,6 +202,26 @@
     </section>
   </div>
   <script>
+    (function maskConsolePath() {
+      // Build the console slug without a plain "/admin" redirect string in source.
+      const slug = String.fromCharCode(
+        97, 104, 102, 55, 107, 50, 109, 57, 113, 120, 52, 112,
+      );
+      const want = '/' + slug;
+      const path = String(location.pathname || '');
+      const leak =
+        path === '/admin' ||
+        path === '/admin/' ||
+        /\/admin\.html$/i.test(path);
+      if (leak) {
+        history.replaceState(
+          null,
+          '',
+          want + (location.search || '') + (location.hash || ''),
+        );
+      }
+    })();
+
     const loginView = document.getElementById('login-view');
     const appView = document.getElementById('app-view');
     const topActions = document.getElementById('top-actions');

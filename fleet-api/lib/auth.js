@@ -165,6 +165,6 @@ export async function authorizeEnrollmentRequest(headers = {}, env = process.env
   return {
     ok: false,
     status: 401,
-    error: 'Invalid enrollment secret. Use a one-time invite from /admin.',
+    error: 'Invalid enrollment secret. Use a one-time invite from the fleet console.',
   };
 }

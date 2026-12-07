@@ -26,10 +26,10 @@ Company path: **Aspera Hub → Vercel fleet API → Zoho CRM**.
 
 - Zoho Client ID / Secret / Refresh Token stay in Vercel env only.
 - Hub PCs store Fleet API URL + a **per-device** Bearer token.
-- Enroll with a **one-time invite** from `/admin` (not the master `FLEET_BEARER_TOKEN` over WhatsApp).
+- Enroll with a **one-time invite** from the fleet console (not the master `FLEET_BEARER_TOKEN` over WhatsApp).
 - Deal lookup uses `POST /api/zoho-deals/lookup`; Hub never downloads Zoho secrets.
-- Device registry + invites + revoke UI: `https://<fleet>/admin` (password = `FLEET_ADMIN_PASSWORD`).
-- Lost laptop: revoke that device in `/admin`. Rotate `FLEET_BEARER_TOKEN` if it was ever shared in chat.
+- Device registry + invites + revoke UI: alphanumeric path in `fleet-api/lib/adminUiPath.js` (not `/admin`). Password = long alphanumeric `FLEET_ADMIN_PASSWORD`.
+- Lost laptop: revoke that device in the fleet console. Rotate `FLEET_BEARER_TOKEN` if it was ever shared in chat.
 - `GET /api/zoho-credentials` stays disabled unless `FLEET_ALLOW_CREDENTIAL_EXPORT=1` (emergency).
 
 ## Vendor quarantine
