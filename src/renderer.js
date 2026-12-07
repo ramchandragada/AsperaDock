@@ -2318,21 +2318,20 @@ document
 function paintZohoCrmStatus(status) {
   const el = document.getElementById('zoho-crm-status');
   if (!el) return;
-  if (status?.configured) {
+  if (status?.fleetLookup || status?.mode === 'fleet-lookup') {
     const synced = status.fleetSyncedAt
-      ? ` · fleet ${new Date(status.fleetSyncedAt).toLocaleString()}`
-      : status.hasFleetToken
-        ? ' · fleet token saved'
-        : '';
-    el.textContent = `Status: Connected (${status.dc || status.apiDomain || 'ready'})${synced}`;
+      ? ` · connected ${new Date(status.fleetSyncedAt).toLocaleString()}`
+      : '';
+    el.textContent = `Status: Connected via company fleet (Vercel)${synced}`;
+    return;
+  }
+  if (status?.configured) {
+    el.textContent = `Status: Connected locally (${status.dc || status.apiDomain || 'ready'}) — admin fallback`;
   } else {
-    const parts = [];
-    if (!status?.hasClientId) parts.push('Client ID');
-    if (!status?.hasClientSecret) parts.push('Secret');
-    if (!status?.hasRefreshToken) parts.push('Refresh token');
-    el.textContent = parts.length
-      ? `Status: Not configured — missing ${parts.join(', ')} (or Fetch from cloud)`
-      : 'Status: Not configured';
+    const needFleet = !status?.hasFleetToken || !status?.fleetUrl;
+    el.textContent = needFleet
+      ? 'Status: Not configured — set Fleet API URL + token, then Connect company fleet'
+      : 'Status: Fleet token saved — click Connect company fleet (or add admin Zoho keys)';
   }
 }
 
@@ -2366,7 +2365,11 @@ async function saveZohoCrmCredentials() {
       return;
     }
     paintZohoCrmStatus(result);
-    setZohoCrmFeedback(result?.configured ? 'Saved.' : 'Saved — Fetch from cloud or add refresh token.');
+    setZohoCrmFeedback(
+      result?.configured
+        ? 'Saved.'
+        : 'Saved — Connect company fleet (recommended) or add admin refresh token.',
+    );
     fillSettingsForm();
   } catch (err) {
     setZohoCrmFeedback(String(err?.message || err), true);
@@ -2374,18 +2377,21 @@ async function saveZohoCrmCredentials() {
 }
 
 async function pullZohoCrmFromFleet() {
-  setZohoCrmFeedback('Fetching from cloud…');
+  setZohoCrmFeedback('Connecting to company fleet…');
   try {
     const result = await window.asperadock.zohoCrmFleetPull({
       fleetUrl: document.getElementById('set-zoho-crm-fleet-url')?.value || '',
       fleetToken: secretFieldValue('set-zoho-crm-fleet-token'),
     });
     if (!result?.ok) {
-      setZohoCrmFeedback(result?.error || 'Fleet fetch failed.', true);
+      setZohoCrmFeedback(result?.error || 'Fleet connect failed.', true);
       return;
     }
     paintZohoCrmStatus(result);
-    setZohoCrmFeedback('Fetched Zoho credentials from Vercel and stored encrypted.');
+    setZohoCrmFeedback(
+      result.message ||
+        'Connected to company fleet. Zoho secrets stay on Vercel — not on this PC.',
+    );
     fillSettingsForm();
   } catch (err) {
     setZohoCrmFeedback(String(err?.message || err), true);

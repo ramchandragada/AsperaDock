@@ -73,14 +73,17 @@ import {
 } from './zohoCrm/keys.js';
 import {
   getZohoCrmFleetToken,
+  hasZohoCrmFleetLookup,
   setZohoCrmFleetToken,
   zohoCrmFleetStatus,
 } from './zohoCrm/fleet.js';
 import {
-  buildFleetCredentialsUrl,
   normalizeFleetApiUrl,
-  parseFleetCredentialsBody,
 } from './zohoCrm/fleetPull.js';
+import {
+  lookupDealsViaFleet,
+  testFleetLookupConnection,
+} from './zohoCrm/fleetLookup.js';
 import {
   arattaiFullFileUrlFromAny,
   buildForwardClipboardText,
@@ -5057,13 +5060,14 @@ async function lookupZohoCrmDeals(selectionText, { dark = false } = {}) {
       error: 'Zoho CRM lookup is disabled in Settings → Integrations.',
     };
   }
-  if (!hasZohoCrmAuth()) {
+  const useFleet = hasZohoCrmFleetLookup(settings);
+  if (!useFleet && !hasZohoCrmAuth()) {
     openCrmLookupWindow({ query, dark });
     pushCrmLookup({
       loading: false,
       query,
       error:
-        'Zoho CRM is not connected. Open Settings → Integrations and add Client ID, Secret, and Refresh Token.',
+        'Zoho CRM is not connected. Set Fleet API URL + token (company path), or add Client ID / Secret / Refresh Token (admin fallback).',
       deals: [],
     });
     return { ok: false, error: 'not_configured' };
@@ -5071,10 +5075,17 @@ async function lookupZohoCrmDeals(selectionText, { dark = false } = {}) {
 
   openCrmLookupWindow({ query, dark });
   try {
-    const result = await searchDeals(query, {
-      dcId: sanitizeZohoCrmDc(settings.zohoCrmDc),
-      limit: 15,
-    });
+    const result = useFleet
+      ? await lookupDealsViaFleet({
+          fleetUrl: settings.zohoCrmFleetUrl,
+          fleetToken: getZohoCrmFleetToken(),
+          query,
+          limit: 15,
+        })
+      : await searchDeals(query, {
+          dcId: sanitizeZohoCrmDc(settings.zohoCrmDc),
+          limit: 15,
+        });
     if (!result.ok) {
       pushCrmLookup({
         loading: false,
@@ -12790,16 +12801,24 @@ function currentState() {
       zohoCrmDc: sanitizeZohoCrmDc(settings.zohoCrmDc),
       zohoCrmFleetUrl: String(settings.zohoCrmFleetUrl || ''),
       zohoCrmFleetSyncedAt: String(settings.zohoCrmFleetSyncedAt || ''),
-      zohoCrm: {
-        enabled: settings.zohoCrmEnabled !== false,
-        dc: sanitizeZohoCrmDc(settings.zohoCrmDc),
-        fleetUrl: String(settings.zohoCrmFleetUrl || ''),
-        fleetSyncedAt: String(settings.zohoCrmFleetSyncedAt || ''),
-        scopes: ZOHO_CRM_OAUTH_SCOPES,
-        dataCenters: ZOHO_CRM_DCS.map((d) => ({ id: d.id, label: d.label })),
-        ...zohoCrmAuthStatus(),
-        ...zohoCrmFleetStatus(),
-      },
+      zohoCrm: (() => {
+        const auth = zohoCrmAuthStatus();
+        const fleet = zohoCrmFleetStatus();
+        const fleetLookup = hasZohoCrmFleetLookup(settings);
+        return {
+          enabled: settings.zohoCrmEnabled !== false,
+          dc: sanitizeZohoCrmDc(settings.zohoCrmDc),
+          fleetUrl: String(settings.zohoCrmFleetUrl || ''),
+          fleetSyncedAt: String(settings.zohoCrmFleetSyncedAt || ''),
+          fleetLookup,
+          mode: fleetLookup ? 'fleet-lookup' : auth.configured ? 'local' : 'none',
+          scopes: ZOHO_CRM_OAUTH_SCOPES,
+          dataCenters: ZOHO_CRM_DCS.map((d) => ({ id: d.id, label: d.label })),
+          ...auth,
+          ...fleet,
+          configured: fleetLookup || auth.configured,
+        };
+      })(),
     },
     locked,
     nav: activeNavState(),
@@ -14597,17 +14616,26 @@ dockHandle('dock:ai-set-key', (_e, providerId, apiKey) => {
   broadcastState();
   return result;
 });
-dockHandle('dock:zoho-crm-status', () => ({
-  ok: true,
-  enabled: settings.zohoCrmEnabled !== false,
-  dc: sanitizeZohoCrmDc(settings.zohoCrmDc),
-  fleetUrl: String(settings.zohoCrmFleetUrl || ''),
-  fleetSyncedAt: String(settings.zohoCrmFleetSyncedAt || ''),
-  scopes: ZOHO_CRM_OAUTH_SCOPES,
-  dataCenters: ZOHO_CRM_DCS.map((d) => ({ id: d.id, label: d.label })),
-  ...zohoCrmAuthStatus(),
-  ...zohoCrmFleetStatus(),
-}));
+dockHandle('dock:zoho-crm-status', () => {
+  const auth = zohoCrmAuthStatus();
+  const fleet = zohoCrmFleetStatus();
+  const fleetLookup = hasZohoCrmFleetLookup(settings);
+  return {
+    ok: true,
+    enabled: settings.zohoCrmEnabled !== false,
+    dc: sanitizeZohoCrmDc(settings.zohoCrmDc),
+    fleetUrl: String(settings.zohoCrmFleetUrl || ''),
+    fleetSyncedAt: String(settings.zohoCrmFleetSyncedAt || ''),
+    fleetLookup,
+    mode: fleetLookup ? 'fleet-lookup' : auth.configured ? 'local' : 'none',
+    scopes: ZOHO_CRM_OAUTH_SCOPES,
+    dataCenters: ZOHO_CRM_DCS.map((d) => ({ id: d.id, label: d.label })),
+    ...auth,
+    ...fleet,
+    // Connected if fleet proxy is ready OR local Zoho secrets exist.
+    configured: fleetLookup || auth.configured,
+  };
+});
 dockHandle('dock:zoho-crm-save', (_e, payload) => {
   const body = payload && typeof payload === 'object' ? payload : {};
   const dcId = sanitizeZohoCrmDc(body.dc || body.zohoCrmDc || settings.zohoCrmDc);
@@ -14644,6 +14672,7 @@ dockHandle('dock:zoho-crm-save', (_e, payload) => {
   };
 });
 dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
+  // Connect / test company fleet (lookup proxy). Does NOT download Zoho secrets.
   const body = payload && typeof payload === 'object' ? payload : {};
   const urlFromBody = normalizeFleetApiUrl(
     body.fleetUrl ?? body.zohoCrmFleetUrl ?? '',
@@ -14656,71 +14685,35 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
     setZohoCrmFleetToken(body.fleetToken);
   }
   const token = getZohoCrmFleetToken();
-  const credentialsUrl = buildFleetCredentialsUrl(fleetUrl);
-  if (!credentialsUrl) {
-    return {
-      ok: false,
-      error: 'Set a valid HTTPS Fleet API URL (your Vercel project URL).',
-    };
+  const probed = await testFleetLookupConnection({
+    fleetUrl,
+    fleetToken: token,
+  });
+  if (!probed.ok) {
+    return { ok: false, error: probed.error || 'Fleet connect failed.' };
   }
-  if (!token) {
-    return { ok: false, error: 'Set the Fleet token before fetching.' };
-  }
-  try {
-    const response = await fetch(credentialsUrl, {
-      method: 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/json',
-      },
-    });
-    let json = null;
-    try {
-      json = await response.json();
-    } catch {
-      json = null;
-    }
-    if (!response.ok) {
-      const errMsg =
-        (json && json.error) ||
-        `Fleet API returned HTTP ${response.status}.`;
-      return { ok: false, error: String(errMsg) };
-    }
-    const parsed = parseFleetCredentialsBody(json);
-    if (!parsed.ok) return parsed;
-    const dcId = sanitizeZohoCrmDc(parsed.dc);
-    const dc = resolveZohoCrmDc(dcId);
-    const auth = setZohoCrmAuth({
-      clientId: parsed.clientId,
-      clientSecret: parsed.clientSecret,
-      refreshToken: parsed.refreshToken,
-      apiDomain: dc.apiDomain,
-      accountsUrl: dc.accountsUrl,
-      dcId: dc.id,
-    });
-    const syncedAt = new Date().toISOString();
-    settings = saveSettings({
-      zohoCrmEnabled: true,
-      zohoCrmDc: dcId,
-      zohoCrmFleetUrl: fleetUrl,
-      zohoCrmFleetSyncedAt: syncedAt,
-    });
-    clearZohoCrmAccessCache();
-    broadcastState();
-    return {
-      ok: true,
-      ...auth,
-      ...zohoCrmFleetStatus(),
-      dc: dcId,
-      fleetUrl,
-      fleetSyncedAt: syncedAt,
-    };
-  } catch (error) {
-    return {
-      ok: false,
-      error: String(error?.message || error || 'Fleet fetch failed.'),
-    };
-  }
+  // Drop any previously fetched Zoho secrets so this PC cannot hold CRM master keys.
+  clearZohoCrmAuth();
+  clearZohoCrmAccessCache();
+  const syncedAt = new Date().toISOString();
+  settings = saveSettings({
+    zohoCrmEnabled: true,
+    zohoCrmFleetUrl: fleetUrl,
+    zohoCrmFleetSyncedAt: syncedAt,
+  });
+  broadcastState();
+  return {
+    ok: true,
+    configured: true,
+    fleetLookup: true,
+    mode: 'fleet-lookup',
+    ...zohoCrmAuthStatus(),
+    ...zohoCrmFleetStatus(),
+    dc: sanitizeZohoCrmDc(settings.zohoCrmDc),
+    fleetUrl,
+    fleetSyncedAt: syncedAt,
+    message: probed.message,
+  };
 });
 dockHandle('dock:zoho-crm-clear', () => {
   const result = clearZohoCrmAuth();
@@ -14731,6 +14724,12 @@ dockHandle('dock:zoho-crm-clear', () => {
 dockHandle('dock:zoho-crm-test', async () => {
   if (settings.zohoCrmEnabled === false) {
     return { ok: false, error: 'Zoho CRM lookup is disabled.' };
+  }
+  if (hasZohoCrmFleetLookup(settings)) {
+    return testFleetLookupConnection({
+      fleetUrl: settings.zohoCrmFleetUrl,
+      fleetToken: getZohoCrmFleetToken(),
+    });
   }
   return testZohoCrmConnection({
     dcId: sanitizeZohoCrmDc(settings.zohoCrmDc),

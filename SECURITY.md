@@ -20,6 +20,16 @@ Threat model: company desktop dock embedding third-party web apps. Trust the doc
 
 GitHub tokens and Sentry DSN are redacted in renderer state (`[configured]`). Saving that placeholder must not overwrite the real value.
 
+## Zoho CRM fleet (Vercel lookup proxy)
+
+Company path: **Aspera Hub → Vercel fleet API → Zoho CRM**.
+
+- Zoho Client ID / Secret / Refresh Token stay in Vercel env only.
+- Hub PCs store only Fleet API URL + fleet Bearer token.
+- Deal lookup uses `POST /api/zoho-deals/lookup`; Hub never downloads Zoho secrets.
+- Lost laptop: rotate/revoke `FLEET_BEARER_TOKEN` on Vercel to cut CRM lookup.
+- `GET /api/zoho-credentials` stays disabled unless `FLEET_ALLOW_CREDENTIAL_EXPORT=1` (emergency).
+
 ## Vendor quarantine
 
 Google UA spoof and Zoho reclaim live under `src/vendors/`. Disable via settings if a vendor change breaks login:

@@ -60,6 +60,12 @@ export function zohoCrmFleetStatus() {
   };
 }
 
+/** True when this PC can call the Vercel lookup proxy (no local Zoho secrets needed). */
+export function hasZohoCrmFleetLookup(settings = {}) {
+  const url = String(settings.zohoCrmFleetUrl || '').trim();
+  return Boolean(url && getZohoCrmFleetToken());
+}
+
 export function getZohoCrmFleetToken() {
   return decrypt(readBlob().fleetToken);
 }
