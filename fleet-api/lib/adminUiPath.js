@@ -1,6 +1,7 @@
 /**
  * Public fleet console URL slug (alphanumeric — not the guessable "/admin").
- * Keep in sync with fleet-api/vercel.json rewrites and public/admin.html mask.
+ * File lives at public/<slug>.html so Vercel cleanUrls serves /<slug> only.
+ * Keep in sync with public/<slug>.html path mask.
  */
 export const FLEET_ADMIN_UI_SLUG = 'ahf7k2m9qx4p';
 

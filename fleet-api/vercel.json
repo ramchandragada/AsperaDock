@@ -7,10 +7,6 @@
     }
   },
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/ahf7k2m9qx4p", "destination": "/admin.html" },
-    { "source": "/ahf7k2m9qx4p/", "destination": "/admin.html" }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -28,7 +24,7 @@
       ]
     },
     {
-      "source": "/admin.html",
+      "source": "/ahf7k2m9qx4p.html",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
       ]
