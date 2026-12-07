@@ -378,7 +378,7 @@
     });
     document.getElementById('refresh-invites-btn').addEventListener('click', () => loadInvites());
     document.getElementById('create-invite-btn').addEventListener('click', async () => {
-      const label = prompt('Optional label (staff name / desk)', '') || '';
+      const label = prompt('Name this PC (e.g. Ram Windows / Accounts-1)', '') || '';
       const { res, json } = await api('/api/admin/invites', {
         method: 'POST',
         body: JSON.stringify({ label, ttlMinutes: 60 }),
