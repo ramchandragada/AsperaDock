@@ -240,27 +240,6 @@
       .catch(function () {});
   } catch (e) {}
 
-  /* ── Hero media: respect reduced motion; still if no real capture yet ── */
-  document.querySelectorAll("[data-hero-demo]").forEach(function (wrap) {
-    var video = wrap.querySelector("video");
-    if (!video) return;
-    var hasSrc =
-      !!video.getAttribute("src") ||
-      !!video.querySelector("source[src]");
-    if (!hasSrc || reduced) {
-      video.removeAttribute("autoplay");
-      try {
-        video.pause();
-      } catch (e) {}
-      wrap.classList.add("is-still");
-      return;
-    }
-    video.setAttribute("muted", "");
-    video.muted = true;
-    var p = video.play();
-    if (p && p.catch) p.catch(function () {});
-  });
-
   /* ── Warm vs Cold RAM interactive ── */
   var ram = document.getElementById("ram-demo");
   if (ram) {

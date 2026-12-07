@@ -355,19 +355,6 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 .privacy-line{display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;max-width:540px;padding:12px 14px;border-radius:12px;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.2);font-size:14px;line-height:1.55;color:var(--t2)}
 .privacy-line b{color:var(--t1);font-weight:600}
 .privacy-line svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;color:var(--green-2)}
-/* Hero media slots */
-.hero-media{display:flex;flex-direction:column;gap:14px}
-.hero-demo,.hero-shot{position:relative;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--border);background:#0f172a;box-shadow:0 30px 80px -24px rgba(99,102,241,.35)}
-.hero-demo video,.hero-demo img,.hero-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.hero-shot img{aspect-ratio:4/3}
-.media-todo{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#e2e8f0;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.35);padding:5px 9px;border-radius:8px;pointer-events:none}
-.hero-demo.is-still video{display:none}
-.hero-demo.is-still .hero-demo-fallback{display:block}
-.hero-demo-fallback{display:none;width:100%;height:auto}
-@media(prefers-reduced-motion:reduce){
-  .hero-demo video{display:none}
-  .hero-demo .hero-demo-fallback{display:block}
-}
 /* Audience dual track */
 .audience{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
 @media(max-width:800px){.audience{grid-template-columns:1fr}}
@@ -383,15 +370,6 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 .settings-strip p{font-size:14px;color:var(--t2);margin-bottom:14px}
 .settings-chips{display:flex;flex-wrap:wrap;gap:8px}
 .settings-chips span{font-size:12.5px;font-weight:600;color:var(--t1);background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:7px 12px}
-/* Feature with micro visual */
-.feat-viz{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
-@media(max-width:700px){.feat-viz{grid-template-columns:1fr}}
-.feat-viz .viz{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:#f5f4ff}
-.feat-viz .viz img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.feat.with-viz{grid-column:1/-1;display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:center}
-@media(max-width:700px){.feat.with-viz{grid-template-columns:1fr}}
-.feat.with-viz .viz{border-radius:12px;overflow:hidden;border:1px solid var(--border);margin:0}
-.feat.with-viz .viz img{display:block;width:100%;height:auto}
 .dc-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .dc-row code{font-family:var(--fm);font-size:12px;background:#eef0ff;color:#4338ca;padding:5px 9px;border-radius:8px;border:1px solid #d8daf5}
 /* RAM demo */
@@ -554,26 +532,42 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         </div>
       </div>
 
-      <div class="hero-media fade">
-        <figure class="hero-demo" data-hero-demo>
-          <!-- TODO: replace with real capture — right-click company in WhatsApp → Zoho stage → Copy message -->
-          <!-- TODO: replace with real capture video (MP4/WebM) + poster of: WA right-click → Zoho stage → Copy message -->
-          <video
-            poster="assets/placeholders/hero-crm-demo-poster.svg"
-            muted
-            playsinline
-            loop
-            preload="none"
-            aria-label="Demo: WhatsApp right-click to Zoho CRM glance and copy message">
-          </video>
-          <img class="hero-demo-fallback" src="assets/placeholders/hero-crm-demo-poster.svg" alt="Placeholder still of CRM glance flow" width="1280" height="720" loading="lazy" decoding="async">
-          <span class="media-todo">TODO: real capture</span>
-        </figure>
-        <figure class="hero-shot">
-          <!-- TODO: replace with real high-res Aspera Hub product screenshot -->
-          <img src="assets/placeholders/hero-product-shot.svg" alt="Placeholder for Aspera Hub product screenshot" width="1200" height="900" loading="lazy" decoding="async">
-          <span class="media-todo">TODO: product screenshot</span>
-        </figure>
+      <!-- Synthetic product window (no real accounts or messages) -->
+      <div class="tw-wrap fade" aria-label="Aspera Hub interface preview">
+        <div class="chip-float chip-warm"><svg><use href="#g-flame"/></svg> <span style="color:var(--t1)"><b>5</b> apps warm</span></div>
+        <div class="chip-float chip-cold"><svg><use href="#g-snow"/></svg> <span style="color:var(--t1)">rest hibernating</span></div>
+        <div class="win">
+          <div class="win-hdr"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Aspera Hub</span></div>
+          <div class="rail">
+            <span class="app on" style="background:linear-gradient(160deg,#2bd06a,#128a3f)"><svg><use href="#g-chat"/></svg><svg class="fl"><use href="#g-flame"/></svg><span class="bdg">3</span></span>
+            <span class="app" style="background:linear-gradient(160deg,#2bd06a,#128a3f)"><svg><use href="#g-chat"/></svg><svg class="fl"><use href="#g-flame"/></svg></span>
+            <span class="app" style="background:linear-gradient(160deg,#ffab4d,#e0722a)"><svg><use href="#g-chat"/></svg><svg class="fl"><use href="#g-flame"/></svg></span>
+            <span class="app" style="background:linear-gradient(160deg,#f3574a,#c62f24)"><svg><use href="#g-mail"/></svg><svg class="fl"><use href="#g-flame"/></svg><span class="bdg">9</span></span>
+            <span class="app" style="background:linear-gradient(160deg,#f0863a,#d9660f)"><svg><use href="#g-users"/></svg></span>
+            <span class="app" style="background:linear-gradient(160deg,#3b83d6,#1f5aa0)"><svg><use href="#g-grid"/></svg></span>
+            <span class="word">ASPERA</span>
+            <span class="utils"><svg><use href="#g-plus"/></svg><svg><use href="#g-search"/></svg><svg><use href="#g-bell"/></svg><svg><use href="#g-menu"/></svg></span>
+          </div>
+          <div class="wbody">
+            <div class="side">
+              <div class="conv sel"><span class="ava"></span><span class="stk"><span class="bar" style="width:74%"></span><span class="bar s" style="width:50%"></span></span></div>
+              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:62%"></span><span class="bar s" style="width:44%"></span></span><span class="upill">2</span></div>
+              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:80%"></span><span class="bar s" style="width:38%"></span></span></div>
+              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:56%"></span><span class="bar s" style="width:52%"></span></span></div>
+              <div class="conv"><span class="ava"></span><span class="stk"><span class="bar" style="width:70%"></span><span class="bar s" style="width:40%"></span></span></div>
+            </div>
+            <div class="chat">
+              <div class="chat-hd"><span class="ava" style="width:28px;height:28px"></span><span class="stk" style="max-width:150px"><span class="bar" style="width:110px"></span></span><span class="on-dot"></span></div>
+              <div class="msgs">
+                <div class="msg in"><span class="bar" style="width:120px"></span><span class="bar s" style="width:70px"></span></div>
+                <div class="msg out"><span class="bar" style="width:140px;background:rgba(165,180,252,.5)"></span></div>
+                <div class="msg in"><span class="bar" style="width:90px"></span></div>
+                <div class="msg out"><span class="bar" style="width:130px;background:rgba(165,180,252,.5)"></span><span class="bar s" style="width:60px;background:rgba(165,180,252,.32)"></span></div>
+              </div>
+              <div class="winput"><span class="bar s" style="width:40%"></span><span class="send"><svg><use href="#g-dl"/></svg></span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -757,40 +751,12 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     </div>
     <div class="fgrid">
       <div class="feat fade"><div class="fi"><svg><use href="#g-id"/></svg></div><h3>Separate logins</h3><p>Named profiles keep sessions isolated, so several <b>WhatsApp</b> or <b>Gmail</b> accounts never share cookies. Zoho Mail is isolated the same way.</p></div>
-      <div class="feat with-viz fade">
-        <div>
-          <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bell"/></svg></div>
-          <h3>Notification center</h3>
-          <p>Per-app unread counts (with real app names), a global bell, and a notification center — mark all read, clear, or jump back to the chat. Inline <b>quick reply</b> works on Arattai. On WhatsApp it stays off while Safe Mode is on (the default).</p>
-        </div>
-        <div class="viz"><!-- TODO: replace with real notification-center capture --><img src="assets/placeholders/feat-notif-center.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-      </div>
+      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bell"/></svg></div><h3>Notification center</h3><p>Per-app unread counts (with real app names), a global bell, and a notification center — mark all read, clear, or jump back to the chat. Inline <b>quick reply</b> works on Arattai. On WhatsApp it stays off while Safe Mode is on (the default).</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-focus"/></svg></div><h3>Focus &amp; mute</h3><p>Silence notifications or clear every badge with a shortcut. Mute stays honored even on WhatsApp with Safe Mode on — notifications don’t keep popping through.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-bolt"/></svg></div><h3>Jump anywhere</h3><p>Switch apps with <code>Ctrl+1…9</code>, quick-search chats with <code>Ctrl+/</code>, find in page with <code>Ctrl+F</code>, Google the web with <code>Ctrl+E</code>.</p></div>
-      <div class="feat with-viz fade">
-        <div>
-          <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-shield"/></svg></div>
-          <h3>Password lock</h3>
-          <p>Lock the whole workspace behind a password (toolbar button or <code>Ctrl+Shift+L</code>), and auto-lock when your <b>screen locks or your PC sleeps</b>.</p>
-        </div>
-        <div class="viz"><!-- TODO: replace with real lock-screen capture --><img src="assets/placeholders/feat-password-lock.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="feat with-viz fade">
-        <div>
-          <div class="fi"><svg><use href="#g-dl"/></svg></div>
-          <h3>Smart downloads</h3>
-          <p>Pick a downloads folder. Re-save the same name → <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for open and drag-out.</p>
-        </div>
-        <div class="viz"><!-- TODO: replace with real downloads-prompt capture --><img src="assets/placeholders/feat-downloads.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-      </div>
-      <div class="feat with-viz fade">
-        <div>
-          <div class="fi"><svg><use href="#g-link"/></svg></div>
-          <h3>Link choices</h3>
-          <p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember Hub-tab, external, ask, or block per app.</p>
-        </div>
-        <div class="viz"><!-- TODO: replace with real link-choices capture --><img src="assets/placeholders/feat-link-choices.svg" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
-      </div>
+      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-shield"/></svg></div><h3>Password lock</h3><p>Lock the whole workspace behind a password (toolbar button or <code>Ctrl+Shift+L</code>), and auto-lock when your <b>screen locks or your PC sleeps</b>.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-dl"/></svg></div><h3>Smart downloads</h3><p>Pick a downloads folder. Re-save the same name → <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for open and drag-out.</p></div>
+      <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Link choices</h3><p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember Hub-tab, external, ask, or block per app.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-palette"/></svg></div><h3>Themes &amp; density</h3><p>System, light, dark, darkest, glossy or mint — plus density, icon size, <b>hide labels</b>, and top app bar <b>wrap / scroll</b> so the shell matches your desktop.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-refresh"/></svg></div><h3>Safe auto-update</h3><p>GitHub Releases, <b>SHA-256</b> verified. Shows download <b>% · MB</b>, resumes stalled transfers, and always jumps to <b>absolute latest</b> — no mid-version chain.</p></div>
       <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-keys"/></svg></div><h3>Keyboard-driven</h3><p>Reorder tabs, reload, print, toggle focus, hibernate, or lock — all from the keyboard. Most shortcuts remap in the <b>Shortcuts</b> panel (Hub menu). <code>Ctrl+R</code> is reserved. Toolbar <b>zoom</b> included.</p></div>
