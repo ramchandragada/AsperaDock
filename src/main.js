@@ -73,6 +73,7 @@ import {
   zohoCrmAuthStatus,
 } from './zohoCrm/keys.js';
 import {
+  clearZohoCrmFleetToken,
   getZohoCrmFleetMachineId,
   getZohoCrmFleetToken,
   hasZohoCrmFleetLookup,
@@ -14809,10 +14810,23 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
   };
 });
 dockHandle('dock:zoho-crm-clear', () => {
+  // Wipe local Zoho OAuth keys AND company fleet (URL + encrypted device token).
   const result = clearZohoCrmAuth();
+  clearZohoCrmFleetToken();
   clearZohoCrmAccessCache();
+  settings = saveSettings({
+    zohoCrmFleetUrl: '',
+    zohoCrmFleetSyncedAt: '',
+  });
   broadcastState();
-  return result;
+  return {
+    ok: true,
+    ...result,
+    ...zohoCrmFleetStatus(),
+    fleetUrl: '',
+    fleetSyncedAt: '',
+    configured: false,
+  };
 });
 dockHandle('dock:zoho-crm-test', async () => {
   if (settings.zohoCrmEnabled === false) {
