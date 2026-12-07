@@ -87,7 +87,10 @@ img{max-width:100%}
 .mob a:last-child{border-bottom:none}
 /* HERO */
 .hero{padding:74px 0 84px;position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 12% -10%,rgba(99,102,241,.18) 0%,transparent 55%),radial-gradient(ellipse 55% 45% at 88% 110%,rgba(245,158,11,.12) 0%,transparent 55%),var(--bg)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:"copy mock" "actions mock";gap:18px 28px;align-items:stretch}
+.hero-copy{grid-area:copy}
+.hero-actions{grid-area:actions;display:flex;flex-direction:column;gap:10px;min-width:0}
+.tw-wrap{grid-area:mock}
 .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.22);border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:var(--green-2);margin-bottom:22px}
 .hero-h1{font-size:clamp(38px,5.2vw,60px);font-weight:700;line-height:1.06;letter-spacing:-1.5px;margin-bottom:20px}
 .hero-sub{font-size:17px;color:var(--t2);line-height:1.7;margin-bottom:26px;max-width:520px}
@@ -102,18 +105,17 @@ img{max-width:100%}
 .os-dl .os-file{font-size:12px;color:var(--t3);font-weight:500}
 .os-dl.primary{background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(168,85,247,.08));border-color:rgba(99,102,241,.35)}
 .os-banner{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 8px}
-.os-banner span{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--t1);background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 16px}
-.os-banner span em{font-style:normal;color:var(--green-2)}
+.os-banner > span{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--t1);background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;gap:8px}
+.os-banner > span em{font-style:normal;color:var(--green-2)}
 
 /* Brand / OS icons */
-.brand-ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(15,23,42,.06)}
-.brand-ico img{width:100%;height:100%;display:block;object-fit:cover}
+.brand-ico{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;overflow:hidden;flex-shrink:0;background:transparent;padding:0;border:0;box-shadow:none;line-height:0}
+.brand-ico img{width:100%;height:100%;display:block;object-fit:contain;border:0}
 .brand-ico.sm{width:22px;height:22px;border-radius:6px}
 .brand-ico.lg{width:32px;height:32px;border-radius:9px}
 .os-dl{flex-direction:row;align-items:center;gap:12px}
 .os-dl .os-text{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
-.os-banner span{display:inline-flex;align-items:center;gap:8px}
-.os-banner .brand-ico{width:20px;height:20px;border-radius:5px}
+.os-banner .brand-ico{width:20px;height:20px;border-radius:5px;padding:0;border:0;background:transparent;box-shadow:none}
 .tag .brand-ico,.achip .brand-ico{width:28px;height:28px;border-radius:8px}
 .app{padding:0;background:transparent!important;box-shadow:none}
 .app > img.brand-fill{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
@@ -158,8 +160,10 @@ img{max-width:100%}
 .sec-alt{background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 
 /* ── App window mockup ── */
-.tw-wrap{position:relative}
-.win{background:#1a1d2e;border:1px solid #2d3046;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 80px -20px rgba(99,102,241,.35),0 0 0 1px rgba(99,102,241,.08)}
+.tw-wrap{position:relative;isolation:isolate}
+.win{position:relative;z-index:1;background:#1a1d2e;border:1px solid #2d3046;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 28px 64px -18px rgba(99,102,241,.42),0 0 0 1px rgba(99,102,241,.1);transform:perspective(1400px) rotateY(-1.5deg) rotateX(1deg);transform-origin:center center;animation:hub-float 8s ease-in-out infinite;display:flex;flex-direction:column;min-height:100%}
+@keyframes hub-float{0%,100%{transform:perspective(1400px) rotateY(-1.5deg) rotateX(1deg) translateY(0)}50%{transform:perspective(1400px) rotateY(-.8deg) rotateX(.6deg) translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.win{animation:none;transform:none}}
 .win-hdr{background:#13162a;padding:10px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid #2d3046}
 .dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
 .win-hdr .t{margin:0 auto;font-family:var(--fb);font-size:12px;color:#8b90b5}
@@ -172,7 +176,12 @@ img{max-width:100%}
 .rail .word{margin-left:auto;font-family:var(--fd);font-weight:800;letter-spacing:.1em;font-size:11px;color:rgba(165,180,252,.55)}
 .rail .utils{display:flex;gap:10px;margin-left:12px;color:#6b7099}
 .rail .utils svg{width:15px;height:15px}
-.wbody{display:grid;grid-template-columns:190px 1fr;height:296px}
+.win-status{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#12152a;border-top:1px solid #2d3046}
+.chip-in{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:#c7cbe8;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:4px 10px}
+.chip-in svg{width:13px;height:13px}
+.chip-in.warm{color:#fdba74;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08)}
+.chip-in.cold{color:#93c5fd;border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.08)}
+.wbody{display:grid;grid-template-columns:190px 1fr;flex:1;min-height:300px;height:auto}
 .side{border-right:1px solid #2d3046;padding:10px;background:#171a30;display:flex;flex-direction:column;gap:3px}
 .conv{display:flex;gap:9px;align-items:center;padding:8px;border-radius:9px}
 .conv.sel{background:rgba(99,102,241,.16)}
@@ -195,11 +204,8 @@ img{max-width:100%}
 .winput{margin:0 14px 14px;height:36px;border-radius:18px;background:#22263f;border:1px solid #2d3046;display:flex;align-items:center;padding:0 6px 0 15px}
 .winput .send{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--green);display:grid;place-items:center}
 .winput .send svg{width:13px;height:13px;color:#fff}
-.chip-float{position:absolute;z-index:2;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--t1);box-shadow:0 14px 34px -14px rgba(15,23,42,.3)}
-.chip-float svg{width:15px;height:15px}
-.chip-warm{top:-16px;right:-8px;color:var(--orange)}
-.chip-cold{bottom:-16px;left:-12px;color:var(--blue)}
-@media(max-width:520px){.wbody{grid-template-columns:110px 1fr;height:264px}.chip-float{display:none}}
+.chip-float{display:none}
+@media(max-width:520px){.wbody{grid-template-columns:110px 1fr;min-height:220px}.win{transform:none;animation:none;min-height:0}}
 
 /* runs-with strip */
 .runs{margin-top:48px;padding-top:30px;border-top:1px solid var(--border)}
@@ -300,14 +306,15 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 @media(max-width:900px){
   .nav-links{display:none}
   .hb{display:flex}
-  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "mock" "actions";gap:14px}
   .hero-sub{max-width:none}
 }
 
 /* ── Expanded content components (same design tokens) ── */
-.toc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 8px;max-width:900px}
-.toc a{font-size:13px;font-weight:600;color:var(--green-2);text-decoration:none;background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 14px}
-.toc a:hover{border-color:var(--green);background:#f5f4ff}
+.jumpbar{padding:10px 0 14px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:sticky;top:60px;z-index:40}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 auto;max-width:980px}
+.toc a{font-size:12.5px;font-weight:600;color:var(--green-2);text-decoration:none;background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 12px;transition:border-color .15s,background .15s,transform .15s}
+.toc a:hover{border-color:var(--green);background:#f5f4ff;transform:translateY(-1px)}
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:800px){.who{grid-template-columns:1fr}}
 .who-card{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
@@ -422,68 +429,90 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 .failover b{color:var(--t1)}
 
 /* ── Density & continuity (desktop + mobile) ── */
-.sec{padding:52px 0}
-.sec-head{margin-bottom:28px}
+.sec{padding:36px 0}
+.sec-alt{padding:40px 0}
+.sec-head{margin-bottom:18px}
 .sec-head .sh-sub{max-width:640px}
-.hero{padding:48px 0 36px}
-.hero-grid{gap:40px;align-items:start}
-.hero-tag{margin-bottom:14px}
-.hero-h1{margin-bottom:14px}
-.hero-sub{margin-bottom:16px;line-height:1.65}
-.privacy-line{margin:0 0 12px}
-.trust-bar{margin:0 0 14px;padding:10px 12px;gap:8px 14px}
-.os-downloads{margin-bottom:14px}
-.hero-ctas{margin-bottom:18px}
-.stats{gap:18px 26px}
-.runs{margin-top:28px;padding-top:22px}
-.runs-lab{margin-bottom:12px}
-.temp{gap:14px}
-.tcard{padding:22px}
+.hero{padding:28px 0 20px}
+.hero-grid{gap:14px 24px;align-items:stretch}
+.hero-copy{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding-bottom:4px}
+.hero-actions{gap:10px;justify-content:flex-start;padding-top:2px}
+.hero-tag{margin-bottom:10px}
+.hero-tag .brand-ico{width:16px;height:16px;border-radius:4px;vertical-align:-3px}
+.hero-h1{margin-bottom:10px;font-size:clamp(34px,4.6vw,52px)}
+.hero-sub{margin-bottom:0;line-height:1.6;max-width:540px}
+.privacy-line{margin:0}
+.trust-bar{margin:0;padding:8px 12px;gap:6px 12px}
+.os-downloads{margin:0;max-width:100%}
+.hero-ctas{margin:0;gap:10px}
+.stats{gap:12px 20px;margin:0}
+.tw-wrap{display:flex;align-items:stretch;justify-content:center;width:100%;max-width:none;margin:0;padding:12px;border-radius:22px;background:radial-gradient(ellipse at 50% 30%,rgba(99,102,241,.26),transparent 68%),linear-gradient(165deg,rgba(255,255,255,.7),rgba(232,236,255,.45));border:1px solid rgba(99,102,241,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);position:relative;top:auto;align-self:stretch;min-height:100%}
+.tw-wrap .win{width:100%;max-width:none;flex:1}
+.runs{margin-top:16px;padding-top:14px}
+.runs-lab{margin-bottom:10px}
+.runs-row{gap:8px}
+.runs-sep{width:1px;height:28px;background:var(--border);margin:0 4px;align-self:center}
+.tag-os{background:rgba(99,102,241,.06);border-color:rgba(99,102,241,.22)}
+.temp{gap:12px}
+.tcard{padding:18px}
 .recent{gap:10px}
-.fgrid,.msg-grid{gap:12px}
-.feat,.msg-card{padding:18px}
-.feat .fi,.msg-card .fi{margin-bottom:12px}
-.flow{margin-top:18px;gap:12px}
-.flow-step{padding:18px}
-.who-card,.aud-card{padding:20px}
-.audience{gap:12px}
-.settings-strip{margin-top:22px;padding:18px}
-.ram-demo{margin-top:22px}
-.ram-chart{height:132px}
-.cta{padding:36px 24px;border-radius:18px}
-.cta p{margin:0 auto 18px}
+.rcard .rk{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rcard .rk .brand-ico.sm{width:20px;height:20px;border-radius:5px}
+.rcard .ri{width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);flex-shrink:0}
+.rcard .ri svg{width:12px;height:12px;color:var(--green-2)}
+.fgrid,.msg-grid{gap:10px}
+.feat,.msg-card{padding:16px}
+.feat .fi,.msg-card .fi{margin-bottom:10px;width:36px;height:36px}
+.flow{margin-top:14px;gap:10px}
+.flow-step{padding:16px}
+.who-card,.aud-card{padding:18px}
+.audience{gap:10px;margin-top:0}
+.settings-strip{margin-top:16px;padding:16px}
+.ram-demo{margin-top:16px}
+.ram-chart{height:120px}
+.cta{padding:28px 22px;border-radius:16px}
+.cta p{margin:0 auto 14px}
 .mission{max-width:720px}
-.mission p{margin-bottom:12px;font-size:16px;line-height:1.65}
-#guide.sec{padding:18px 0 6px}
-#recent.sec{padding-top:28px}
-.app-desc{margin-top:18px;gap:10px}
-.app-desc article{padding:14px 16px}
-.toc{gap:8px;margin-bottom:0}
-.keys{gap:8px 20px}
-.key-row{padding:10px 0}
-.faq details{margin-bottom:8px}
-.faq summary{padding:14px 16px;font-size:15px}
-.faq .ans{padding:0 16px 14px;font-size:14px}
-.plat article{padding:18px}
-.build-card{padding:18px}
-.foot-grid{padding:36px 0 24px;gap:24px}
-.lim{margin-top:20px;padding:18px}
-.sec-list{gap:12px}
-.sec-list li{padding:14px 16px}
+.mission p{margin-bottom:10px;font-size:16px;line-height:1.6}
+#guide{padding:0}
+#recent.sec{padding:28px 0 20px}
+#who.sec{padding:24px 0 28px}
+#features.sec{padding:28px 0 36px}
+#crm-desk.sec{padding-top:28px}
+.shell-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 18px;max-width:820px}
+.shell-strip span{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--t1);background:#fff;border:1px solid var(--border);border-radius:999px;padding:7px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.shell-strip svg{width:14px;height:14px;color:var(--green-2)}
+.app-desc{margin-top:14px;gap:8px}
+.app-desc article{padding:12px 14px}
+.toc{gap:6px;margin-bottom:0}
+.keys{gap:6px 16px}
+.key-row{padding:8px 0}
+.faq details{margin-bottom:6px}
+.faq summary{padding:12px 14px;font-size:15px}
+.faq .ans{padding:0 14px 12px;font-size:14px}
+.plat article{padding:16px}
+.build-card{padding:16px}
+.foot-grid{padding:28px 0 18px;gap:20px}
+.lim{margin-top:16px;padding:16px}
+.sec-list{gap:10px}
+.sec-list li{padding:12px 14px}
 
 @media(max-width:900px){
   .container{padding:0 18px}
   .sec{padding:40px 0}
   .sec-head{margin-bottom:20px}
-  .hero{padding:28px 0 24px}
-  .hero-grid{gap:24px}
+  .hero{padding:22px 0 18px}
+  .hero-grid{gap:12px;grid-template-areas:"copy" "mock" "actions"}
+  .hero-copy{justify-content:flex-start;padding-bottom:0}
+  .tw-wrap{padding:12px 8px;margin:0;border-radius:18px;background:radial-gradient(ellipse at 50% 40%,rgba(99,102,241,.18),transparent 72%)}
   .hero-h1{font-size:clamp(30px,7.5vw,44px);letter-spacing:-1px}
   .hero-sub{font-size:15.5px;max-width:none}
   .trust-bar{display:grid;grid-template-columns:1fr 1fr;max-width:none}
   .os-downloads{max-width:none}
-  .stats{gap:14px 20px}
+  .win{transform:none;animation:none}
+  .stats{gap:12px 16px}
   .stats span:first-child{font-size:20px}
-  .runs{margin-top:22px;padding-top:18px}
+  .runs{margin-top:14px;padding-top:12px}
   .toc{
     justify-content:flex-start;
     flex-wrap:nowrap;
@@ -501,8 +530,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   .nav-btns .btn-s{display:none}
   .settings-chips{gap:6px}
   .settings-chips span{padding:6px 10px;font-size:12px}
-  #guide.sec{padding:14px 0 4px}
-  #recent.sec{padding-top:24px}
+  #guide{padding:0}
+  .jumpbar{top:60px;padding:8px 0 10px}
+  #recent.sec{padding:24px 0 16px}
+  #who.sec{padding:20px 0 24px}
+  #features.sec{padding:24px 0 32px}
 }
 
 @media(max-width:560px){
@@ -529,10 +561,14 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   .stats span:last-child{font-size:10px}
   .runs-lab{margin-bottom:10px;font-size:10px}
   .os-banner{gap:8px}
-  .os-banner span{padding:6px 10px;font-size:12.5px}
+  .os-banner > span{padding:6px 10px;font-size:12.5px}
   .tag,.achip{padding:7px 10px 7px 7px;font-size:13px;gap:7px}
   .brand-ico{width:24px;height:24px;border-radius:7px}
-  .tw-wrap{margin:0 auto;max-width:420px}
+  .brand-ico img{object-fit:contain}
+  .tw-wrap{margin:12px auto 0;max-width:420px;padding:0}
+  .runs-sep{display:none}
+  .chip-float{display:none}
+  .win-status{display:flex}
   .win{border-radius:14px}
   .wbody{grid-template-columns:96px 1fr;height:220px}
   .rail{gap:6px;padding:8px 10px}
@@ -557,8 +593,13 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   .btn-p,.btn-s{min-height:44px}
   .hb{padding:10px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
   .mob a{padding:14px 0;font-size:16px}
-  #guide.sec{padding:12px 0 2px}
-  #recent.sec{padding-top:20px}
+  #guide{padding:0}
+  .jumpbar{position:relative;top:auto;padding:8px 0}
+  #recent.sec{padding:20px 0 12px}
+  #who.sec{padding:16px 0 20px}
+  #features.sec{padding:20px 0 28px}
+  .shell-strip{gap:6px;margin-bottom:14px}
+  .shell-strip span{font-size:11.5px;padding:6px 10px}
 }
 
 </style>
@@ -662,38 +703,14 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <section class="hero">
   <div class="container">
     <div class="hero-grid">
-      <div class="fade">
+      <div class="hero-copy fade">
         <span class="hero-tag">Free forever · <span class="brand-ico" style="width:16px;height:16px;border-radius:4px;display:inline-grid;vertical-align:-3px;margin:0 2px" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="16" height="16"></span> Linux · <span class="brand-ico" style="width:16px;height:16px;border-radius:4px;display:inline-grid;vertical-align:-3px;margin:0 2px" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="16" height="16"></span> Windows · <span class="brand-ico" style="width:16px;height:16px;border-radius:4px;display:inline-grid;vertical-align:-3px;margin:0 2px" aria-hidden="true"><img src="assets/brands/apple.svg" alt="" width="16" height="16"></span> macOS</span>
         <h1 class="hero-h1">Aspera Hub<br><span class="grad">WhatsApp-first work desk.</span></h1>
         <p class="hero-sub"><b>Aspera Hub</b> — the office desk for WhatsApp-first teams: <b>chat, mail, and CRM</b> in one warm window. Right-click a company name → live Zoho stage → copy a customer update → open the deal in your browser → Alt-Tab back to the chat.</p>
-        <p class="privacy-line fade"><svg aria-hidden="true"><use href="#g-shield"/></svg><span><b>No Hub cloud account</b> — your WhatsApp and Zoho logins never leave your PC.</span></p>
-        <ul class="trust-bar fade" aria-label="Trust signals">
-          <li><strong data-trust-stars>—</strong> GitHub stars</li>
-          <li><strong data-trust-release>—</strong> latest</li>
-          <li><strong data-trust-downloads>GitHub Releases</strong></li>
-          <li><strong data-trust-offices>Used across Aspera's own offices</strong></li>
-        </ul>
-        <div class="os-downloads" aria-label="Download Aspera Hub for every platform">
-          <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></span></a>
-          <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></span></a>
-          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/apple.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">macOS</span><span class="os-file">.dmg · Apple Silicon · Install Aspera Hub</span></span></a>
-        </div>
-        <div class="hero-ctas">
-          <a class="btn btn-s" href="#install"><svg><use href="#g-dl"/></svg> Install guide</a>
-          <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
-        </div>
-        <div class="stats">
-          <div><span class="grad" data-version>—</span><span>Latest</span></div>
-          <div><span class="grad">3 OS</span><span>Linux · Windows · Mac</span></div>
-          <div><span class="grad">Free</span><span>Forever · MIT</span></div>
-          <div><span class="grad">Open</span><span>Source</span></div>
-        </div>
       </div>
 
       <!-- Synthetic product window (no real accounts or messages) -->
       <div class="tw-wrap fade" aria-label="Aspera Hub interface preview">
-        <div class="chip-float chip-warm"><svg><use href="#g-flame"/></svg> <span style="color:var(--t1)"><b>5</b> apps warm</span></div>
-        <div class="chip-float chip-cold"><svg><use href="#g-snow"/></svg> <span style="color:var(--t1)">rest hibernating</span></div>
         <div class="win">
           <div class="win-hdr"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><span class="t">Aspera Hub</span></div>
           <div class="rail">
@@ -719,25 +736,54 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
               <div class="msgs">
                 <div class="msg in"><span class="bar" style="width:120px"></span><span class="bar s" style="width:70px"></span></div>
                 <div class="msg out"><span class="bar" style="width:140px;background:rgba(165,180,252,.5)"></span></div>
-                <div class="msg in"><span class="bar" style="width:90px"></span></div>
+                <div class="msg in"><span class="bar" style="width:90px"></span><span class="bar s" style="width:54px"></span></div>
                 <div class="msg out"><span class="bar" style="width:130px;background:rgba(165,180,252,.5)"></span><span class="bar s" style="width:60px;background:rgba(165,180,252,.32)"></span></div>
+                <div class="msg in"><span class="bar" style="width:108px"></span></div>
+                <div class="msg out"><span class="bar" style="width:96px;background:rgba(165,180,252,.5)"></span></div>
               </div>
               <div class="winput"><span class="bar s" style="width:40%"></span><span class="send"><svg><use href="#g-dl"/></svg></span></div>
             </div>
           </div>
+          <div class="win-status" aria-hidden="true">
+            <span class="chip-in warm"><svg><use href="#g-flame"/></svg> <b>5</b> apps warm</span>
+            <span class="chip-in cold"><svg><use href="#g-snow"/></svg> rest hibernating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions fade">
+        <p class="privacy-line"><svg aria-hidden="true"><use href="#g-shield"/></svg><span><b>No Hub cloud account</b> — your WhatsApp and Zoho logins never leave your PC.</span></p>
+        <ul class="trust-bar" aria-label="Trust signals">
+          <li><strong data-trust-stars>—</strong> GitHub stars</li>
+          <li><strong data-trust-release>—</strong> latest</li>
+          <li><strong data-trust-downloads>GitHub Releases</strong></li>
+          <li><strong data-trust-offices>Used across Aspera's own offices</strong></li>
+        </ul>
+        <div class="os-downloads" aria-label="Download Aspera Hub for every platform">
+          <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></span></a>
+          <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">Windows</span><span class="os-file">Setup.exe · 64-bit</span></span></a>
+          <a class="os-dl" data-mac-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/apple.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">macOS</span><span class="os-file">.dmg · Apple Silicon · Install Aspera Hub</span></span></a>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-s" href="#install"><svg><use href="#g-dl"/></svg> Install guide</a>
+          <a class="btn btn-s" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener"><svg><use href="#g-link"/></svg> View on GitHub</a>
+        </div>
+        <div class="stats">
+          <div><span class="grad" data-version>—</span><span>Latest</span></div>
+          <div><span class="grad">3 OS</span><span>Linux · Windows · Mac</span></div>
+          <div><span class="grad">Free</span><span>Forever · MIT</span></div>
+          <div><span class="grad">Open</span><span>Source</span></div>
         </div>
       </div>
     </div>
 
     <div class="runs fade">
-      <div class="runs-lab">Available on</div>
-      <div class="os-banner" style="margin-bottom:22px">
-        <span><span class="brand-ico" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><em>Linux</em></span>
-        <span><span class="brand-ico" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><em>Windows</em></span>
-        <span><span class="brand-ico" aria-hidden="true"><img src="assets/brands/apple.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><em>macOS</em></span>
-      </div>
-      <div class="runs-lab">Runs the apps you already use</div>
+      <div class="runs-lab">Linux · Windows · macOS — and the apps you already use</div>
       <div class="runs-row">
+        <span class="tag tag-os"><span class="brand-ico" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Linux</span>
+        <span class="tag tag-os"><span class="brand-ico" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Windows</span>
+        <span class="tag tag-os"><span class="brand-ico" aria-hidden="true"><img src="assets/brands/apple.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> macOS</span>
+        <span class="runs-sep" aria-hidden="true"></span>
         <span class="tag"><span class="brand-ico" aria-hidden="true"><img src="assets/brands/whatsapp.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> WhatsApp</span>
         <span class="tag"><span class="brand-ico" aria-hidden="true"><img src="assets/brands/arattai.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Arattai</span>
         <span class="tag"><span class="brand-ico" aria-hidden="true"><img src="assets/brands/gmail.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Gmail</span>
@@ -753,7 +799,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 
 
 <!-- JUMP -->
-<section class="sec" id="guide">
+<nav class="jumpbar" id="guide" aria-label="On this page">
   <div class="container">
     <div class="toc fade">
       <a href="#crm-desk">CRM-aware desk</a>
@@ -772,7 +818,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <a href="#faq">FAQ</a>
     </div>
   </div>
-</section>
+</nav>
 
 <!-- CRM-AWARE DESK (positioning) -->
 <section class="sec" id="crm-desk">
@@ -857,10 +903,10 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <p class="sh-sub">Shipped for office fleets — downloads, links, mute, thin-client CPU, and updates that jump straight to latest.</p>
     </div>
     <div class="recent">
-      <div class="rcard fade"><div class="rk">CRM glance</div><p>Right-click a company in chat → live Zoho stage → <b>Copy message</b> → <b>Open in browser</b> → Alt-Tab back.</p></div>
-      <div class="rcard fade"><div class="rk">Fleet</div><p>Company Zoho secrets stay on the <b>Vercel proxy</b>; per-PC invites and revoke from admin.</p></div>
-      <div class="rcard fade"><div class="rk">AI failover</div><p>Providers run in order so Polish keeps working if one key or API is down.</p></div>
-      <div class="rcard fade"><div class="rk">Updates</div><p>Progress shows <b>% · MB</b>, stalled transfers <b>resume</b>, jumps to <b>absolute latest</b>.</p></div>
+      <div class="rcard fade"><div class="rk"><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/zoho-crm.png" alt="" width="22" height="22" loading="lazy" decoding="async"></span> CRM glance</div><p>Right-click a company in chat → live Zoho stage → <b>Copy message</b> → <b>Open in browser</b> → Alt-Tab back.</p></div>
+      <div class="rcard fade"><div class="rk"><span class="ri" aria-hidden="true"><svg><use href="#g-shield"/></svg></span> Fleet</div><p>Company Zoho secrets stay on the <b>Vercel proxy</b>; per-PC invites and revoke from admin.</p></div>
+      <div class="rcard fade"><div class="rk"><span class="ri" aria-hidden="true"><svg><use href="#g-spark"/></svg></span> AI failover</div><p>Providers run in order so Polish keeps working if one key or API is down.</p></div>
+      <div class="rcard fade"><div class="rk"><span class="ri" aria-hidden="true"><svg><use href="#g-refresh"/></svg></span> Updates</div><p>Progress shows <b>% · MB</b>, stalled transfers <b>resume</b>, jumps to <b>absolute latest</b>.</p></div>
     </div>
   </div>
 </section>
@@ -906,6 +952,14 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="sec-head fade">
       <h2 class="sh">A real desktop shell — <span class="grad">not just tabs</span></h2>
       <p class="sh-sub">The polish of a native app, wrapped around the web apps you already live in.</p>
+    </div>
+    <div class="shell-strip fade" aria-label="Desktop shell highlights">
+      <span><svg aria-hidden="true"><use href="#g-id"/></svg> Separate logins</span>
+      <span><svg aria-hidden="true"><use href="#g-bell"/></svg> Notification center</span>
+      <span><svg aria-hidden="true"><use href="#g-shield"/></svg> Password lock</span>
+      <span><svg aria-hidden="true"><use href="#g-snow"/></svg> Tray · always-on-top</span>
+      <span><svg aria-hidden="true"><use href="#g-keys"/></svg> Keyboard-driven</span>
+      <span><svg aria-hidden="true"><use href="#g-palette"/></svg> Themes · density</span>
     </div>
     <div class="fgrid">
       <div class="feat fade"><div class="fi"><svg><use href="#g-id"/></svg></div><h3>Separate logins</h3><p>Named profiles keep sessions isolated, so several <b>WhatsApp</b> or <b>Gmail</b> accounts never share cookies. Zoho Mail is isolated the same way.</p></div>
@@ -1206,7 +1260,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <h2 class="sh">Download for your OS</h2>
       <p class="sh-sub"><b style="color:var(--t1)">Linux, Windows, and macOS</b> — pick your platform, install once, launch <b style="color:var(--t1)">Aspera Hub</b>.</p>
     </div>
-    <div class="os-banner fade" style="margin-bottom:28px">
+    <div class="os-banner fade" style="margin-bottom:14px">
       <span><span class="brand-ico" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><em>Linux</em></span><span><span class="brand-ico" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><em>Windows</em></span><span><span class="brand-ico" aria-hidden="true"><img src="assets/brands/apple.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><em>macOS</em></span>
     </div>
     <div class="plat fade">
