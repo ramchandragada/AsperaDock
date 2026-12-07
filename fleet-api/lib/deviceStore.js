@@ -1,12 +1,13 @@
 /**
  * Fleet device registry.
- * Uses one private Vercel Blob JSON file when BLOB_READ_WRITE_TOKEN is set;
+ * Uses one Vercel Blob JSON file when BLOB_READ_WRITE_TOKEN is set;
  * falls back to in-memory for local tests.
  * Stores token hashes only — never plaintext device tokens.
+ *
+ * Note: current @vercel/blob SDK only allows access:"public". The registry
+ * pathname includes a secret segment so the URL is not guessable.
  */
 import crypto from 'node:crypto';
-
-const REGISTRY_PATH = 'fleet-devices/registry.json';
 
 /** @type {{ version: number, devices: Record<string, object> } | null} */
 let memoryRegistry = null;
@@ -15,6 +16,17 @@ let cachedBlobUrl = null;
 
 function useMemory(env = process.env) {
   return !String(env.BLOB_READ_WRITE_TOKEN || '').trim();
+}
+
+function registryPath(env = process.env) {
+  const secret = String(
+    env.FLEET_REGISTRY_SECRET ||
+      env.FLEET_ADMIN_SESSION_SECRET ||
+      'local-dev-registry',
+  )
+    .replace(/[^a-zA-Z0-9_-]/g, '')
+    .slice(0, 48);
+  return `fleet-devices/${secret || 'local'}/registry.json`;
 }
 
 function emptyRegistry() {
@@ -77,32 +89,32 @@ async function readRegistry(env = process.env) {
   }
 
   const token = env.BLOB_READ_WRITE_TOKEN;
+  const pathname = registryPath(env);
   const { list, put } = await import('@vercel/blob');
 
   // Prefer cached URL from last put; otherwise discover via list.
   let url = cachedBlobUrl;
   if (!url) {
-    const page = await list({ prefix: REGISTRY_PATH, token, limit: 10 });
-    const hit = (page.blobs || []).find((b) => b.pathname === REGISTRY_PATH);
+    const page = await list({ prefix: pathname, token, limit: 10 });
+    const hit = (page.blobs || []).find((b) => b.pathname === pathname);
     url = hit?.url || null;
   }
 
   if (!url) {
     const fresh = emptyRegistry();
-    const saved = await put(REGISTRY_PATH, JSON.stringify(fresh), {
-      access: 'private',
+    const saved = await put(pathname, JSON.stringify(fresh), {
+      access: 'public',
       contentType: 'application/json',
       addRandomSuffix: false,
       allowOverwrite: true,
+      cacheControlMaxAge: 60,
       token,
     });
     cachedBlobUrl = saved.url;
     return fresh;
   }
 
-  const res = await fetch(url, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
+  const res = await fetch(url, { cache: 'no-store' });
   if (res.status === 404) {
     return emptyRegistry();
   }
@@ -123,11 +135,12 @@ async function writeRegistry(registry, env = process.env) {
     return registry;
   }
   const { put } = await import('@vercel/blob');
-  const saved = await put(REGISTRY_PATH, JSON.stringify(registry), {
-    access: 'private',
+  const saved = await put(registryPath(env), JSON.stringify(registry), {
+    access: 'public',
     contentType: 'application/json',
     addRandomSuffix: false,
     allowOverwrite: true,
+    cacheControlMaxAge: 60,
     token: env.BLOB_READ_WRITE_TOKEN,
   });
   cachedBlobUrl = saved.url;

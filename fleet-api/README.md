@@ -14,7 +14,7 @@ Better model:
 2. **Device token** (`ahf_<id>_<secret>`) — unique per PC; Hub stores this after Connect.
 3. **Admin console** (`/admin`) — lists PCs, last seen, revoke / restore.
 
-Token hashes are stored in private Vercel Blob. Plaintext device tokens are shown once (enroll/restore).
+Token hashes are stored in Vercel Blob under a secret pathname (SDK currently requires `access: "public"`). Plaintext device tokens are shown once (enroll/restore).
 
 ### Recommended next upgrades (not required to ship)
 
