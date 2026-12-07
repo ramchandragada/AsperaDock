@@ -68,7 +68,7 @@ jobs:
         with:
           name: AsperaHubSetup-windows
           path: |
-            out/make/squirrel.windows/**/AsperaHubSetup.exe
+            out/make/squirrel.windows/**/AsperaHubSetup-*.exe
             out/make/squirrel.windows/**/RELEASES
             out/make/squirrel.windows/**/*-full.nupkg
           if-no-files-found: error
@@ -89,7 +89,7 @@ jobs:
             echo "## Windows Aspera Hub"
             echo ""
             echo "- Linux Deploy / \`.deb\` path is unchanged."
-            echo "- Artifact: \`AsperaHubSetup.exe\`"
+            echo "- Artifact: \`AsperaHubSetup-<version>.exe\`"
             if [ "${{ github.event_name }}" = "pull_request" ]; then
               echo "- PR build only — no release upload."
             else

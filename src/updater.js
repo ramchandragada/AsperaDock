@@ -13,8 +13,8 @@
  *      AppImage → overwrite in place + relaunch (fully seamless)
  *      deb/rpm  → systemd-run + pkexec (or xdg-open .deb) + relaunch
  *                 (never pkexec as a direct Electron child — NO_NEW_PRIVS)
- *      win      → open AsperaHubSetup.exe (Windows preview; Linux .deb untouched)
- *      mac      → open AsperaHub-macOS.dmg (macOS preview; Linux .deb untouched)
+ *      win      → open AsperaHubSetup-<version>.exe (Windows preview; Linux .deb untouched)
+ *      mac      → open AsperaHub-macOS-<version>.dmg (macOS preview; Linux .deb untouched)
  *      dev/zip  → notify + reveal file (manual)
  *
  * Manifest shape (host anywhere static):
@@ -26,8 +26,8 @@
  *   "files": {
  *     "appimage": { "url": "https://.../AsperaDock-0.2.0.AppImage", "sha256": "…", "size": 123 },
  *     "deb":      { "url": "https://.../asperadock_0.2.0_amd64.deb",  "sha256": "…", "size": 123 },
- *     "win":      { "url": "https://.../AsperaHubSetup.exe", "sha256": "…", "size": 123 },
- *     "mac":      { "url": "https://.../AsperaHub-macOS.dmg", "sha256": "…", "size": 123 }
+ *     "win":      { "url": "https://.../AsperaHubSetup-0.5.98.exe", "sha256": "…", "size": 123 },
+ *     "mac":      { "url": "https://.../AsperaHub-macOS-0.5.98.dmg", "sha256": "…", "size": 123 }
  *   }
  * }
  */
@@ -1396,8 +1396,8 @@ export async function installUpdate({ silentOnFail = false } = {}) {
         process.platform === 'linux'
           ? `Fix (terminal):\nsudo dpkg -i "${stagedPath || downloadedPath}"\n\nThen reopen Aspera Hub.`
           : process.platform === 'darwin'
-            ? `Open AsperaHub-macOS.dmg, Control-click Install Aspera Hub → Open (or Privacy & Security → Open Anyway), then reopen.\n\n${stagedPath || downloadedPath}`
-            : `Open AsperaHubSetup.exe from the updates folder, then reopen Aspera Hub.\n\n${stagedPath || downloadedPath}`;
+            ? `Open the AsperaHub-macOS disk image, Control-click Install Aspera Hub → Open (or Privacy & Security → Open Anyway), then reopen.\n\n${stagedPath || downloadedPath}`
+            : `Open the AsperaHubSetup installer from the updates folder, then reopen Aspera Hub.\n\n${stagedPath || downloadedPath}`;
       const r = await showUpdateBox({
         type: 'error',
         title: 'Update failed to install',

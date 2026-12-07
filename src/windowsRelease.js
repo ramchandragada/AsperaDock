@@ -3,6 +3,8 @@
  * Never strips files.deb — Linux fleet stays authoritative.
  */
 
+import { WINDOWS_SETUP_NAME_RE } from './installerArtifactNames.js';
+
 /**
  * @param {object|null|undefined} existingManifest
  * @param {{ url: string, sha256: string, size: number }} winMeta
@@ -25,8 +27,11 @@ export function mergeWindowsIntoLatestManifest(existingManifest, winMeta, opts =
   if (!url || !sha256 || size <= 0) {
     throw new Error('Refuse Windows publish: win meta needs url, sha256, size');
   }
-  if (!/AsperaHubSetup\.exe/i.test(url)) {
-    throw new Error('Refuse Windows publish: win url must be AsperaHubSetup.exe');
+  const base = decodeURIComponent(url.split(/[/?#]/).pop() || '');
+  if (!WINDOWS_SETUP_NAME_RE.test(base)) {
+    throw new Error(
+      'Refuse Windows publish: win url must be AsperaHubSetup-<version>.exe',
+    );
   }
 
   return {
@@ -44,5 +49,5 @@ export function mergeWindowsIntoLatestManifest(existingManifest, winMeta, opts =
 /** True when a path looks like the Windows Setup.exe we publish. */
 export function isWindowsSetupArtifact(filePath) {
   const base = String(filePath || '').split(/[/\\]/).pop() || '';
-  return /^AsperaHubSetup\.exe$/i.test(base) || /Setup\.exe$/i.test(base);
+  return WINDOWS_SETUP_NAME_RE.test(base);
 }

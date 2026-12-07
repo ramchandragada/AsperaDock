@@ -3,7 +3,7 @@ Aspera Hub for macOS (Apple Silicon — M1 / M2 / M3 / M4)
 
 Install (no Terminal):
 
-1. Open AsperaHub-macOS.dmg
+1. Open AsperaHub-macOS-<version>.dmg
 2. Control-click  Install Aspera Hub  →  Open  →  Open
    (or double-click it; if macOS only offers Done, use step 3)
 3. If you see “Could not verify… malware” with only Done:

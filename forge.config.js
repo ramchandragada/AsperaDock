@@ -3,6 +3,12 @@ const path = require('node:path');
 const { FusesPlugin } = require('@electron-forge/plugin-fuses');
 const { FuseV1Options, FuseVersion } = require('@electron/fuses');
 
+const pkg = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'),
+);
+const hubVersion = String(pkg.version || '').replace(/^v/i, '');
+
+
 function syncPdfjsRuntime() {
   const src = path.join(
     __dirname,
@@ -111,7 +117,8 @@ module.exports = {
         description:
           'Aspera Hub — company workspace for WhatsApp, Arattai, Google Workspace, and Zoho',
         exe: 'asperadock.exe',
-        setupExe: 'AsperaHubSetup.exe',
+        // Version in the filename so Downloads stay unambiguous.
+        setupExe: `AsperaHubSetup-${hubVersion}.exe`,
         // Multi-size ICO (16…256) — single 256px ICO breaks Setup/shortcuts.
         setupIcon: './assets/icon.ico',
         // Branded Setup.exe progress window (replaces Electron default spinner).

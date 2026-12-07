@@ -48,6 +48,33 @@ test('synthesizeManifestFromGithubRelease builds manifest from release assets', 
   assert.match(manifest.files.mac.url, /\.dmg$/);
 });
 
+test('synthesizeManifestFromGithubRelease accepts versioned win/mac names', () => {
+  const manifest = synthesizeManifestFromGithubRelease({
+    tag_name: 'v0.5.98',
+    assets: [
+      {
+        name: 'asperadock_0.5.98_amd64.deb',
+        browser_download_url: 'https://example/asperadock_0.5.98_amd64.deb',
+        size: 1,
+      },
+      {
+        name: 'AsperaHubSetup-0.5.98.exe',
+        browser_download_url: 'https://example/AsperaHubSetup-0.5.98.exe',
+        size: 2,
+      },
+      {
+        name: 'AsperaHub-macOS-0.5.98.dmg',
+        browser_download_url: 'https://example/AsperaHub-macOS-0.5.98.dmg',
+        size: 3,
+      },
+    ],
+  });
+  assert.equal(manifest.files.win.size, 2);
+  assert.equal(manifest.files.mac.size, 3);
+  assert.match(manifest.files.win.url, /AsperaHubSetup-0\.5\.98\.exe$/);
+  assert.match(manifest.files.mac.url, /AsperaHub-macOS-0\.5\.98\.dmg$/);
+});
+
 test('synthesizeManifestFromGithubRelease returns null without install artifacts', () => {
   assert.equal(
     synthesizeManifestFromGithubRelease({ tag_name: 'v1.0.0', assets: [] }),

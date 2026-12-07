@@ -50,7 +50,7 @@ test('forge enables ad-hoc osxSign for darwin packaging', () => {
 test('macos workflow builds DMG with Install.app', () => {
   const yml = readFileSync(join(root, '.github/workflows/macos.yml'), 'utf8');
   assert.match(yml, /macos-finalize-zip\.mjs/);
-  assert.match(yml, /AsperaHub-macOS\.dmg/);
+  assert.match(yml, /AsperaHub-macOS-\*\.dmg/);
   const finalize = readFileSync(
     join(root, 'scripts/macos-finalize-zip.mjs'),
     'utf8',
@@ -58,4 +58,10 @@ test('macos workflow builds DMG with Install.app', () => {
   assert.match(finalize, /osacompile/);
   assert.match(finalize, /hdiutil/);
   assert.match(finalize, /Install Aspera Hub\.app/);
+  assert.match(finalize, /AsperaHub-macOS-\$\{version\}\.dmg|dmgName/);
+});
+
+test('forge Setup.exe name includes package version', () => {
+  const forge = readFileSync(join(root, 'forge.config.js'), 'utf8');
+  assert.match(forge, /AsperaHubSetup-\$\{hubVersion\}\.exe/);
 });
