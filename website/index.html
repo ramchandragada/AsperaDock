@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Aspera Hub — free forever desktop workspace for Linux, Windows & macOS. One warm window for WhatsApp, Arattai, Gmail & Zoho. Warm/cold apps, Notes, AI Polish, extensions, smart downloads & updates.">
+<meta name="description" content="Aspera Hub — the office desk for WhatsApp-first teams. Chat, mail, and Zoho CRM in one warm window on Linux, Windows & macOS. Right-click lookup, fleet secrets on the server, free forever.">
 <meta name="author" content="Aspera Technologies">
-<meta property="og:title" content="Aspera Hub — Linux, Windows & macOS workspace for WhatsApp, Gmail & Zoho">
-<meta property="og:description" content="Free forever on Linux, Windows & macOS: warm/cold apps, Notes, AI Polish, extensions, smart downloads & updates. asperahub.com">
+<meta property="og:title" content="Aspera Hub — WhatsApp-first work desk with CRM glance">
+<meta property="og:description" content="Not another all-in-one messenger. Chat is the front door; Zoho CRM is one right-click away. Multi WhatsApp, mail, and Zoho — free on Linux, Windows & macOS.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asperahub.com/">
 <meta property="og:image" content="https://asperahub.com/assets/og-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aspera Hub — one warm workspace for Linux, Windows & macOS">
+<meta property="og:image:alt" content="Aspera Hub — WhatsApp-first desk with CRM glance">
 <meta property="og:site_name" content="Aspera Hub">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aspera Hub — Linux, Windows & macOS">
-<meta name="twitter:description" content="Free forever workspace for WhatsApp, Arattai, Gmail and Zoho — on Linux, Windows and macOS.">
+<meta name="twitter:title" content="Aspera Hub — WhatsApp-first work desk">
+<meta name="twitter:description" content="Chat, mail, and Zoho CRM in one warm window. Right-click deal lookup. Free forever on Linux, Windows & macOS.">
 <meta name="twitter:image" content="https://asperahub.com/assets/og-1200x630.jpg">
 <meta name="theme-color" content="#f8f7ff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@
 <link rel="icon" type="image/png" href="favicon-64.png">
 <link rel="icon" type="image/x-icon" href="assets/icon.ico">
 <link rel="canonical" href="https://asperahub.com/">
-<title>Aspera Hub — Linux, Windows & macOS · one warm workspace</title>
+<title>Aspera Hub — WhatsApp-first work desk · Linux, Windows & macOS</title>
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -360,7 +360,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     {"@type":"Question","name":"Does Aspera AI cost money?","acceptedAnswer":{"@type":"Answer","text":"Hub never charges. AI is optional and bring-your-own-key. Polish and summarize never auto-send."}},
     {"@type":"Question","name":"What is Aspera Notes?","acceptedAnswer":{"@type":"Answer","text":"A floating copy pad (Ctrl+Shift+N) for links and repeated text. Hub never sends from Notes."}},
     {"@type":"Question","name":"Can Hub forward a WhatsApp message to Arattai?","acceptedAnswer":{"@type":"Answer","text":"No. Cross-app Forward is not available. Copy the text or file yourself, or use Aspera Notes as a paste pad."}},
-    {"@type":"Question","name":"Do Hub pins work on WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"No. Hub pins are for Arattai only. WhatsApp stays a human-driven tab."}}
+    {"@type":"Question","name":"Do Hub pins work on WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"No. Hub pins are for Arattai only. WhatsApp stays a human-driven tab."}},
+    {"@type":"Question","name":"How is Aspera Hub different from Rambox or a WhatsApp CRM extension?","acceptedAnswer":{"@type":"Answer","text":"Aspera Hub is a WhatsApp-first work desk: multi chat and mail with right-click Zoho CRM lookup, Open in browser, and fleet secrets on the server — not only a multi-app wrapper or a WhatsApp-only Chrome CRM plugin."}}
   ]}
 ]}
 </script>
@@ -406,6 +407,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <span style="font-family:var(--fd);font-size:18px;font-weight:700" class="grad">Aspera Hub</span>
     </a>
     <div class="nav-links">
+      <a href="#crm-desk">CRM desk</a>
       <a href="#idea">The idea</a>
       <a href="#recent">What’s new</a>
       <a href="#features">Shell</a>
@@ -422,6 +424,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <button class="hb" id="hb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob" onclick="toggleM()"><span></span><span></span><span></span></button>
   </div>
   <div class="mob" id="mob">
+    <a href="#crm-desk" onclick="closeM()">CRM-aware desk</a>
     <a href="#idea" onclick="closeM()">The idea</a>
     <a href="#recent" onclick="closeM()">What’s new</a>
     <a href="#who" onclick="closeM()">Who it’s for</a>
@@ -447,8 +450,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="hero-grid">
       <div class="fade">
         <span class="hero-tag">Free forever · Linux · Windows · macOS</span>
-        <h1 class="hero-h1">Aspera Hub<br><span class="grad">one warm workspace.</span></h1>
-        <p class="hero-sub"><b>Aspera Hub</b> is one desktop window for the apps your office already uses — <b>WhatsApp, Arattai, Gmail, and Zoho</b> — on <b>Linux, Windows, and macOS</b>. Keep today’s apps <b>warm</b>; park the rest <b>cold</b>. Notes, AI Polish, extensions, and smart updates included.</p>
+        <h1 class="hero-h1">Aspera Hub<br><span class="grad">WhatsApp-first work desk.</span></h1>
+        <p class="hero-sub"><b>Aspera Hub</b> — the office desk for WhatsApp-first teams: <b>chat, mail, and CRM</b> in one warm window. Right-click a company name → live Zoho stage → copy a customer update → open the deal in your browser → Alt-Tab back to the chat.</p>
         <div class="os-downloads" aria-label="Download Aspera Hub for every platform">
           <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/asperadock_0.5.101_amd64.deb"><span class="os-name">Linux</span><span class="os-file">.deb · Mint · Ubuntu · Debian</span></a>
           <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHubSetup-0.5.101.exe"><span class="os-name">Windows</span><span class="os-file">Setup-0.5.101.exe · 64-bit</span></a>
@@ -532,6 +535,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
 <section class="sec" style="padding:28px 0 0" id="guide">
   <div class="container">
     <div class="toc fade">
+      <a href="#crm-desk">CRM-aware desk</a>
       <a href="#who">Who it’s for</a>
       <a href="#idea">Warm · cold · lean</a>
       <a href="#recent">What’s new</a>
@@ -546,6 +550,27 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </div>
+  </div>
+</section>
+
+<!-- CRM-AWARE DESK (positioning) -->
+<section class="sec" id="crm-desk">
+  <div class="container">
+    <div class="sec-head fade">
+      <h2 class="sh">Chat is the front door. <span class="grad">CRM is one glance away.</span></h2>
+      <p class="sh-sub">Not another all-in-one messenger. Not a WhatsApp-only Chrome plugin. Aspera Hub is a <b>CRM-aware work desk</b> — the conversation stays open while Zoho (and later other systems) answers in one click.</p>
+    </div>
+    <div class="who fade">
+      <div class="who-card"><div class="num">Market gap</div><h3>Wrappers vs CRM plugins vs Hub</h3><p><b>Franz / Rambox / Wavebox</b> put many apps in one window — multi WhatsApp yes, but no right-click → live deal stage → customer WhatsApp paste. <b>WAPlus / Ulgebra-style</b> extensions put CRM inside WhatsApp Web only — not Arattai + multi Gmail + Zoho Mail + a controlled Linux fleet. <b>WhatsApp+Tally API tools</b> automate outbound invoices — a different job from “seller already chatting → glance CRM → keep working.”</p></div>
+      <div class="who-card"><div class="num">The wedge</div><h3>WhatsApp-first, CRM-native glance</h3><p>Project the <b>workflow</b>, not seventy-five app icons: select a company in chat → lookup → stage / state → <b>Copy message</b> → <b>Open in browser</b> → Alt-Tab back to WhatsApp. Ten seconds. That’s the product strangers feel on day one. Architecture (multi-app + fleet connectors) is why it can grow.</p></div>
+      <div class="who-card"><div class="num">Why Hub</div><h3>Identities, fleet, trust</h3><p><b>Multi-identity:</b> several WhatsApps, mails, Zoho tabs, named profiles — how offices actually work. <b>Fleet:</b> Zoho keys stay on Vercel; one-time invites per PC. <b>Linux Mint fleets</b> are a weak spot for Franz-class tools and a strong home for Hub. <b>Safe defaults:</b> no auto-send, WhatsApp Safe Mode, human paste — the trust story for bosses.</p></div>
+    </div>
+    <div class="flow fade">
+      <div class="flow-step"><div class="n">1</div><h3>Today</h3><p>Zoho CRM lookup — read stage, paste a customer-ready update, open the deal in the system browser. Secrets never need to sit on every PC.</p></div>
+      <div class="flow-step"><div class="n">2</div><h3>Same shape next</h3><p>Zoho Books outstanding, HubSpot deals, Tally/Busy <b>lookup</b> — connector pattern, not a promise laundry list. Hub stays the desk; browser/CRM stays the system of record.</p></div>
+      <div class="flow-step"><div class="n">3</div><h3>Who first</h3><p>Zoho + multi-WhatsApp sales desks → Books / WorkDrive → other CRMs via fleet connectors. Generic “all apps” last — don’t lead there or you look like Rambox.</p></div>
+    </div>
+    <p class="sh-sub fade" style="margin:28px auto 0;text-align:center;max-width:720px">Category name we own: <b style="color:var(--t1)">WhatsApp-first work desk</b> / <b style="color:var(--t1)">CRM-aware Hub</b> — not “unified inbox,” not “WhatsApp CRM.”</p>
   </div>
 </section>
 
@@ -597,7 +622,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="sec-head fade">
       <h2 class="sh">Built for how people <span class="grad">actually work</span></h2>
-      <p class="sh-sub">Not another browser window farm. The same Hub on <b>Linux, Windows, and macOS</b> — for desks, fleets, and everyone who lives in WhatsApp, mail, and Zoho.</p>
+      <p class="sh-sub">Not another browser window farm. The same Hub on <b>Linux, Windows, and macOS</b> — for WhatsApp-first sales desks, multi-account offices, and fleets that need chat + CRM without five forever-open browsers.</p>
     </div>
     <div class="os-banner fade" aria-label="Supported platforms">
       <span><em>Linux</em> · Mint · Ubuntu · Debian</span>
@@ -697,7 +722,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <div class="fgrid">
       <div class="feat fade"><div class="fi"><svg><use href="#g-puzzle"/></svg></div><h3>Chrome extensions</h3><p>Install from the <b>Chrome Web Store</b> into WhatsApp, Arattai, and other Hub apps. Toolbar puzzle icon opens the manager — paste a store link, then Install.</p></div>
       <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-search"/></svg></div><h3>Google web search</h3><p>Toolbar search or <code>Ctrl+E</code> opens a Google search popup. Not <code>Ctrl+K</code> — WhatsApp and Arattai already use that for chat search. Quick search (<code>Ctrl+/</code>) covers apps plus chats in <b>currently loaded</b> tabs. WhatsApp chat scrape/search stays off while Safe Mode is on.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-users"/></svg></div><h3>Zoho CRM lookup</h3><p>Optional. Select a name or keyword, right-click → look up matching <b>Deals</b> (stage, amount, account). Turn on in Settings → Integrations. Office fleets can pull secrets from a <b>Fleet API</b> so staff never paste Client ID/Secret onto each PC.</p></div>
+      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-users"/></svg></div><h3>Zoho CRM lookup</h3><p>Chat-native CRM: select a name → right-click → live <b>Deal</b> stage / state → <b>Copy message</b> for WhatsApp → <b>Open in browser</b> (Alt-Tab back to chat). Fleet API keeps Zoho secrets on the server. Same connector shape can extend later — without turning Hub into a messaging blast tool.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-file"/></svg></div><h3>PDF preview</h3><p>Open PDFs in Hub’s viewer instead of bouncing to a separate app. From Aspera AI you can also <b>upload a PDF</b> and summarize it.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Copy link &amp; history</h3><p>Copy the current page URL from the toolbar. Back / forward / reload work like a browser. Print the page with <code>Ctrl+P</code>.</p></div>
       <div class="feat fade"><div class="fi"><svg><use href="#g-grid"/></svg></div><h3>Links your way</h3><p>Outbound links can open as a Hub tab or in your system browser — choose from Settings or the right-click menu. Zoho CRM / One / Books / WorkDrive tabs can share one login so Sales and files stay side by side.</p></div>
@@ -801,6 +826,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
           <tr><th scope="row">Warm / cold RAM control</th><td class="yes">Yes — default 5 warm, up to 7</td><td class="no">Discards tabs unpredictably — you don’t choose which</td><td class="partial">Often loads everything</td></tr>
           <tr><th scope="row">Low Memory Mode (thin clients)</th><td class="yes">Cuts RAM + idle CPU</td><td class="no">No</td><td class="partial">Rare</td></tr>
           <tr><th scope="row">Isolated multi-login</th><td class="yes">Named profiles</td><td class="partial">Browser profiles (clunky)</td><td class="yes">Usually yes</td></tr>
+          <tr><th scope="row">Chat → CRM glance</th><td class="yes">Right-click Zoho Deals · copy · open in browser</td><td class="no">No</td><td class="no">Rare (not chat-native)</td></tr>
+          <tr><th scope="row">Fleet secrets (company)</th><td class="yes">Vercel proxy · invites per PC</td><td class="no">No</td><td class="no">Rare</td></tr>
           <tr><th scope="row">Desktop shell (tray, mute, lock)</th><td class="yes">Built in</td><td class="no">Limited</td><td class="yes">Varies</td></tr>
           <tr><th scope="row">Link open choices</th><td class="yes">Hub tab or default browser</td><td class="partial">Browser only</td><td class="partial">Varies</td></tr>
           <tr><th scope="row">Download replace prompt</th><td class="yes">Replace / Keep both / Cancel</td><td class="partial">Browser dialogs</td><td class="partial">Varies</td></tr>
@@ -827,7 +854,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <h2 class="sh" style="margin-bottom:16px">Not built to earn money.<br><span class="grad">Built for every desk.</span></h2>
       <p>Aspera Hub is free — and it always will be. We built it so people on <b>Linux, Windows, and macOS</b> have a secure, easy, lifetime-free workspace for the apps they already trust. No paywall. No freemium. No ads.</p>
       <p class="quote">One Hub. Three platforms. Free forever.</p>
-      <p>Aspera Hub is the warm workspace for WhatsApp, Arattai, Gmail, and Zoho — made for desktops that need speed without a heavy suite.</p>
+      <p>Aspera Hub is the WhatsApp-first work desk for chat, mail, and Zoho CRM — made for desks that need speed, a CRM glance, and no heavy suite.</p>
       <p style="font-size:14px;color:var(--t3)">Built by Aspera Technologies · asperahub.com · <a href="#source" style="color:var(--green-2)">Build your own</a></p>
     </div>
   </div>
@@ -961,7 +988,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <details class="fade"><summary>Which platforms are supported?</summary><div class="ans"><b>Linux, Windows, and macOS.</b> Linux: Debian / Ubuntu / Mint <b>.deb</b> (amd64). Windows: <b>AsperaHubSetup-&lt;version&gt;.exe</b>. macOS: <b>AsperaHub-macOS-&lt;version&gt;.dmg</b> (Apple Silicon — Install Aspera Hub; Open Anyway once on Sequoia). Same Hub features on every OS.</div></details>
       <details class="fade" open><summary>macOS: “damaged” or “could not verify malware”?</summary><div class="ans">Gatekeeper quarantine on the unsigned Mac preview — not a bad download. Open <b>AsperaHub-macOS-0.5.101.dmg</b>, <b>Control-click Install Aspera Hub → Open → Open</b>. If Sequoia only shows <b>Done</b>: Apple menu → <b>System Settings → Privacy &amp; Security</b> → scroll to the blocked message → <b>Open Anyway</b> → confirm, then open <b>Install Aspera Hub</b> again. It copies Hub into Applications and clears quarantine (that copy often takes <b>1–2 minutes</b> with a bouncing Dock icon and no window — wait until Hub opens). Do <b>not</b> move it to the Bin.</div></details>
       <details class="fade"><summary>Which Linux distros work best?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
-      <details class="fade"><summary>How is it different from Rambox or a browser?</summary><div class="ans">You choose which apps stay warm. Browsers may discard background tabs without asking; heavy suites often keep everything loaded. Hub also gives you badges, a notification center, tray, mute that sticks, focus, lock, smart downloads, link open choices, Notes, Chrome extensions, Google web search, Low Memory Mode, and isolated logins — free on Linux, Windows, and macOS. It does not forward chats between WhatsApp and Arattai.</div></details>
+      <details class="fade"><summary>How is it different from Rambox, Franz, or a WhatsApp CRM extension?</summary><div class="ans"><b>Franz / Rambox / Wavebox</b> are multi-app wrappers — great for tabs, not for “right-click in chat → live Zoho deal → paste to the customer.” <b>WhatsApp CRM Chrome extensions</b> are powerful but WhatsApp-and-browser only. Hub is a <b>WhatsApp-first work desk</b>: multi WhatsApp + mail + Zoho, warm/cold RAM, fleet secrets on the server, CRM lookup from the conversation, Open in browser so you Alt-Tab back to chat. Free on Linux, Windows, and macOS. It does not forward chats between WhatsApp and Arattai.</div></details>
       <details class="fade"><summary>What is Low Memory Mode?</summary><div class="ans">An optional setting for low-RAM / thin-client PCs (about 8&nbsp;GB, HP t640, Cutefish, Mint XFCE). It reduces warm apps, turns GPU off, throttles idle tabs, and pauses messengers when Hub is unfocused — so CPU does not sit near full load while you use other apps. Leave it off on faster 16&nbsp;GB machines for snappier switching.</div></details>
       <details class="fade"><summary>Can I open a link in Chrome instead of Hub?</summary><div class="ans">Yes. Right-click any link → <b>Open in default browser</b>, or set link handling in Settings (Hub tab, external browser, ask, or block). <b>Open in Hub tab</b> is always available too.</div></details>
       <details class="fade"><summary>What happens if I download the same file twice?</summary><div class="ans">Hub asks <b>Replace / Keep both / Cancel</b> instead of silently creating <code>(1)</code> / <code>(2)</code> copies. Keep both still uses the safe numbered filename when you want it.</div></details>
@@ -971,7 +998,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <details class="fade"><summary>Does Aspera AI cost money?</summary><div class="ans">Hub never charges. AI is optional and <b>bring-your-own-key</b> (Gemini, Sarvam, Grok, DeepSeek, SambaNova, OpenRouter, or Anthropic). Many providers offer free tiers. Keys stay on your machine. Polish and summarize never auto-send — you insert or paste, then send yourself.</div></details>
       <details class="fade"><summary>What is Aspera Notes?</summary><div class="ans">A floating copy pad (<code>Ctrl+Shift+N</code>) for links and repeated text. Copy from Notes, then paste where you want. Hub never sends from Notes.</div></details>
       <details class="fade"><summary>Can I install Chrome extensions?</summary><div class="ans">Yes. Open the Extensions toolbar icon, paste a <b>Chrome Web Store</b> link, and Install. Extensions run in Hub guest apps (WhatsApp, Arattai, Gmail, Zoho, and the rest of the catalog).</div></details>
-      <details class="fade"><summary>How does Zoho CRM lookup work?</summary><div class="ans">Optional. Enable it in Settings → Integrations, then select a keyword in any app, right-click, and look up matching Deals (stage, amount, account). Office fleets can pull credentials from a Vercel fleet API so secrets are not pasted onto each PC.</div></details>
+      <details class="fade"><summary>How does Zoho CRM lookup work?</summary><div class="ans">Optional. Enable it in Settings → Integrations, then select a keyword in any app, right-click, and look up matching Deals. Copy a customer-ready update, or <b>Open in browser</b> and Alt-Tab back to WhatsApp. Office fleets use a Vercel fleet API so Zoho secrets stay off each PC — the same connector pattern can later cover Books or other CRMs as lookup, not unofficial WhatsApp blast.</div></details>
       <details class="fade"><summary>Can Hub forward a WhatsApp message to Arattai?</summary><div class="ans"><b>No.</b> Cross-app Forward is not available. Copy the text or file yourself, or use Aspera Notes as a paste pad. Hub never sends on your behalf.</div></details>
       <details class="fade"><summary>Do Hub pins work on WhatsApp?</summary><div class="ans"><b>No.</b> Hub pins are for <b>Arattai only</b>. Right-click an Arattai chat → Pin with Aspera Hub (up to 10). WhatsApp stays a human-driven tab — use WhatsApp’s own pins if you need them there.</div></details>
       <details class="fade"><summary>What is WhatsApp Safe Mode?</summary><div class="ans">It is <b>on by default</b> to reduce ban risk. Aspera AI, chat scrape/search, notification patches, and quick-reply send stay off on WhatsApp until you turn Safe Mode off in Settings → Security. Hub pins are not offered on WhatsApp. Arattai and mail apps are unaffected. Multiple WhatsApp tabs are fine when each uses a separate profile and phone number.</div></details>
@@ -998,7 +1025,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="cta fade">
       <h2>Get <span class="grad">Aspera Hub</span></h2>
-      <p>One warm window for WhatsApp, Arattai, Gmail and Zoho — on <b>Linux, Windows, and macOS</b>. Free forever.</p>
+      <p>WhatsApp-first work desk — chat, mail, and Zoho CRM in one warm window on <b>Linux, Windows, and macOS</b>. Free forever.</p>
       <div class="os-downloads">
         <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/asperadock_0.5.101_amd64.deb"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></a>
         <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.101/AsperaHubSetup-0.5.101.exe"><span class="os-name">Windows</span><span class="os-file">Download Setup.exe</span></a>
