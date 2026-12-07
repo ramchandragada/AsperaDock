@@ -12,7 +12,10 @@ import {
   verifyAdminSessionToken,
 } from '../fleet-api/lib/adminAuth.js';
 import {
+  consumeInvite,
+  createInvite,
   enrollDevice,
+  markInviteUsed,
   resetMemoryDeviceStore,
   revokeDevice,
   verifyDeviceToken,
@@ -44,7 +47,10 @@ test('extractBearerToken parses Authorization header', () => {
 });
 
 test('authorizeFleetRequest rejects missing or wrong bearer', async () => {
-  const env = { FLEET_BEARER_TOKEN: 'fleet-secret' };
+  const env = {
+    FLEET_BEARER_TOKEN: 'fleet-secret',
+    FLEET_SHARED_TOKEN_LOOKUP: '1',
+  };
   assert.equal((await authorizeFleetRequest({}, env)).ok, false);
   assert.equal(
     (await authorizeFleetRequest({ authorization: 'Bearer wrong' }, env)).ok,
@@ -58,9 +64,19 @@ test('authorizeFleetRequest rejects missing or wrong bearer', async () => {
   assert.equal(ok.mode, 'shared');
 });
 
+test('shared token cannot lookup unless FLEET_SHARED_TOKEN_LOOKUP=1', async () => {
+  const env = { FLEET_BEARER_TOKEN: 'fleet-secret' };
+  const denied = await authorizeFleetRequest(
+    { authorization: 'Bearer fleet-secret' },
+    env,
+  );
+  assert.equal(denied.ok, false);
+});
+
 test('credential export disabled by default (lookup-proxy)', async () => {
   const env = {
     FLEET_BEARER_TOKEN: 'fleet-secret',
+    FLEET_SHARED_TOKEN_LOOKUP: '1',
     ZOHO_CRM_CLIENT_ID: 'id',
     ZOHO_CRM_CLIENT_SECRET: 'sec',
     ZOHO_CRM_REFRESH_TOKEN: 'ref',
@@ -76,6 +92,7 @@ test('credential export disabled by default (lookup-proxy)', async () => {
 test('credential export works only with FLEET_ALLOW_CREDENTIAL_EXPORT=1', async () => {
   const env = {
     FLEET_BEARER_TOKEN: 'fleet-secret',
+    FLEET_SHARED_TOKEN_LOOKUP: '1',
     FLEET_ALLOW_CREDENTIAL_EXPORT: '1',
     ZOHO_CRM_CLIENT_ID: 'id',
     ZOHO_CRM_CLIENT_SECRET: 'sec',
@@ -168,20 +185,39 @@ test('device enroll + revoke blocks device token', async () => {
   assert.equal((await verifyDeviceToken(enrolled.deviceToken, env)).revoked, true);
 });
 
-test('enrollment requires shared office token, not device token', async () => {
+test('enrollment prefers one-time invite; shared enroll is opt-in', async () => {
   resetMemoryDeviceStore();
   const env = { FLEET_BEARER_TOKEN: 'office-enroll' };
   const enrolled = await enrollDevice({ machineId: 'pc-2' }, env);
-  const denied = await authorizeEnrollmentRequest(
+  const deniedDevice = await authorizeEnrollmentRequest(
     { authorization: `Bearer ${enrolled.deviceToken}` },
     env,
   );
-  assert.equal(denied.ok, false);
-  const allowed = await authorizeEnrollmentRequest(
+  assert.equal(deniedDevice.ok, false);
+  const deniedShared = await authorizeEnrollmentRequest(
     { authorization: 'Bearer office-enroll' },
     env,
   );
-  assert.equal(allowed.ok, true);
+  assert.equal(deniedShared.ok, false);
+  const allowedShared = await authorizeEnrollmentRequest(
+    { authorization: 'Bearer office-enroll' },
+    { ...env, FLEET_ENROLL_WITH_SHARED_TOKEN: '1' },
+  );
+  assert.equal(allowedShared.ok, true);
+  assert.equal(allowedShared.mode, 'shared');
+
+  const invite = await createInvite({ label: 'desk-3', ttlMinutes: 30 }, env);
+  const allowedInvite = await authorizeEnrollmentRequest(
+    { authorization: `Bearer ${invite.inviteCode}` },
+    env,
+  );
+  assert.equal(allowedInvite.ok, true);
+  assert.equal(allowedInvite.mode, 'invite');
+  const consumed = await consumeInvite(invite.inviteCode, env);
+  assert.equal(consumed.ok, true);
+  await markInviteUsed(invite.invite.id, 'dev1', env);
+  const reused = await consumeInvite(invite.inviteCode, env);
+  assert.equal(reused.ok, false);
 });
 
 test('admin session token verifies with secret', () => {

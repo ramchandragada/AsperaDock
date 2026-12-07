@@ -1,6 +1,10 @@
 import { authorizeEnrollmentRequest } from '../../lib/auth.js';
 import { clientIp } from '../../lib/adminAuth.js';
-import { enrollDevice } from '../../lib/deviceStore.js';
+import {
+  consumeInvite,
+  enrollDevice,
+  markInviteUsed,
+} from '../../lib/deviceStore.js';
 
 async function readJsonBody(req) {
   if (req.body && typeof req.body === 'object') return req.body;
@@ -39,6 +43,17 @@ export default async function handler(req, res) {
     return;
   }
 
+  let inviteId = '';
+  if (auth.mode === 'invite') {
+    const consumed = await consumeInvite(auth.inviteCode, process.env);
+    if (!consumed.ok) {
+      res.statusCode = 401;
+      res.end(JSON.stringify({ error: consumed.error }));
+      return;
+    }
+    inviteId = consumed.invite.id;
+  }
+
   const body = await readJsonBody(req);
   try {
     const enrolled = await enrollDevice(
@@ -53,6 +68,9 @@ export default async function handler(req, res) {
       },
       process.env,
     );
+    if (inviteId) {
+      await markInviteUsed(inviteId, enrolled.device?.id, process.env);
+    }
     res.statusCode = 200;
     res.end(
       JSON.stringify({
@@ -60,9 +78,12 @@ export default async function handler(req, res) {
         device: enrolled.device,
         deviceToken: enrolled.deviceToken,
         rotated: enrolled.rotated,
+        enrollMode: auth.mode,
         message: enrolled.rotated
           ? 'Device re-enrolled. Previous device token for this PC is invalid.'
-          : 'Device enrolled. Store deviceToken on this PC; revoke from /admin if lost.',
+          : auth.mode === 'invite'
+            ? 'Invite used once. This PC now has its own device token — the invite cannot be reused.'
+            : 'Device enrolled. Store deviceToken on this PC; revoke from /admin if lost.',
       }),
     );
   } catch (error) {

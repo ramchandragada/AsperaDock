@@ -14689,17 +14689,25 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
     setZohoCrmFleetToken(body.fleetToken);
   }
   let token = getZohoCrmFleetToken();
-  const probed = await testFleetLookupConnection({
-    fleetUrl,
-    fleetToken: token,
-  });
-  if (!probed.ok) {
-    return { ok: false, error: probed.error || 'Fleet connect failed.' };
+  const tokenBeforeEnroll = token;
+  const looksLikeInvite = /^ahf-inv_/i.test(token);
+  // Invite codes cannot call /health — enroll first, then verify with device token.
+  let probed = { ok: true, authMode: '', message: '', deviceId: '' };
+  if (!looksLikeInvite) {
+    probed = await testFleetLookupConnection({
+      fleetUrl,
+      fleetToken: token,
+    });
+    if (!probed.ok && !/invite|enroll/i.test(String(probed.error || ''))) {
+      return { ok: false, error: probed.error || 'Fleet connect failed.' };
+    }
   }
 
   // Prefer per-device token so IT can revoke one PC from /admin.
-  let enrollMessage = probed.message;
-  if (probed.authMode !== 'device') {
+  let enrollMessage = probed.message || '';
+  let scrubSecrets = [];
+  if (looksLikeInvite || probed.authMode !== 'device') {
+    if (tokenBeforeEnroll) scrubSecrets.push(tokenBeforeEnroll);
     const enrolled = await registerFleetDevice({
       fleetUrl,
       fleetToken: token,
@@ -14735,7 +14743,10 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
       }
       enrollMessage = verify.message || enrollMessage;
     } else if (enrolled.error) {
-      // Older fleet deploy without /register — shared token still works.
+      if (looksLikeInvite || !probed.ok) {
+        return { ok: false, error: enrolled.error };
+      }
+      // Older fleet deploy without /register — shared token may still work.
       enrollMessage = `${probed.message || 'Connected.'} (Device enroll skipped: ${enrolled.error})`;
     }
   } else if (probed.deviceId) {
@@ -14745,6 +14756,24 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
   // Drop any previously fetched Zoho secrets so this PC cannot hold CRM master keys.
   clearZohoCrmAuth();
   clearZohoCrmAccessCache();
+  // AnyDesk paste leaves the invite on the remote clipboard — wipe if still present.
+  if (scrubSecrets.length) {
+    try {
+      const clip = String(clipboard.readText() || '');
+      if (scrubSecrets.some((s) => s && clip.includes(s))) {
+        clipboard.clear();
+        try {
+          clipboard.clear('selection');
+        } catch {
+          // X11 primary selection may be unavailable
+        }
+        clipboard.writeText(' ');
+        clipboard.clear();
+      }
+    } catch {
+      // Clipboard scrub is best-effort on locked-down desktops
+    }
+  }
   const syncedAt = new Date().toISOString();
   settings = saveSettings({
     zohoCrmEnabled: true,
@@ -14757,6 +14786,7 @@ dockHandle('dock:zoho-crm-fleet-pull', async (_e, payload) => {
     configured: true,
     fleetLookup: true,
     mode: 'fleet-lookup',
+    clipboardScrubbed: scrubSecrets.length > 0,
     ...zohoCrmAuthStatus(),
     ...zohoCrmFleetStatus(),
     dc: sanitizeZohoCrmDc(settings.zohoCrmDc),

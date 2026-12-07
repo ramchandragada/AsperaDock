@@ -53,19 +53,23 @@ Auth for Hub routes: `Authorization: Bearer <enrollment-or-device-token>`
    - Zoho CRM vars + `ZOHO_CRM_DC=in`
 3. Open `https://<project>.vercel.app/admin` after deploy.
 
-## Hub setup (each office PC)
+## Hub setup (each office PC) — safe for AnyDesk / WhatsApp
 
-1. Settings → Integrations  
-2. Fleet API URL = Vercel URL  
-3. Fleet token = **shared enrollment token** (first connect)  
-4. **Connect company fleet** — Hub registers the PC and replaces the token with a **device token**  
-5. Right-click → Lookup in Zoho CRM  
+**Do not share `FLEET_BEARER_TOKEN` on WhatsApp/email.** Anyone with it could enroll another PC.
+
+1. IT opens `/admin` → **Create invite (60 min)** (optional staff label).  
+2. Share only: Fleet URL + that **one-time invite** (`ahf-inv_…`), or paste it yourself on AnyDesk.  
+3. On the PC: Settings → Integrations → Fleet URL + invite → **Connect company fleet**.  
+4. Invite is burned. Hub stores a **device token** for that PC only.  
+5. Right-click → Lookup in Zoho CRM.
+
+Shared-token enroll/lookup stay **off** unless you set `FLEET_ENROLL_WITH_SHARED_TOKEN=1` / `FLEET_SHARED_TOKEN_LOOKUP=1`.
 
 ## Lost laptop
 
 1. Open `/admin` → find the PC → **Revoke** (immediate).  
 2. That PC can no longer look up Deals. Other PCs keep working.  
-3. Optional: rotate `FLEET_BEARER_TOKEN` so the stolen machine cannot re-enroll.  
+3. Rotate `FLEET_BEARER_TOKEN` if it was ever shared in chat.  
 4. Zoho master keys were never on the laptop.
 
 ## Security

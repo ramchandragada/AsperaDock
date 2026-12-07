@@ -2388,10 +2388,16 @@ async function pullZohoCrmFromFleet() {
       return;
     }
     paintZohoCrmStatus(result);
-    setZohoCrmFeedback(
+    // Clear the invite from the password field after enroll (device token stays encrypted on disk).
+    const tokenInput = document.getElementById('set-zoho-crm-fleet-token');
+    if (tokenInput) tokenInput.value = '';
+    let msg =
       result?.message ||
-        'Connected to company fleet. This PC is enrolled — Zoho secrets stay on Vercel.',
-    );
+      'Connected to company fleet. This PC is enrolled — Zoho secrets stay on Vercel.';
+    if (result?.clipboardScrubbed) {
+      msg += ' Invite cleared from clipboard on this PC.';
+    }
+    setZohoCrmFeedback(msg);
     fillSettingsForm();
   } catch (err) {
     setZohoCrmFeedback(String(err?.message || err), true);
