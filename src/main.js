@@ -10963,7 +10963,13 @@ function attachGuestContextMenu(webContents) {
         alwaysOnMessaging: true,
       })
     );
-    const canSummarize = false; // Summarize opens from the bar wordmark — not right-click.
+    // Clipboard-first Summarize: seed selection into the Aspera AI panel (no guest scrape).
+    // Works on WhatsApp even with Safe Mode on — same flow as the top-bar wordmark.
+    const canSummarize = !!(
+      service &&
+      isAiAllowedAppId(service.appId) &&
+      settings.aiEnabled !== false
+    );
     const canPolish = !!(
       editable &&
       hasSelection &&
@@ -11027,7 +11033,42 @@ function attachGuestContextMenu(webContents) {
       });
     };
     const pushSummarizeItems = () => {
-      // Intentionally empty — Summarize opens from the top-bar wordmark.
+      if (!canSummarize) return;
+      // Open the clipboard AI panel; seed from selection when present.
+      // Native Cut/Copy/Paste below stay unchanged for paste-between-chats.
+      template.push({
+        label: 'Summarize with Aspera AI',
+        click: () => {
+          const theme = String(settings.theme || 'light');
+          const dark =
+            theme === 'dark' ||
+            theme === 'darkest' ||
+            (theme === 'system' && nativeTheme.shouldUseDarkColors);
+          const selected = hasSelection
+            ? String(params.selectionText || '').trim()
+            : '';
+          if (selected) {
+            try {
+              clipboard.writeText(selected);
+            } catch {
+              // ignore
+            }
+          }
+          let pasteText = selected;
+          if (!pasteText) {
+            try {
+              pasteText = clipboard.readText() || '';
+            } catch {
+              pasteText = '';
+            }
+          }
+          openAsperaAiInbox({
+            dark,
+            skill: editable ? 'refine' : 'summarize',
+            pasteText,
+          });
+        },
+      });
     };
     const pushPolishItems = () => {
       if (!canPolish) return;
