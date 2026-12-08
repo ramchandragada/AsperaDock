@@ -416,9 +416,39 @@ function clearStaleUpdateArtifacts(keepVersion = null) {
   }
 }
 
+/**
+ * latest.json sometimes ships before Windows/macOS assets are merged.
+ * Fill missing platform files from the GitHub release asset list for the same tag.
+ */
+async function mergeMissingPlatformFilesFromGithub(manifest) {
+  if (!manifest || !usingDefaultGithubFeed()) return manifest;
+  const files = { ...(manifest.files || {}) };
+  const needWin = !files.win;
+  const needMac = !files.mac;
+  if (!needWin && !needMac) return manifest;
+  try {
+    const data = await fetchLatestGithubRelease();
+    const tag = String(data?.tag_name || '')
+      .replace(/^v/, '')
+      .trim();
+    if (!tag || tag !== String(manifest.version || '').trim()) return manifest;
+    const synthesized = synthesizeManifestFromGithubRelease(data);
+    if (!synthesized?.files) return manifest;
+    if (needWin && synthesized.files.win) files.win = synthesized.files.win;
+    if (needMac && synthesized.files.mac) files.mac = synthesized.files.mac;
+    return { ...manifest, files };
+  } catch {
+    return manifest;
+  }
+}
+
 async function applyPendingFromManifest(manifest) {
-  const enriched = await enrichNotesFromGithub(manifest);
-  const file = pickFileForPackaging(enriched);
+  let enriched = await enrichNotesFromGithub(manifest);
+  let file = pickFileForPackaging(enriched);
+  if (!file) {
+    enriched = await mergeMissingPlatformFilesFromGithub(enriched);
+    file = pickFileForPackaging(enriched);
+  }
   pendingUpdate = {
     version: enriched.version,
     notes: extractWhatsNewNotes(enriched.notes || '') || String(enriched.notes || ''),
@@ -895,6 +925,8 @@ export async function downloadUpdate(opts = {}) {
   const quiet = !!opts.quiet;
   const hopCount = Math.max(0, Number(opts.hopCount) || 0);
   if (!pendingUpdate?.file?.url) {
+    if (!quiet) await promptMissingPlatformArtifact();
+    else snoozeUpdate(pendingUpdate?.version);
     return { ok: false, error: 'No update file available for this install type' };
   }
   if (busy) return { ok: false, error: 'Update already in progress' };
@@ -908,6 +940,8 @@ export async function downloadUpdate(opts = {}) {
     }
   }
   if (!pendingUpdate?.file?.url) {
+    if (!quiet) await promptMissingPlatformArtifact();
+    else snoozeUpdate(pendingUpdate?.version);
     return { ok: false, error: 'No update file available for this install type' };
   }
 
@@ -1576,8 +1610,62 @@ function spawnSystemdRun(argv) {
   }
 }
 
+function platformInstallLabel() {
+  const kind = detectPackaging();
+  if (kind === 'win' || process.platform === 'win32') return 'Windows';
+  if (kind === 'mac' || process.platform === 'darwin') return 'macOS';
+  if (kind === 'deb') return 'Linux (.deb)';
+  if (kind === 'rpm') return 'Linux (.rpm)';
+  if (kind === 'appimage') return 'AppImage';
+  return 'this platform';
+}
+
+async function openLatestReleasePage() {
+  try {
+    await shell.openExternal(
+      `https://github.com/${GITHUB_SLUG}/releases/latest`,
+    );
+  } catch (error) {
+    reportError('update-open-release', {
+      message: String(error?.message || error),
+    });
+  }
+}
+
+/**
+ * latest.json can advertise a new version before the Windows/macOS installer is
+ * attached. Offering "Download" then does nothing useful and re-prompts forever.
+ */
+async function promptMissingPlatformArtifact() {
+  if (!pendingUpdate) return;
+  const label = platformInstallLabel();
+  try {
+    const r = await showUpdateBox({
+      type: 'warning',
+      title: 'Update available',
+      message: `Aspera Hub ${pendingUpdate.version} is available`,
+      detail:
+        `A ${label} installer is not on this release yet (Linux .deb may already be live).\n\n` +
+        `Open the downloads page for a manual install, or choose Later — Hub will stop asking until a newer release ships.`,
+      buttons: ['Open downloads', 'Later'],
+      defaultId: 0,
+      cancelId: 1,
+    });
+    if (r.response === 0) await openLatestReleasePage();
+  } catch (error) {
+    reportError('update-prompt', { message: String(error?.message || error) });
+  } finally {
+    // Always snooze so we do not nag every startup / interval with a dead Download.
+    snoozeUpdate(pendingUpdate?.version);
+  }
+}
+
 async function promptAvailable() {
   if (!pendingUpdate) return;
+  if (!pendingUpdate.file) {
+    await promptMissingPlatformArtifact();
+    return;
+  }
   try {
     const r = await showUpdateBox({
       type: 'info',
