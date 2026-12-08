@@ -43,10 +43,11 @@ test('mapDealRecord extracts stage and builds web URL', () => {
       Closing_Date: '2026-09-01',
       Account_Name: { name: 'Acme' },
       Owner: { name: 'Priya' },
-      Probability: 40,
       Created_Time: '2025-11-02T10:15:30+05:30',
       State: 'Maharashtra',
-      Premise: 'Premise Compliance Code 42',
+      Premises: 'TS-3-CHANDRALOK',
+      Sub_Staff: 'Anita',
+      Process_Manager_Assigned: 'Ravi',
     },
     { crmHost: 'https://crm.zoho.in' },
   );
@@ -54,23 +55,34 @@ test('mapDealRecord extracts stage and builds web URL', () => {
   assert.equal(deal.stage, 'Negotiation/Review');
   assert.equal(deal.accountName, 'Acme');
   assert.equal(deal.ownerName, 'Priya');
+  assert.equal(deal.operationOwner, 'Priya');
   assert.equal(deal.amount, 50000);
   assert.equal(deal.state, 'Maharashtra');
-  assert.equal(deal.premise, 'Premise Compliance Code 42');
+  assert.equal(deal.premise, 'TS-3-CHANDRALOK');
+  assert.equal(deal.subStaff, 'Anita');
+  assert.equal(deal.processManagerAssigned, 'Ravi');
   assert.ok(deal.createdTime);
   assert.match(deal.webUrl, /module=Deals/);
   assert.match(deal.webUrl, /id=123/);
 });
 
-test('mapDealRecord finds premise-like custom API names', () => {
+test('mapDealRecord prefers Operation Owner and Premises custom fields', () => {
   const deal = mapDealRecord({
     id: '9',
     Deal_Name: 'WHIXIQO',
     Stage: 'APOB Pending',
+    Owner: { name: 'CRM Owner' },
+    Operation_Owner: { name: 'Ops Lead' },
+    Premises: 'Chandralok',
     Premise_Compliance: 'Premise Compliance Code',
     Billing_State: 'Karnataka',
+    Sub_Staff: { name: 'Desk A' },
+    Process_Manager_Assigned: { name: 'PM One' },
   });
-  assert.equal(deal.premise, 'Premise Compliance Code');
+  assert.equal(deal.premise, 'Chandralok');
+  assert.equal(deal.operationOwner, 'Ops Lead');
+  assert.equal(deal.subStaff, 'Desk A');
+  assert.equal(deal.processManagerAssigned, 'PM One');
   assert.equal(deal.state, 'Karnataka');
   assert.equal(deal.stage, 'APOB Pending');
 });
@@ -102,7 +114,12 @@ test('CRM lookup popup renders deal stage UI hooks', () => {
   assert.match(html, /Preparing…/);
   assert.match(html, /Created:/);
   assert.match(html, /State:/);
-  assert.match(html, /Premise:/);
+  assert.match(html, /Premises:/);
+  assert.match(html, /Operation Owner:/);
+  assert.match(html, /Sub Staff:/);
+  assert.match(html, /Process Manager Assigned:/);
+  assert.doesNotMatch(html, /Probability:/);
+  assert.doesNotMatch(html, />Owner:</);
 });
 
 test('WhatsApp deal message includes name stage state', () => {
@@ -118,7 +135,7 @@ test('WhatsApp deal message includes name stage state', () => {
   assert.match(msg, /\*Account:\* ASPERA TECHNOLOGIES PRIVATE LIMITED/);
   assert.match(msg, /\*Stage:\* Renewal Done/);
   assert.match(msg, /\*State:\* TELANGANA/);
-  assert.match(msg, /\*Premise:\* TS-3-CHANDRALOK/);
+  assert.match(msg, /\*Premises:\* TS-3-CHANDRALOK/);
 });
 
 test('WhatsApp deal message skips junk premise and internal CRM fields', () => {
@@ -131,16 +148,21 @@ test('WhatsApp deal message skips junk premise and internal CRM fields', () => {
     amount: 1000,
     probability: 0,
     ownerName: 'Kaivalya Khedgikar',
+    operationOwner: 'Ops Lead',
+    subStaff: 'Desk A',
+    processManagerAssigned: 'PM One',
     createdTime: 'Dec 07, 2026, 07:56 AM',
   });
   assert.match(msg, /\*Nuts Industries\*/);
   assert.match(msg, /\*Account:\*/);
   assert.match(msg, /\*Stage:\* ARN - PENDING/);
   assert.match(msg, /\*State:\* KARNATAKA/);
-  assert.doesNotMatch(msg, /Premise/i);
+  assert.doesNotMatch(msg, /Premises/i);
   assert.doesNotMatch(msg, /Amount/i);
   assert.doesNotMatch(msg, /Probability/i);
   assert.doesNotMatch(msg, /Owner/i);
+  assert.doesNotMatch(msg, /Sub Staff/i);
+  assert.doesNotMatch(msg, /Process Manager/i);
   assert.doesNotMatch(msg, /Created/i);
   assert.doesNotMatch(msg, /1000/);
   assert.doesNotMatch(msg, /Kaivalya/);
@@ -156,6 +178,9 @@ test('dealFactsForPrompt is customer-facing only', () => {
     amount: 1000,
     probability: 0,
     ownerName: 'Kaivalya',
+    operationOwner: 'Ops Lead',
+    subStaff: 'Desk A',
+    processManagerAssigned: 'PM One',
     createdTime: 'Dec 07, 2026',
     closingDate: '2026-12-31',
   });
@@ -163,10 +188,12 @@ test('dealFactsForPrompt is customer-facing only', () => {
   assert.match(facts, /Account:/);
   assert.match(facts, /Stage: ARN - PENDING/);
   assert.match(facts, /State: KARNATAKA/);
-  assert.doesNotMatch(facts, /Premise/);
+  assert.doesNotMatch(facts, /Premises/);
   assert.doesNotMatch(facts, /Amount/);
   assert.doesNotMatch(facts, /Probability/);
   assert.doesNotMatch(facts, /Owner/);
+  assert.doesNotMatch(facts, /Sub Staff/);
+  assert.doesNotMatch(facts, /Process Manager/);
   assert.doesNotMatch(facts, /Created/);
   assert.doesNotMatch(facts, /Closing/);
 });

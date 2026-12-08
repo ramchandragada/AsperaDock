@@ -4,7 +4,7 @@
  */
 
 /**
- * Customer-facing paste: name, account, stage, state, and a real Premise only.
+ * Customer-facing paste: name, account, stage, state, and a real Premises only.
  * Never Amount / Probability / Owner / Created (internal CRM noise).
  */
 export function formatDealWhatsAppMessage(deal = {}) {
@@ -44,7 +44,7 @@ export function formatDealWhatsAppMessage(deal = {}) {
     row('Account', account),
     row('Stage', deal.stage),
     row('State', deal.state),
-    row('Premise', meaningfulPremise(deal.premise)),
+    row('Premises', meaningfulPremise(deal.premise)),
   ].filter((p, i, arr) => !(p === '' && arr[i - 1] === ''));
 
   while (parts.length && parts[parts.length - 1] === '') parts.pop();
@@ -114,7 +114,7 @@ export function dealFactsForPrompt(deal = {}) {
   add('Account', deal.accountName);
   add('Stage', deal.stage);
   add('State', deal.state);
-  add('Premise', meaningfulPremise(deal.premise));
+  add('Premises', meaningfulPremise(deal.premise));
   return lines.join('\n');
 }
 
@@ -153,9 +153,9 @@ export function buildDealWhatsAppPrepPrompt(deal = {}) {
     'Rewrite the deal facts into a warm, clear, human WhatsApp message.',
     'Rules:',
     '- Use ONLY the facts provided. Do not invent stages, states, codes, or names.',
-    '- Include only: deal name, account (if given), stage, state, and premise when it is a real code/name.',
-    '- NEVER mention Amount, Probability, Owner, Created date, Closing date, or boolean premise (true/false).',
-    '- Skip Premise entirely when it is missing or useless (false/true/yes/no/n/a).',
+    '- Include only: deal name, account (if given), stage, state, and Premises when it is a real site/code (e.g. Chandralok).',
+    '- NEVER mention Amount, Probability, Owner, Operation Owner, Sub Staff, Process Manager, Created date, Closing date, or boolean premises (true/false).',
+    '- Skip Premises entirely when it is missing or useless (false/true/yes/no/n/a).',
     '- Lead with *Work Update* as the title (exact casing). Do not say "Deal update".',
     '- Sound like a helpful colleague — not a CRM export or corporate robot.',
     '- WhatsApp formatting: short lines, *bold* sparingly for names/labels. No markdown fences.',

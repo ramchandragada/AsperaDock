@@ -176,10 +176,23 @@ export function buildCrmLookupHtml(dark = false) {
         if (deal.createdTime) fields.push('<div>Created: <b>' + esc(deal.createdTime) + '</b></div>');
         if (deal.closingDate) fields.push('<div>Close: <b>' + esc(deal.closingDate) + '</b></div>');
         if (deal.amount != null) fields.push('<div>Amount: <b>' + esc(money(deal.amount)) + '</b></div>');
-        if (deal.probability != null) fields.push('<div>Probability: <b>' + esc(deal.probability) + '%</b></div>');
         if (deal.state) fields.push('<div>State: <b>' + esc(deal.state) + '</b></div>');
-        if (deal.ownerName) fields.push('<div>Owner: <b>' + esc(deal.ownerName) + '</b></div>');
-        if (deal.premise) fields.push('<div class="span-2">Premise: <b>' + esc(deal.premise) + '</b></div>');
+        if (deal.operationOwner || deal.ownerName) {
+          fields.push(
+            '<div>Operation Owner: <b>' +
+              esc(deal.operationOwner || deal.ownerName) +
+              '</b></div>',
+          );
+        }
+        if (deal.subStaff) fields.push('<div>Sub Staff: <b>' + esc(deal.subStaff) + '</b></div>');
+        if (deal.processManagerAssigned) {
+          fields.push(
+            '<div class="span-2">Process Manager Assigned: <b>' +
+              esc(deal.processManagerAssigned) +
+              '</b></div>',
+          );
+        }
+        if (deal.premise) fields.push('<div class="span-2">Premises: <b>' + esc(deal.premise) + '</b></div>');
         if (deal.accountName) fields.push('<div class="span-2">Account: <b>' + esc(deal.accountName) + '</b></div>');
         const stage = deal.stage || 'No stage';
         return '<article class="deal">' +
