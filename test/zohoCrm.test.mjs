@@ -119,6 +119,8 @@ test('CRM lookup popup renders deal stage UI hooks', () => {
   assert.match(html, /Sub Staff:/);
   assert.match(html, /Process Manager Assigned:/);
   assert.doesNotMatch(html, /Probability:/);
+  assert.doesNotMatch(html, /Amount:/);
+  assert.match(html, /boolean junk/);
   assert.doesNotMatch(html, />Owner:</);
 });
 
