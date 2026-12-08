@@ -42,6 +42,13 @@ const REQUIRED = [
   'Local only',
   'Hub pins (Arattai only)',
   'Arattai only',
+  // Documented feature guide (visitor-facing)
+  'Features —',
+  'Summarize with Aspera AI',
+  'Operation Owner',
+  'Sub Staff',
+  'Process Manager Assigned',
+  'Premises',
 ];
 
 test('asperahub.com lists current Hub features', () => {

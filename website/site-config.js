@@ -5,7 +5,7 @@
  */
 (function (global) {
   // Last verified GitHub Release assets. site.js upgrades from /releases/latest when newer.
-  var VERSION = "0.5.111";
+  var VERSION = "0.5.116";
   var REPO = "ramchandragada/AsperaDock";
   var BASE = "https://github.com/" + REPO + "/releases/download/v" + VERSION + "/";
 

@@ -253,7 +253,22 @@ img{max-width:100%}
 .feat h3{font-size:17px;margin-bottom:6px;color:var(--t1)}
 .feat p{font-size:14px;color:var(--t2);line-height:1.65}
 .feat b{color:var(--t1);font-weight:600}
-.feat code,.msg-card code,.key-row span code,.faq .ans code{font-family:var(--fm);background:#eef0ff;color:#4338ca;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:600}
+.feat code,.msg-card code,.key-row span code,.faq .ans code,.feat-guide code{font-family:var(--fm);background:#eef0ff;color:#4338ca;padding:1px 6px;border-radius:4px;font-size:12px;font-weight:600}
+/* Feature guide (documentation-style, less card chaos) */
+.feat-guide{display:flex;flex-direction:column;gap:28px;max-width:920px;margin:0 auto}
+.feat-group{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 26px;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.feat-group > h3{font-size:20px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.feat-group > h3 .fi{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.2);flex-shrink:0}
+.feat-group > h3 .fi svg{width:18px;height:18px;color:var(--green-2)}
+.feat-group > .lead{font-size:14.5px;color:var(--t2);line-height:1.65;margin:0 0 18px}
+.feat-dl{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:12px 20px;margin:0}
+@media(max-width:640px){.feat-dl{grid-template-columns:1fr;gap:4px 0}.feat-dl dt{margin-top:10px}.feat-dl dt:first-child{margin-top:0}}
+.feat-dl dt{font-family:var(--fd);font-size:14px;font-weight:700;color:var(--t1);letter-spacing:-.01em}
+.feat-dl dd{margin:0;font-size:14px;color:var(--t2);line-height:1.65}
+.feat-dl dd b{color:var(--t1);font-weight:600}
+.feat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.feat-pills span{font-size:12px;font-weight:600;color:var(--green-2);background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2);border-radius:999px;padding:5px 11px}
+.feat-note{margin-top:14px;font-size:13px;color:var(--t3);line-height:1.55}
 
 /* apps chips */
 .apps{display:flex;flex-wrap:wrap;gap:11px;justify-content:center}
@@ -654,15 +669,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <span style="font-family:var(--fd);font-size:18px;font-weight:700" class="grad">Aspera Hub</span>
     </a>
     <div class="nav-links">
-      <a href="#crm-desk">CRM desk</a>
-      <a href="#idea">The idea</a>
-      <a href="#recent">What’s new</a>
-      <a href="#features">Shell</a>
-      <a href="#messaging">Notes · AI</a>
-      <a href="#tools">Tools</a>
+      <a href="#features">Features</a>
       <a href="#apps">Apps</a>
+      <a href="#idea">Memory</a>
+      <a href="#install">Download</a>
       <a href="#source">Source</a>
-      <a href="#install">Install</a>
       <a href="#faq">FAQ</a>
     </div>
     <div class="nav-btns">
@@ -671,21 +682,16 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <button class="hb" id="hb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob" onclick="toggleM()"><span></span><span></span><span></span></button>
   </div>
   <div class="mob" id="mob">
-    <a href="#crm-desk" onclick="closeM()">CRM-aware desk</a>
-    <a href="#idea" onclick="closeM()">The idea</a>
-    <a href="#recent" onclick="closeM()">What’s new</a>
+    <a href="#features" onclick="closeM()">Features</a>
+    <a href="#crm-desk" onclick="closeM()">CRM glance</a>
     <a href="#who" onclick="closeM()">Who it’s for</a>
-    <a href="#features" onclick="closeM()">Shell</a>
-    <a href="#messaging" onclick="closeM()">Notes · AI · Pins</a>
-    <a href="#tools" onclick="closeM()">Everyday tools</a>
+    <a href="#idea" onclick="closeM()">Warm · cold memory</a>
     <a href="#apps" onclick="closeM()">Apps</a>
-    <a href="#security" onclick="closeM()">Security</a>
     <a href="#shortcuts" onclick="closeM()">Shortcuts</a>
-    <a href="#compare" onclick="closeM()">Compare</a>
     <a href="#source" onclick="closeM()">Build your own</a>
-    <a href="#install" onclick="closeM()">Install</a>
+    <a href="#install" onclick="closeM()">Download</a>
     <a href="#faq" onclick="closeM()">FAQ</a>
-    <a href="#install" onclick="closeM()" style="color:var(--green-2);font-weight:700">Download for Linux · Windows · macOS</a>
+    <a href="#install" onclick="closeM()" style="color:var(--green-2);font-weight:700">Linux · Windows · macOS</a>
   </div>
 </nav>
 </header>
@@ -795,42 +801,169 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <span class="jump-lab">Explore</span>
     <div class="toc fade">
-      <a href="#crm-desk">CRM-aware desk</a>
+      <a href="#features">All features</a>
+      <a href="#crm-desk">CRM glance</a>
       <a href="#who">Who it’s for</a>
-      <a href="#idea">Warm · cold · lean</a>
-      <a href="#recent">What’s new</a>
-      <a href="#features">Desktop shell</a>
-      <a href="#messaging">Notes · AI</a>
-      <a href="#tools">Everyday tools</a>
-      <a href="#apps">App catalog</a>
-      <a href="#security">Security</a>
+      <a href="#idea">Memory</a>
+      <a href="#apps">Apps</a>
       <a href="#shortcuts">Shortcuts</a>
-      <a href="#compare">Compare</a>
-      <a href="#source">Build your own</a>
-      <a href="#install">Install</a>
+      <a href="#install">Download</a>
       <a href="#faq">FAQ</a>
     </div>
   </div>
 </nav>
 
+<!-- FEATURES GUIDE -->
+<section class="sec" id="features">
+  <div class="container">
+    <div class="sec-head fade">
+      <h2 class="sh">Features — <span class="grad">what Hub actually does</span></h2>
+      <p class="sh-sub">One clear guide for visitors. Only capabilities that ship today. Hub <b>never auto-sends</b>. Cross-app Forward is not available. Hub pins are <b>Arattai only</b>.</p>
+    </div>
+    <div class="feat-guide">
+
+      <article class="feat-group fade">
+        <h3><span class="fi" aria-hidden="true"><svg><use href="#g-users"/></svg></span> Zoho CRM lookup</h3>
+        <p class="lead">Chat-native CRM glance from any dock app. Select a company or keyword → right-click → live Deals. Secrets can stay on the company fleet proxy so each PC never holds Zoho Client Secret.</p>
+        <dl class="feat-dl">
+          <dt>How to open</dt>
+          <dd>Select text → <b>Lookup in Zoho CRM</b>. Works across Zoho DCs: <code>in</code> <code>com</code> <code>eu</code> <code>com.au</code> <code>jp</code> <code>ca</code>.</dd>
+          <dt>Deal glance fields</dt>
+          <dd>Stage badge, Created, State, <b>Operation Owner</b>, <b>Sub Staff</b>, <b>Process Manager Assigned</b>, <b>Premises</b> (allocation site such as Chandralok / MG Road when Zoho returns it), Account. Amount and Probability are not shown on the card.</dd>
+          <dt>Copy message</dt>
+          <dd>Customer-ready WhatsApp paste: deal name, account, stage, state, Premises when it is a real site — never internal staff fields.</dd>
+          <dt>Open in browser</dt>
+          <dd>Opens the deal in your system browser so you Alt-Tab back to chat.</dd>
+          <dt>Company fleet</dt>
+          <dd>Vercel fleet API · one-time invites per PC · revoke from admin. Optional for individuals who connect Zoho locally.</dd>
+        </dl>
+      </article>
+
+      <article class="feat-group fade">
+        <h3><span class="fi" aria-hidden="true"><svg><use href="#g-spark"/></svg></span> Aspera AI — Polish &amp; summarize (BYOK)</h3>
+        <p class="lead">Optional bring-your-own-key AI. Aspera hosts no model. Keys stay on your machine. Hub <b>never auto-sends</b> — you insert or paste, then send yourself.</p>
+        <dl class="feat-dl">
+          <dt>Summarize with Aspera AI</dt>
+          <dd>Right-click selected text (or open the Aspera logo) → clipboard AI panel. Works on <b>WhatsApp, Arattai, Gmail, and Zoho Mail</b>. Clipboard-first — no chat scrape — so WhatsApp Safe Mode can stay on.</dd>
+          <dt>Polish</dt>
+          <dd>In the compose box, select draft text → <b>Polish with Aspera AI</b> (grammar, shorter, more polite, more formal) → <b>Use in chat</b>.</dd>
+          <dt>Suggest reply</dt>
+          <dd>Draft replies in English plus up to 2 Indian languages you choose in Settings.</dd>
+          <dt>Catch me up</dt>
+          <dd>One-language catch-up: EN / Hindi / Marathi / Bengali / Telugu / Tamil / Gujarati / Kannada / Odia / Malayalam.</dd>
+          <dt>PDF / image</dt>
+          <dd><b>Paste a screenshot</b> or <b>upload</b> a PDF/image into Aspera AI → Summarize. Hub also has a built-in <b>PDF preview</b>.</dd>
+          <dt>Failover</dt>
+          <dd>Providers run in order so Polish keeps working if one key is down: Gemini → Sarvam → Grok → DeepSeek → SambaNova → OpenRouter → Anthropic.</dd>
+        </dl>
+        <div class="feat-pills" aria-label="AI providers"><span>Gemini</span><span>Sarvam</span><span>Grok</span><span>DeepSeek</span><span>SambaNova</span><span>OpenRouter</span><span>Anthropic</span></div>
+      </article>
+
+      <article class="feat-group fade">
+        <h3><span class="fi" aria-hidden="true"><svg><use href="#g-note"/></svg></span> Aspera Notes &amp; Hub pins (Arattai only)</h3>
+        <p class="lead">Local productivity — Hub never sends from Notes. Hub does <b>not</b> forward messages between WhatsApp and Arattai.</p>
+        <dl class="feat-dl">
+          <dt>Aspera Notes</dt>
+          <dd>Floating copy pad (<code>Ctrl+Shift+N</code>). Store links and repeated text, search, copy title or body. Stays on your machine — no Hub cloud account.</dd>
+          <dt>Hub pins (Arattai only)</dt>
+          <dd>Right-click an Arattai chat → <b>Pin with Aspera Hub</b> (up to 10). Open from the Hub rail. <b>WhatsApp Hub pins are not offered</b> — use WhatsApp’s own pins there.</dd>
+        </dl>
+      </article>
+
+      <article class="feat-group fade">
+        <h3><span class="fi" aria-hidden="true"><svg><use href="#g-grid"/></svg></span> Desktop shell</h3>
+        <p class="lead">A real desk around the web apps you already use — not five forever-open browsers.</p>
+        <dl class="feat-dl">
+          <dt>Separate logins</dt>
+          <dd>Named profiles keep sessions isolated — several WhatsApp or Gmail accounts never share cookies. Zoho Mail is isolated the same way.</dd>
+          <dt>Notification center</dt>
+          <dd>Per-app unread counts (with real app names), global bell, mark all read / clear / jump back. Inline quick reply on Arattai; off on WhatsApp while Safe Mode is on.</dd>
+          <dt>Focus &amp; mute</dt>
+          <dd>Silence notifications or clear badges. Mute stays honored even on WhatsApp with Safe Mode on.</dd>
+          <dt>Jump anywhere</dt>
+          <dd><code>Ctrl+1…9</code> apps · <code>Ctrl+/</code> quick search · <code>Ctrl+F</code> find in page · <code>Ctrl+E</code> <b>Google web search</b>.</dd>
+          <dt>Password lock</dt>
+          <dd>Lock the workspace (<code>Ctrl+Shift+L</code>); auto-lock when your <b>screen locks or your PC sleeps</b>.</dd>
+          <dt>Smart downloads</dt>
+          <dd>Downloads folder + Replace / Keep both / Cancel + Chrome-style download shelf.</dd>
+          <dt>Link choices</dt>
+          <dd>Right-click → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Per-app remember / ask / block in Settings.</dd>
+          <dt>Chrome extensions</dt>
+          <dd>Install from the <b>Chrome Web Store</b> into Hub apps via the toolbar puzzle icon.</dd>
+          <dt>Themes &amp; tray</dt>
+          <dd>Light / dark / mint density, always-on-top, autostart, close → quit or tray — tuned for Mint / Cinnamon fleets.</dd>
+          <dt>Safe auto-update</dt>
+          <dd>GitHub Releases, <b>SHA-256</b> verified, download % · MB, resume, jump to absolute latest.</dd>
+          <dt>Aspera Connect</dt>
+          <dd>Optional companion: click-to-call from the desk when Connect is installed.</dd>
+        </dl>
+      </article>
+
+      <article class="feat-group fade">
+        <h3><span class="fi" aria-hidden="true"><svg><use href="#g-flame"/></svg></span> Warm · cold · Low Memory Mode</h3>
+        <p class="lead">You decide what stays hot. Thin clients stay usable.</p>
+        <dl class="feat-dl">
+          <dt>Warm apps</dt>
+          <dd>Mark apps to <b>Keep warm</b> — <b>5 by default, up to 7</b> stay fully loaded for instant switching.</dd>
+          <dt>Cold / hibernate</dt>
+          <dd>Other apps load on click and can hibernate after ~45 minutes idle.</dd>
+          <dt>Low Memory Mode</dt>
+          <dd>Optional lean mode for ~8&nbsp;GB desks — cuts warm apps, throttles idle CPU, optional per-app memory monitor.</dd>
+        </dl>
+        <p class="feat-note">Full warm/cold story and the interactive chart: <a href="#idea" style="color:var(--green-2);font-weight:600">Memory</a>.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <!-- CRM-AWARE DESK (positioning) -->
-<section class="sec" id="crm-desk">
+<section class="sec sec-alt" id="crm-desk">
   <div class="container">
     <div class="sec-head fade">
       <h2 class="sh">Chat is the front door. <span class="grad">CRM is one glance away.</span></h2>
-      <p class="sh-sub">Not another all-in-one messenger. Not a WhatsApp-only Chrome plugin. Aspera Hub is a <b>CRM-aware work desk</b> — the conversation stays open while Zoho (and later other systems) answers in one click.</p>
-    </div>
-    <div class="who fade">
-      <div class="who-card"><div class="num">Market gap</div><h3>Wrappers vs CRM plugins vs Hub</h3><p><b>Franz / Rambox / Wavebox</b> put many apps in one window — multi WhatsApp yes, but no right-click → live deal stage → customer WhatsApp paste. <b>WAPlus / Ulgebra-style</b> extensions put CRM inside WhatsApp Web only — not Arattai + multi Gmail + Zoho Mail + a controlled Linux fleet. <b>WhatsApp+Tally API tools</b> automate outbound invoices — a different job from “seller already chatting → glance CRM → keep working.”</p></div>
-      <div class="who-card"><div class="num">The wedge</div><h3>WhatsApp-first, CRM-native glance</h3><p>Project the <b>workflow</b>, not seventy-five app icons: select a company in chat → lookup → stage / state → <b>Copy message</b> → <b>Open in browser</b> → Alt-Tab back to WhatsApp. Ten seconds. That’s the product strangers feel on day one. Architecture (multi-app + fleet connectors) is why it can grow.</p></div>
-      <div class="who-card"><div class="num">Why Hub</div><h3>Identities, fleet, trust</h3><p><b>Multi-identity:</b> several WhatsApps, mails, Zoho tabs, named profiles — how offices actually work. <b>Fleet:</b> Zoho keys stay on Vercel; one-time invites per PC. <b>Linux Mint fleets</b> are a weak spot for Franz-class tools and a strong home for Hub. <b>Safe defaults:</b> no auto-send, WhatsApp Safe Mode, human paste — the trust story for bosses.</p></div>
+      <p class="sh-sub">Not another all-in-one messenger. Not a WhatsApp-only Chrome plugin. Aspera Hub is a <b>CRM-aware work desk</b> — the conversation stays open while Zoho answers in one click.</p>
     </div>
     <div class="flow fade">
-      <div class="flow-step"><div class="n">1</div><h3>Today</h3><p>Zoho CRM lookup — read stage, paste a customer-ready update, open the deal in the system browser. Secrets never need to sit on every PC.</p></div>
-      <div class="flow-step"><div class="n">2</div><h3>Same shape next</h3><p>Zoho Books outstanding, HubSpot deals, Tally/Busy <b>lookup</b> — same connector pattern. Hub stays the desk; browser/CRM stays the system of record.</p></div>
-      <div class="flow-step"><div class="n">3</div><h3>Built for sales desks first</h3><p>Zoho + multi-WhatsApp teams → Books / WorkDrive → other CRMs via fleet connectors. Multi-app convenience is the foundation; chat → CRM glance is the wedge.</p></div>
+      <div class="flow-step"><div class="n">1</div><h3>Select in chat</h3><p>Highlight a company or deal keyword while you are already talking to the customer.</p></div>
+      <div class="flow-step"><div class="n">2</div><h3>Glance the deal</h3><p>Right-click → Zoho CRM lookup → stage, Premises, Operation Owner, Sub Staff, Process Manager Assigned.</p></div>
+      <div class="flow-step"><div class="n">3</div><h3>Copy or open</h3><p><b>Copy message</b> for WhatsApp, or <b>Open in browser</b> and Alt-Tab back to the chat.</p></div>
     </div>
-    <p class="sh-sub fade" style="margin:28px auto 0;text-align:center;max-width:720px">Category name we own: <b style="color:var(--t1)">WhatsApp-first work desk</b> / <b style="color:var(--t1)">CRM-aware Hub</b> — not “unified inbox,” not “WhatsApp CRM.”</p>
+    <p class="sh-sub fade" style="margin:28px auto 0;text-align:center;max-width:720px">Category we own: <b style="color:var(--t1)">WhatsApp-first work desk</b> — not “unified inbox,” not “WhatsApp CRM.” Full field list lives under <a href="#features" style="color:var(--green-2);font-weight:600">Features</a>.</p>
+  </div>
+</section>
+
+<!-- WHO — dual audience -->
+<section class="sec" id="who">
+  <div class="container">
+    <div class="sec-head fade">
+      <h2 class="sh">Who it’s for</h2>
+      <p class="sh-sub">One Hub for <b>sales desks and fleets</b> — and for <b>individuals</b> who just want chat + mail in a quiet window that respects RAM.</p>
+    </div>
+    <div class="audience">
+      <article class="aud-card fade">
+        <div class="aud-kicker">For teams &amp; enterprise</div>
+        <h3>Chat → CRM glance, company fleet</h3>
+        <ul>
+          <li><b>Chat-native Zoho CRM glance</b> — stage, copy customer-ready message, open deal in browser</li>
+          <li><b>Company fleet</b> — Vercel proxy, per-PC device tokens, revoke / invite admin</li>
+          <li><b>Aspera Connect</b> companion — click-to-call when installed</li>
+          <li><b>Thin-client fleets</b> — Low Memory Mode for 8&nbsp;GB desks (Mint Cinnamon / XFCE)</li>
+          <li><b>Security defaults</b> — WhatsApp Safe Mode on, no auto-send, password lock</li>
+        </ul>
+      </article>
+      <article class="aud-card fade">
+        <div class="aud-kicker">For individuals</div>
+        <h3>Personal + work, one quiet window</h3>
+        <ul>
+          <li>Run <b>personal and work WhatsApp</b> side by side with named profiles</li>
+          <li>All your <b>chat and mail</b> in one Hub — not five forever-open browsers</li>
+          <li><b>Warm / cold RAM</b> so it never hogs your laptop</li>
+          <li><b>Password lock</b> for the whole workspace</li>
+          <li><b>Free forever</b> — MIT, no Hub cloud account required</li>
+        </ul>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -888,154 +1021,6 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   </div>
 </section>
 
-<!-- RECENT -->
-<section class="sec" id="recent">
-  <div class="container">
-    <div class="sec-head fade">
-      <h2 class="sh">What’s new in recent builds</h2>
-      <p class="sh-sub">Shipped for office fleets — downloads, links, mute, thin-client CPU, and updates that jump straight to latest.</p>
-    </div>
-    <div class="recent">
-      <div class="rcard fade"><div class="rk"><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/zoho-crm.png" alt="" width="22" height="22" loading="lazy" decoding="async"></span> CRM glance</div><p>Right-click a company in chat → live Zoho stage → <b>Copy message</b> → <b>Open in browser</b> → Alt-Tab back.</p></div>
-      <div class="rcard fade"><div class="rk"><span class="ri" aria-hidden="true"><svg><use href="#g-shield"/></svg></span> Fleet</div><p>Company Zoho secrets stay on the <b>Vercel proxy</b>; per-PC invites and revoke from admin.</p></div>
-      <div class="rcard fade"><div class="rk"><span class="ri" aria-hidden="true"><svg><use href="#g-spark"/></svg></span> AI failover</div><p>Providers run in order so Polish keeps working if one key or API is down.</p></div>
-      <div class="rcard fade"><div class="rk"><span class="ri" aria-hidden="true"><svg><use href="#g-refresh"/></svg></span> Updates</div><p>Progress shows <b>% · MB</b>, stalled transfers <b>resume</b>, jumps to <b>absolute latest</b>.</p></div>
-    </div>
-  </div>
-</section>
-
-
-<!-- WHO — dual audience -->
-<section class="sec" id="who">
-  <div class="container">
-    <div class="sec-head fade">
-      <h2 class="sh">Who it’s for</h2>
-      <p class="sh-sub">One Hub for <b>sales desks and fleets</b> — and for <b>individuals</b> who just want chat + mail in a quiet window that respects RAM.</p>
-    </div>
-    <div class="audience">
-      <article class="aud-card fade">
-        <div class="aud-kicker">For teams &amp; enterprise</div>
-        <h3>Chat → CRM glance, company fleet</h3>
-        <ul>
-          <li><b>Chat-native Zoho CRM glance</b> — stage, copy customer-ready message, open deal in browser</li>
-          <li><b>Company fleet</b> — Vercel proxy, per-PC device tokens, revoke / invite admin</li>
-          <li><b>Aspera Connect</b> companion — click-to-call when installed</li>
-          <li><b>Thin-client fleets</b> — Low Memory Mode for 8&nbsp;GB desks (Mint Cinnamon / XFCE)</li>
-          <li><b>Security defaults</b> — WhatsApp Safe Mode on, no auto-send, password lock</li>
-        </ul>
-      </article>
-      <article class="aud-card fade">
-        <div class="aud-kicker">For individuals</div>
-        <h3>Personal + work, one quiet window</h3>
-        <ul>
-          <li>Run <b>personal and work WhatsApp</b> side by side with named profiles</li>
-          <li>All your <b>chat and mail</b> in one Hub — not five forever-open browsers</li>
-          <li><b>Warm / cold RAM</b> so it never hogs your laptop</li>
-          <li><b>Password lock</b> for the whole workspace</li>
-          <li><b>Free forever</b> — MIT, no Hub cloud account required</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section class="sec" id="features">
-  <div class="container">
-    <div class="sec-head fade">
-      <h2 class="sh">A real desktop shell — <span class="grad">not just tabs</span></h2>
-      <p class="sh-sub">The polish of a native app, wrapped around the web apps you already live in.</p>
-    </div>
-    <div class="fgrid">
-      <div class="feat fade"><div class="fi"><svg><use href="#g-id"/></svg></div><h3>Separate logins</h3><p>Named profiles keep sessions isolated, so several <b>WhatsApp</b> or <b>Gmail</b> accounts never share cookies. Zoho Mail is isolated the same way.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bell"/></svg></div><h3>Notification center</h3><p>Per-app unread counts (with real app names), a global bell, and a notification center — mark all read, clear, or jump back to the chat. Inline <b>quick reply</b> works on Arattai. On WhatsApp it stays off while Safe Mode is on (the default).</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-focus"/></svg></div><h3>Focus &amp; mute</h3><p>Silence notifications or clear every badge with a shortcut. Mute stays honored even on WhatsApp with Safe Mode on — notifications don’t keep popping through.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-bolt"/></svg></div><h3>Jump anywhere</h3><p>Switch apps with <code>Ctrl+1…9</code>, quick-search chats with <code>Ctrl+/</code>, find in page with <code>Ctrl+F</code>, Google the web with <code>Ctrl+E</code>.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-shield"/></svg></div><h3>Password lock</h3><p>Lock the whole workspace behind a password (toolbar button or <code>Ctrl+Shift+L</code>), and auto-lock when your <b>screen locks or your PC sleeps</b>.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-dl"/></svg></div><h3>Smart downloads</h3><p>Pick a downloads folder. Re-save the same name → <b>Replace / Keep both / Cancel</b>. Chrome-style download shelf for open and drag-out.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Link choices</h3><p>Right-click any link → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Settings can remember Hub-tab, external, ask, or block per app.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-palette"/></svg></div><h3>Themes &amp; density</h3><p>System, light, dark, darkest, glossy or mint — plus density, icon size, <b>hide labels</b>, and top app bar <b>wrap / scroll</b> so the shell matches your desktop.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-refresh"/></svg></div><h3>Safe auto-update</h3><p>GitHub Releases, <b>SHA-256</b> verified. Shows download <b>% · MB</b>, resumes stalled transfers, and always jumps to <b>absolute latest</b> — no mid-version chain.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-keys"/></svg></div><h3>Keyboard-driven</h3><p>Reorder tabs, reload, print, toggle focus, hibernate, or lock — all from the keyboard. Most shortcuts remap in the <b>Shortcuts</b> panel (Hub menu). <code>Ctrl+R</code> is reserved. Toolbar <b>zoom</b> included.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-snow"/></svg></div><h3>Window &amp; tray</h3><p><b>Always-on-top</b>, <b>autostart</b>, and close → <b>quit or tray</b> — desktop habits that match Mint / Cinnamon fleets as well as Windows and macOS.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-bolt"/></svg></div><h3>Aspera Connect companion</h3><p>When the Connect companion is installed, Hub supports <b>click-to-call</b> from the desk — softphone without leaving the chat window.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-menu"/></svg></div><h3>Per-app Edit</h3><p>For each dock app you can edit: <b>rename</b>, <b>profile</b>, <b>notification sounds</b>, <b>unread handling</b>, <b>spell-check</b>, <b>hibernate</b>, and <b>clear session</b>.</p></div>
-    </div>
-    <div class="settings-strip fade">
-      <h3>Everything you can configure</h3>
-      <p>One place for the surfaces people actually open — General through per-app Edit.</p>
-      <div class="settings-chips" aria-label="Settings surfaces">
-        <span>General</span><span>Downloads</span><span>Startup &amp; window</span><span>Security</span><span>Aspera AI</span><span>Integrations (Zoho / fleet)</span><span>Proxy</span><span>Performance</span><span>Error reporting</span><span>Updates</span><span>Compatibility</span><span>Add apps</span><span>Profiles</span><span>Shortcuts</span><span>per-app Edit</span>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- MESSAGING & AI -->
-<section class="sec sec-alt" id="messaging">
-  <div class="container">
-    <div class="sec-head fade">
-      <h2 class="sh">Notes, AI Polish, Arattai pins — <span class="grad">what’s live</span></h2>
-      <p class="sh-sub">Only features that ship today. Hub never auto-sends. Hub does <b>not</b> forward between WhatsApp and Arattai. Hub pins are <b>Arattai only</b> — not WhatsApp.</p>
-    </div>
-    <div class="msg-grid">
-      <div class="msg-card fade">
-        <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-note"/></svg></div>
-        <h3>Aspera Notes</h3>
-        <p>A floating copy pad over any app. Store links and repeated text, copy, then paste where you want. <b>Hub never sends</b> from Notes.</p>
-        <ul>
-          <li>Toolbar button or <code>Ctrl+Shift+N</code></li>
-          <li>Search your notes; copy title or body in one click</li>
-          <li>Stays on your machine — no Hub cloud account</li>
-        </ul>
-      </div>
-      <div class="msg-card fade">
-        <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-spark"/></svg></div>
-        <h3>Aspera AI — Polish &amp; summarize (BYOK)</h3>
-        <p>Optional. Bring your own API key — Aspera hosts no model. Works on <b>Arattai, Gmail, and Zoho Mail</b>. On WhatsApp, Safe Mode stays on by default (no Hub AI there until you turn it off). <b>Hub never auto-sends</b> — you insert or paste, then send yourself.</p>
-        <ul>
-          <li><b>Polish</b> the compose box — grammar, shorter, more polite, or more formal → <b>Use in chat</b></li>
-          <li><b>Summarize</b> selected text — English always, plus up to 2 Indian languages you choose</li>
-          <li><b>Suggest reply</b> in the same language set</li>
-          <li><b>Paste a screenshot</b> or <b>upload</b> a PDF/image → Summarize</li>
-          <li><b>Catch me up</b> in one language (EN / Hindi / Marathi / Bengali / Telugu / Tamil / Gujarati / Kannada / Odia / Malayalam)</li>
-        </ul>
-        <div class="prov">
-          <span>Gemini</span><span>Sarvam</span><span>Grok</span><span>DeepSeek</span><span>SambaNova</span><span>OpenRouter</span><span>Anthropic</span>
-        </div>
-        <p class="failover"><b>Failover order:</b> Gemini → Sarvam → Grok → DeepSeek → SambaNova → OpenRouter → Anthropic — so AI keeps working if one provider is down.</p>
-      </div>
-      <div class="msg-card fade">
-        <div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-bolt"/></svg></div>
-        <h3>Hub pins (Arattai only)</h3>
-        <p>Right-click a chat in <b>Arattai</b> → <b>Pin with Aspera Hub</b>. Up to <b>10 Hub pins</b> in the strip. Open a pin from the Hub rail instantly.</p>
-        <ul>
-          <li><b>Arattai only</b> — WhatsApp Hub pins are not offered</li>
-          <li>Separate from any in-app pin limits</li>
-          <li>Hub does <b>not</b> forward messages between WhatsApp and Arattai</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EVERYDAY TOOLS -->
-<section class="sec" id="tools">
-  <div class="container">
-    <div class="sec-head fade">
-      <h2 class="sh">Everyday tools — <span class="grad">in the shell</span></h2>
-      <p class="sh-sub">Extensions, Google search, CRM lookup, and page tools sit in the Hub chrome — not in five extra browser windows.</p>
-    </div>
-    <div class="fgrid">
-      <div class="feat fade"><div class="fi"><svg><use href="#g-puzzle"/></svg></div><h3>Chrome extensions</h3><p>Install from the <b>Chrome Web Store</b> into WhatsApp, Arattai, and other Hub apps. Toolbar puzzle icon opens the manager — paste a store link, then Install.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-search"/></svg></div><h3>Google web search</h3><p>Toolbar search or <code>Ctrl+E</code> opens a Google search popup. Not <code>Ctrl+K</code> — WhatsApp and Arattai already use that for chat search. Quick search (<code>Ctrl+/</code>) covers apps plus chats in <b>currently loaded</b> tabs. WhatsApp chat scrape/search stays off while Safe Mode is on.</p></div>
-      <div class="feat fade"><div class="fi"><svg aria-hidden="true" focusable="false"><use href="#g-users"/></svg></div><h3>Zoho CRM lookup</h3><p>Chat-native CRM: select a name → right-click → live <b>Deal</b> stage / state → <b>Copy message</b> for WhatsApp → <b>Open in browser</b> (Alt-Tab back to chat). Fleet API keeps Zoho secrets on the server.</p><p class="failover" style="margin-top:8px"><b>Works across Zoho DCs:</b></p><div class="dc-row" aria-label="Zoho data centers"><code>in</code><code>com</code><code>eu</code><code>com.au</code><code>jp</code><code>ca</code></div></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-file"/></svg></div><h3>PDF preview</h3><p>Open PDFs in Hub’s viewer instead of bouncing to a separate app. From Aspera AI you can also <b>upload a PDF</b> and summarize it.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-link"/></svg></div><h3>Copy link &amp; history</h3><p>Copy the current page URL from the toolbar. Back / forward / reload work like a browser. Print the page with <code>Ctrl+P</code>.</p></div>
-      <div class="feat fade"><div class="fi"><svg><use href="#g-grid"/></svg></div><h3>Zoho suite side by side</h3><p>Zoho CRM / One / Books / WorkDrive tabs can share one login so Sales and files stay side by side — link open choices live in the shell section above.</p></div>
-    </div>
-  </div>
-</section>
-
 <!-- APPS -->
 <section class="sec sec-alt" id="apps">
   <div class="container">
@@ -1054,8 +1039,8 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <span class="achip"><span class="brand-ico" aria-hidden="true"><img src="assets/brands/zoho-one.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Zoho One</span>
     </div>
     <div class="app-desc fade">
-      <article><h4><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/whatsapp.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> WhatsApp</h4><p>web.whatsapp.com — a human-driven tab. No Hub pins. No Forward. Notes work. Aspera AI stays off while Safe Mode is on (the default).</p></article>
-      <article><h4><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/arattai.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Arattai</h4><p>web.arattai.in — Hub pins, AI Polish / summarize, and Notes. No cross-app Forward.</p></article>
+      <article><h4><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/whatsapp.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> WhatsApp</h4><p>web.whatsapp.com — human-driven tab. No Hub pins. No Forward. Notes work. Right-click <b>Summarize with Aspera AI</b> uses the clipboard panel (Safe Mode can stay on). Chat scrape / quick-reply stay off while Safe Mode is on.</p></article>
+      <article><h4><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/arattai.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Arattai</h4><p>web.arattai.in — Hub pins, AI Polish / Summarize with Aspera AI, and Notes. No cross-app Forward.</p></article>
       <article><h4><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/gmail.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Gmail</h4><p>mail.google.com — work mail with summarize / polish and isolated multi-login.</p></article>
       <article><h4><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/zoho-mail.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Zoho Mail</h4><p>mail.zoho.in — each mailbox is its own session (like Gmail). AI summarize &amp; polish supported.</p></article>
       <article><h4><span class="brand-ico sm" aria-hidden="true"><img src="assets/brands/zoho-crm.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span> Zoho CRM</h4><p>crm.zoho.in — keep cold until you need pipeline. Optional Deals lookup from any app. Extra CRM tabs can share one login.</p></article>
@@ -1301,13 +1286,13 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <details class="fade"><summary>If I’m several versions behind, do I install each one?</summary><div class="ans"><b>No.</b> Hub jumps straight to absolute latest, shows download progress, and resumes if the connection drops. You should not have to install mid-versions one by one.</div></details>
       <details class="fade"><summary>Where do my logins live?</summary><div class="ans">On your machine under <code class="mono" style="font-size:12px;background:#eef0ff;padding:2px 6px;border-radius:4px">~/.config/Aspera Dock</code>. Clearing a session in Hub signs that app out locally. There is no Hub cloud account. Crash reports go to Sentry by default — set Settings → Error reporting to <b>Local only</b> to keep them on this PC.</div></details>
       <details class="fade"><summary>How many apps can stay warm?</summary><div class="ans">By default <b>5</b> warm apps stay fully loaded. You can raise the cap to <b>7</b> in Settings. Everything else loads on click and can hibernate after about <b>45 minutes</b> idle. Max <b>10</b> apps in the dock.</div></details>
-      <details class="fade"><summary>Does Aspera AI cost money?</summary><div class="ans">Hub never charges. AI is optional and <b>bring-your-own-key</b> (Gemini, Sarvam, Grok, DeepSeek, SambaNova, OpenRouter, or Anthropic). Many providers offer free tiers. Keys stay on your machine. Polish and summarize never auto-send — you insert or paste, then send yourself.</div></details>
+      <details class="fade"><summary>Does Aspera AI cost money?</summary><div class="ans">Hub never charges. AI is optional and <b>bring-your-own-key</b> (Gemini, Sarvam, Grok, DeepSeek, SambaNova, OpenRouter, or Anthropic). Many providers offer free tiers. Keys stay on your machine. Polish and summarize never auto-send — you insert or paste, then send yourself. Right-click <b>Summarize with Aspera AI</b> works on WhatsApp via the clipboard panel even when Safe Mode is on.</div></details>
       <details class="fade"><summary>What is Aspera Notes?</summary><div class="ans">A floating copy pad (<code>Ctrl+Shift+N</code>) for links and repeated text. Copy from Notes, then paste where you want. Hub never sends from Notes.</div></details>
       <details class="fade"><summary>Can I install Chrome extensions?</summary><div class="ans">Yes. Open the Extensions toolbar icon, paste a <b>Chrome Web Store</b> link, and Install. Extensions run in Hub guest apps (WhatsApp, Arattai, Gmail, Zoho, and the rest of the catalog).</div></details>
-      <details class="fade"><summary>How does Zoho CRM lookup work?</summary><div class="ans">Optional. Enable it in Settings → Integrations, then select a keyword in any app, right-click, and look up matching Deals. Copy a customer-ready update, or <b>Open in browser</b> and Alt-Tab back to WhatsApp. Office fleets use a Vercel fleet API so Zoho secrets stay off each PC — the same connector pattern can later cover Books or other CRMs as lookup, not unofficial WhatsApp blast.</div></details>
+      <details class="fade"><summary>How does Zoho CRM lookup work?</summary><div class="ans">Optional. Enable it in Settings → Integrations, then select a keyword in any app, right-click, and look up matching Deals. The glance shows stage, Premises, Operation Owner, Sub Staff, and Process Manager Assigned when Zoho returns them. Copy a customer-ready update, or <b>Open in browser</b> and Alt-Tab back to WhatsApp. Office fleets use a Vercel fleet API so Zoho secrets stay off each PC.</div></details>
       <details class="fade"><summary>Can Hub forward a WhatsApp message to Arattai?</summary><div class="ans"><b>No.</b> Cross-app Forward is not available. Copy the text or file yourself, or use Aspera Notes as a paste pad. Hub never sends on your behalf.</div></details>
       <details class="fade"><summary>Do Hub pins work on WhatsApp?</summary><div class="ans"><b>No.</b> Hub pins are for <b>Arattai only</b>. Right-click an Arattai chat → Pin with Aspera Hub (up to 10). WhatsApp stays a human-driven tab — use WhatsApp’s own pins if you need them there.</div></details>
-      <details class="fade"><summary>What is WhatsApp Safe Mode?</summary><div class="ans">It is <b>on by default</b> to reduce ban risk. Aspera AI, chat scrape/search, notification patches, and quick-reply send stay off on WhatsApp until you turn Safe Mode off in Settings → Security. Hub pins are not offered on WhatsApp. Arattai and mail apps are unaffected. Multiple WhatsApp tabs are fine when each uses a separate profile and phone number.</div></details>
+      <details class="fade"><summary>What is WhatsApp Safe Mode?</summary><div class="ans">It is <b>on by default</b> to reduce ban risk. Chat scrape/search, notification patches, and quick-reply send stay off on WhatsApp until you turn Safe Mode off in Settings → Security. Clipboard <b>Summarize with Aspera AI</b> still works (no scrape). Hub pins are not offered on WhatsApp. Arattai and mail apps are unaffected. Multiple WhatsApp tabs are fine when each uses a separate profile and phone number.</div></details>
       <details class="fade"><summary>Can I add any website?</summary><div class="ans">Today Hub uses the <b>Aspera catalog only</b> (WhatsApp, Arattai, Gmail, Zoho Mail/CRM/Books/WorkDrive/One). You can run multiple copies of the same app with separate profiles. The catalog will grow over time.</div></details>
     </div>
     <div class="lim fade" style="margin-top:28px">
@@ -1316,7 +1301,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <li>Ships for <b>Linux (.deb)</b>, <b>Windows (Setup.exe)</b>, and <b>macOS (.dmg)</b>. First launch on Windows/macOS may show SmartScreen / Gatekeeper until you confirm Open / Run.</li>
         <li>Hub pins are <b>Arattai only</b> — not WhatsApp.</li>
         <li>Hub does <b>not</b> forward messages between WhatsApp and Arattai.</li>
-        <li>Aspera AI (Polish, summarize, suggest reply) works on Arattai, Gmail, and Zoho Mail. WhatsApp AI requires turning Safe Mode off. Hub <b>never auto-sends</b>.</li>
+        <li>Aspera AI (Polish, summarize, suggest reply) works on WhatsApp, Arattai, Gmail, and Zoho Mail. WhatsApp uses clipboard Summarize while Safe Mode is on. Hub <b>never auto-sends</b>.</li>
         <li>Notes is a copy pad — you paste yourself; Hub never sends from Notes.</li>
         <li>Chrome extensions come from the Chrome Web Store into Hub guest apps.</li>
         <li>Hardware acceleration is <b>off</b> on Linux so Hub starts reliably on Mint.</li>
@@ -1355,13 +1340,13 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       </div>
       <div class="foot-col">
         <h5>Product</h5>
-        <a href="#features">Shell</a>
-        <a href="#messaging">Notes · AI</a>
-        <a href="#tools">Everyday tools</a>
+        <a href="#features">Features</a>
+        <a href="#crm-desk">CRM glance</a>
         <a href="#apps">Apps</a>
+        <a href="#idea">Memory</a>
         <a href="#compare">Compare</a>
         <a href="#source">Build your own</a>
-        <a href="#install">Install</a>
+        <a href="#install">Download</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="foot-col">
