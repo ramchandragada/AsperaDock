@@ -1,9 +1,9 @@
 /**
  * Guest-page context menu action order for Aspera Hub.
  *
- * Selected compose text → Polish, CRM lookup, then Forward (Pin is for chat rows only).
- * Selected message text (no polish) → CRM lookup, then Forward.
- * Chat list / no selection → Pin, then Forward.
+ * Selected compose text → Summarize, Polish, CRM lookup, then Forward (Pin is for chat rows only).
+ * Selected message text (no polish) → Summarize, CRM lookup, then Forward.
+ * Chat list / no selection → Summarize (clipboard panel), Pin, then Forward.
  * Never offer Pin on images / media in an open chat — Pin is contacts only.
  *
  * @param {{

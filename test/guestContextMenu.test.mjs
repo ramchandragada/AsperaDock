@@ -150,7 +150,8 @@ test('main guest context menu follows guestContextMenuActionOrder', () => {
   assert.doesNotMatch(src, /Copy to Aspera AI…/);
   assert.match(src, /Lookup in Zoho CRM/);
   assert.match(src, /Polish with Aspera AI/);
-  assert.match(src, /Summarize opens from the (?:bar |top-bar )?wordmark/);
+  assert.match(src, /Summarize with Aspera AI/);
+  assert.match(src, /isAiAllowedAppId\(service\.appId\)/);
   assert.match(src, /Forward with Aspera Hub/);
   assert.match(src, /FORWARD_WITH_HUB_ENABLED/);
   // PDF summarize feature removed — select text in the PDF preview instead.
@@ -159,7 +160,6 @@ test('main guest context menu follows guestContextMenuActionOrder', () => {
   assert.doesNotMatch(src, /injectGuestPdfContextBridge/);
   assert.doesNotMatch(src, /runSummarizePdfFromGuest/);
   assert.doesNotMatch(src, /Summarize PDF with Aspera AI/);
-  assert.doesNotMatch(src, /Summarize with Aspera AI/);
   // Forward capture helpers remain for when the feature is re-enabled.
   assert.match(src, /guestPdfBytesProbeJs/);
 });
