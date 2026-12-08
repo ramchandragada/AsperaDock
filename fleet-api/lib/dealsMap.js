@@ -111,21 +111,40 @@ export function mapDealRecord(raw, { crmHost = 'https://crm.zoho.in' } = {}) {
   ).trim();
   const accountName = nameOf(raw?.Account_Name || raw?.account_name);
   const ownerName = nameOf(raw?.Owner || raw?.owner);
-  const probability =
-    raw?.Probability ?? raw?.probability ?? raw?.$probability ?? null;
+  // Office label is "Operation Owner" — prefer the custom CRM field, else Owner.
+  const operationOwner =
+    pickField(raw, [
+      'Operation_Owner',
+      'Operation_Owner_Name',
+      'Operations_Owner',
+      'OperationOwner',
+    ]) ||
+    pickFieldByPattern(raw, /operation[_\s]?owner/i) ||
+    ownerName;
   const createdTimeRaw = pickField(raw, ['Created_Time', 'created_time']);
   const createdTime = formatZohoDateTime(createdTimeRaw) || createdTimeRaw;
   const state =
     pickField(raw, ['State', 'Billing_State', 'Shipping_State']) ||
     pickFieldByPattern(raw, /^state$/i);
+  // Premises = allocation site (e.g. Chandralok), not a boolean flag.
   const premise =
     pickField(raw, [
-      'Premise',
       'Premises',
+      'Premise',
       'Premise_Name',
       'Premise_Compliance',
       'Premise_Compliance_Code',
     ]) || pickFieldByPattern(raw, /premise/i);
+  const subStaff =
+    pickField(raw, ['Sub_Staff', 'Sub_Staff_Name', 'SubStaff', 'Sub_Staffs']) ||
+    pickFieldByPattern(raw, /sub[_\s]?staff/i);
+  const processManagerAssigned =
+    pickField(raw, [
+      'Process_Manager_Assigned',
+      'Process_Manager',
+      'Process_Manager_Name',
+      'ProcessManagerAssigned',
+    ]) || pickFieldByPattern(raw, /process[_\s]?manager/i);
   const webUrl =
     String(raw?.$web_url || raw?.web_url || '').trim() ||
     (id
@@ -140,11 +159,12 @@ export function mapDealRecord(raw, { crmHost = 'https://crm.zoho.in' } = {}) {
     closingDate,
     accountName,
     ownerName,
-    probability:
-      probability == null || probability === '' ? null : Number(probability),
+    operationOwner,
     createdTime,
     state,
     premise,
+    subStaff,
+    processManagerAssigned,
     webUrl,
   };
 }

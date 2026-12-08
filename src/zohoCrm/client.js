@@ -180,6 +180,7 @@ async function fetchDealById(apiDomain, token, id) {
  * (Created_Time / State / Premise) is missing so the popup can show them.
  */
 async function hydrateDealDetails(deals, { apiDomain, token, crmHost }) {
+  // Hydrate thin search rows; Sub Staff / Process Manager come along on full fetch.
   const need = (d) => d && (!d.createdTime || !d.state || !d.premise);
   const targets = deals.filter(need).slice(0, 8);
   if (!targets.length) return deals;
@@ -200,7 +201,10 @@ async function hydrateDealDetails(deals, { apiDomain, token, crmHost }) {
           amount: deal.amount ?? full.amount,
           closingDate: deal.closingDate || full.closingDate,
           ownerName: deal.ownerName || full.ownerName,
-          probability: deal.probability ?? full.probability,
+          operationOwner: deal.operationOwner || full.operationOwner,
+          subStaff: deal.subStaff || full.subStaff,
+          processManagerAssigned:
+            deal.processManagerAssigned || full.processManagerAssigned,
           webUrl: deal.webUrl || full.webUrl,
         };
       } catch {
