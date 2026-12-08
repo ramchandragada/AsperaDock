@@ -106,11 +106,6 @@ export function buildCrmLookupHtml(dark = false) {
     function esc(s) {
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
-    function money(n) {
-      if (n == null || Number.isNaN(Number(n))) return '';
-      try { return new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(Number(n)); }
-      catch (e) { return String(n); }
-    }
     async function copyPrepared(btn, preparePayload, fallbackText, label) {
       if (!btn) return;
       const prev = btn.textContent;
@@ -173,9 +168,32 @@ export function buildCrmLookupHtml(dark = false) {
       body.innerHTML = deals.map((deal, index) => {
         // Stage is shown as the badge — skip it here. Prefer paired meta rows.
         const fields = [];
+        // Premises must be a real site name — never show boolean junk (true/false).
+        const premisesLabel = (function (value) {
+          const v = String(value ?? '').trim();
+          if (!v) return '';
+          const low = v.toLowerCase();
+          if (
+            low === 'false' ||
+            low === 'true' ||
+            low === '0' ||
+            low === '1' ||
+            low === 'n/a' ||
+            low === 'na' ||
+            low === 'null' ||
+            low === 'undefined' ||
+            low === '-' ||
+            low === 'none' ||
+            low === 'no' ||
+            low === 'yes'
+          ) {
+            return '';
+          }
+          return v;
+        })(deal.premise);
         if (deal.createdTime) fields.push('<div>Created: <b>' + esc(deal.createdTime) + '</b></div>');
         if (deal.closingDate) fields.push('<div>Close: <b>' + esc(deal.closingDate) + '</b></div>');
-        if (deal.amount != null) fields.push('<div>Amount: <b>' + esc(money(deal.amount)) + '</b></div>');
+        // Amount intentionally omitted from the glance card (office request).
         if (deal.state) fields.push('<div>State: <b>' + esc(deal.state) + '</b></div>');
         if (deal.operationOwner || deal.ownerName) {
           fields.push(
@@ -192,7 +210,9 @@ export function buildCrmLookupHtml(dark = false) {
               '</b></div>',
           );
         }
-        if (deal.premise) fields.push('<div class="span-2">Premises: <b>' + esc(deal.premise) + '</b></div>');
+        if (premisesLabel) {
+          fields.push('<div class="span-2">Premises: <b>' + esc(premisesLabel) + '</b></div>');
+        }
         if (deal.accountName) fields.push('<div class="span-2">Account: <b>' + esc(deal.accountName) + '</b></div>');
         const stage = deal.stage || 'No stage';
         return '<article class="deal">' +
