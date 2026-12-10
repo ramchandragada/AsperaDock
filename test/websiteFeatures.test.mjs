@@ -49,6 +49,18 @@ const REQUIRED = [
   'Sub Staff',
   'Process Manager Assigned',
   'Premises',
+  // Shell extras visitors asked to see documented
+  'Aspera Connect',
+  'Copy link',
+  'Copy link address',
+  'Zoom in / Zoom out',
+  'Back / Forward',
+  'Settings — full control',
+  'Open in Hub tab',
+  'Open in default browser',
+  'What is Catch me up?',
+  'What is Aspera Connect?',
+  'What can I change in Settings?',
 ];
 
 test('asperahub.com lists current Hub features', () => {

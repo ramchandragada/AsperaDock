@@ -683,6 +683,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   </div>
   <div class="mob" id="mob">
     <a href="#features" onclick="closeM()">Features</a>
+    <a href="#settings-map" onclick="closeM()">Settings map</a>
     <a href="#crm-desk" onclick="closeM()">CRM glance</a>
     <a href="#who" onclick="closeM()">Who it’s for</a>
     <a href="#idea" onclick="closeM()">Warm · cold memory</a>
@@ -704,7 +705,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="hero-copy fade">
         <span class="hero-tag">Free forever · <span class="brand-ico" style="width:16px;height:16px;border-radius:4px;display:inline-grid;vertical-align:-3px;margin:0 2px" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="16" height="16"></span> Linux · <span class="brand-ico" style="width:16px;height:16px;border-radius:4px;display:inline-grid;vertical-align:-3px;margin:0 2px" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="16" height="16"></span> Windows · <span class="brand-ico" style="width:16px;height:16px;border-radius:4px;display:inline-grid;vertical-align:-3px;margin:0 2px" aria-hidden="true"><img src="assets/brands/apple.svg" alt="" width="16" height="16"></span> macOS</span>
         <h1 class="hero-h1">Aspera Hub<br><span class="grad">WhatsApp-first work desk.</span></h1>
-        <p class="hero-sub"><b>Aspera Hub</b> — the office desk for WhatsApp-first teams: <b>chat, mail, and CRM</b> in one warm window. Right-click a company name → live Zoho stage → copy a customer update → open the deal in your browser → Alt-Tab back to the chat.</p>
+        <p class="hero-sub"><b>Aspera Hub</b> — the office desk for WhatsApp-first teams: <b>chat, mail, and CRM</b> in one warm window. Right-click a company name → live Zoho stage → copy a customer update. Plus <b>Notes</b>, <b>Catch me up</b>, <b>Aspera Connect</b> click-to-call, link choices, zoom, notifications, and a deep Settings panel — features most “multi-chat” apps never ship.</p>
       </div>
 
       <!-- Synthetic product window (no real accounts or messages) -->
@@ -802,6 +803,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
     <span class="jump-lab">Explore</span>
     <div class="toc fade">
       <a href="#features">All features</a>
+      <a href="#settings-map">Settings</a>
       <a href="#crm-desk">CRM glance</a>
       <a href="#who">Who it’s for</a>
       <a href="#idea">Memory</a>
@@ -818,7 +820,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="sec-head fade">
       <h2 class="sh">Features — <span class="grad">what Hub actually does</span></h2>
-      <p class="sh-sub">One clear guide for visitors. Only capabilities that ship today. Hub <b>never auto-sends</b>. Cross-app Forward is not available. Hub pins are <b>Arattai only</b>.</p>
+      <p class="sh-sub">Built for desks that outgrew browser tabs. CRM glance, Notes, Catch me up, Connect click-to-call, Open in Hub / default browser, Copy link, Back / Forward, Zoom, notification center, keyboard shortcuts, and <b>12 Settings panels</b> — only capabilities that ship today. Hub <b>never auto-sends</b>. Cross-app Forward is not available. Hub pins are <b>Arattai only</b> while WhatsApp Safe Mode is on.</p>
     </div>
     <div class="feat-guide">
 
@@ -888,6 +890,12 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
           <dd>Downloads folder + Replace / Keep both / Cancel + Chrome-style download shelf.</dd>
           <dt>Link choices</dt>
           <dd>Right-click → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Per-app remember / ask / block in Settings.</dd>
+          <dt>Copy link</dt>
+          <dd>Right-click any link → <b>Copy link address</b>. Stay in flow without opening a second browser just to grab a URL.</dd>
+          <dt>Back / Forward</dt>
+          <dd>Toolbar history buttons plus <code>Alt+←</code> / <code>Alt+→</code> — e.g. Gmail → Sheets → back to inbox in the same tab.</dd>
+          <dt>Zoom in / Zoom out</dt>
+          <dd><b>View → Zoom In / Zoom Out</b> (<code>Ctrl++</code> / <code>Ctrl+-</code>), Actual Size (<code>Ctrl+0</code>), and presets — per-app page zoom that sticks.</dd>
           <dt>Chrome extensions</dt>
           <dd>Install from the <b>Chrome Web Store</b> into Hub apps via the toolbar puzzle icon.</dd>
           <dt>Themes &amp; tray</dt>
@@ -895,8 +903,40 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
           <dt>Safe auto-update</dt>
           <dd>GitHub Releases, <b>SHA-256</b> verified, download % · MB, resume, jump to absolute latest.</dd>
           <dt>Aspera Connect</dt>
-          <dd>Optional companion: click-to-call from the desk when Connect is installed.</dd>
+          <dd>Optional companion for <b>click-to-call</b> from the desk when Connect is installed — phone numbers in chat become one-click calls.</dd>
         </dl>
+      </article>
+
+      <article class="feat-group fade" id="settings-map">
+        <h3><span class="fi" aria-hidden="true"><svg><use href="#g-keys"/></svg></span> Settings — full control</h3>
+        <p class="lead">Twelve panels under <code>Ctrl+,</code> (plus a separate Shortcuts panel). Global dock settings — per-app sound, name, and warm flags live on right-click.</p>
+        <dl class="feat-dl">
+          <dt>General</dt>
+          <dd>Theme, app spacing, icon size, hide labels, wrap tabs, active app in title, auto-hide menu bar, clear badges in Focus mode.</dd>
+          <dt>Downloads</dt>
+          <dd>Download folder, open folder/file when finished, Replace / Keep both / Cancel when the name already exists.</dd>
+          <dt>Startup &amp; window</dt>
+          <dd>Autostart, taskbar / tray / both, close → quit or tray, always on top, tray unread badge, flash taskbar, confirm quit.</dd>
+          <dt>Security</dt>
+          <dd>Password lock, lock when the PC sleeps, <b>WhatsApp Safe Mode</b> (on by default).</dd>
+          <dt>Aspera AI</dt>
+          <dd>Enable AI, Catch me up language, BYOK provider keys, failover order, Catch me up button.</dd>
+          <dt>Integrations</dt>
+          <dd>Zoho CRM Deals lookup, data center, fleet URL/token → Fetch from cloud, or paste credentials locally.</dd>
+          <dt>Proxy</dt>
+          <dd>None / system / manual rules and bypass list.</dd>
+          <dt>Performance</dt>
+          <dd>Low Memory Mode, hibernate minutes, max warm apps (up to 7), per-app memory monitor.</dd>
+          <dt>Error reporting</dt>
+          <dd>Sentry (default), GitHub Issues, custom URL, or local only.</dd>
+          <dt>Updates</dt>
+          <dd>Auto-check, background download, install on quit, optional feed URL override.</dd>
+          <dt>Compatibility</dt>
+          <dd>Hardware acceleration, HiDPI, media keys — plus default <b>link handling</b>, spell checker, hide notification content.</dd>
+          <dt>Add apps</dt>
+          <dd>Aspera catalog (WhatsApp, Arattai, Gmail, Zoho Mail/CRM/Books/WorkDrive/One) with named profiles.</dd>
+        </dl>
+        <div class="feat-pills" aria-label="Also in the Hub menu"><span>Keyboard shortcuts panel</span><span>Profiles</span><span>Extensions</span><span>Check for updates</span></div>
       </article>
 
       <article class="feat-group fade">
@@ -958,8 +998,9 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
         <ul>
           <li>Run <b>personal and work WhatsApp</b> side by side with named profiles</li>
           <li>All your <b>chat and mail</b> in one Hub — not five forever-open browsers</li>
+          <li><b>Aspera Notes</b>, <b>Catch me up</b>, zoom, and Back / Forward like a real desk</li>
           <li><b>Warm / cold RAM</b> so it never hogs your laptop</li>
-          <li><b>Password lock</b> for the whole workspace</li>
+          <li><b>Password lock</b> + notification center for the whole workspace</li>
           <li><b>Free forever</b> — MIT, no Hub cloud account required</li>
         </ul>
       </article>
@@ -1094,8 +1135,12 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="key-row"><kbd>Ctrl+,</kbd><span>Open Settings</span></div>
       <div class="key-row"><kbd>Ctrl+R</kbd><span>Reload active app</span></div>
       <div class="key-row"><kbd>Ctrl+P</kbd><span>Print the active page</span></div>
+      <div class="key-row"><kbd>Ctrl++</kbd><span>Zoom in (View menu · per-app)</span></div>
+      <div class="key-row"><kbd>Ctrl+-</kbd><span>Zoom out</span></div>
+      <div class="key-row"><kbd>Ctrl+0</kbd><span>Actual size (100%)</span></div>
       <div class="key-row"><kbd>Alt+← / →</kbd><span>Back / forward inside the app</span></div>
       <div class="key-row"><kbd>Right-click icon</kbd><span>Untick Keep warm to hibernate a non-active app</span></div>
+      <div class="key-row"><kbd>Right-click link</kbd><span>Open in Hub tab · Open in default browser · Copy link address</span></div>
     </div>
   </div>
 </section>
@@ -1121,11 +1166,17 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
           <tr><th scope="row">Fleet secrets (company)</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Vercel proxy · per-PC invites</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
           <tr><th scope="row">Desktop shell (tray, mute, lock)</th><td class="yes"><span class="mark" aria-label="Yes">✓</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="yes"><span class="mark" aria-label="Yes">✓</span></td></tr>
           <tr><th scope="row">Link open choices</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Hub tab or default browser</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Browser only</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Copy link + Back / Forward</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Right-click copy · toolbar history</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Browser only</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Per-app zoom</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Ctrl++ / Ctrl+- · presets</td><td class="yes"><span class="mark" aria-label="Yes">✓</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
           <tr><th scope="row">Download replace prompt</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Replace / Keep both / Cancel</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Notification center</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Per-app badges · mute · focus</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Aspera Connect (click-to-call)</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Optional companion</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
           <tr><th scope="row">Hub pins</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Arattai; WhatsApp only if Safe Mode off</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
           <tr><th scope="row">Cross-app Forward</th><td class="no"><span class="mark" aria-label="No">✗</span> Not available</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="no"><span class="mark" aria-label="No">✗</span></td></tr>
           <tr><th scope="row">Aspera Notes</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Copy pad — never sends</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Catch me up</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Multi-language BYOK</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
           <tr><th scope="row">AI Polish + summarize</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> BYOK · never auto-sends</td><td class="partial"><span class="mark" aria-label="Partial">—</span> External tools</td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
+          <tr><th scope="row">Deep Settings (12 panels)</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> AI · CRM · fleet · proxy · updates</td><td class="no"><span class="mark" aria-label="No">✗</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
           <tr><th scope="row">Chrome extensions</th><td class="yes"><span class="mark" aria-label="Yes">✓</span></td><td class="yes"><span class="mark" aria-label="Yes">✓</span></td><td class="partial"><span class="mark" aria-label="Partial">—</span></td></tr>
           <tr><th scope="row">Price</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> Free forever · MIT</td><td class="yes"><span class="mark" aria-label="Yes">✓</span> Free browser</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Often paid</td></tr>
           <tr><th scope="row">Cloud account required</th><td class="yes"><span class="mark" aria-label="Yes">✓</span> None</td><td class="yes"><span class="mark" aria-label="Yes">✓</span> None</td><td class="partial"><span class="mark" aria-label="Partial">—</span> Sometimes</td></tr>
@@ -1281,13 +1332,18 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <details class="fade"><summary>Which Linux distros work best?</summary><div class="ans">Debian, Ubuntu and Linux Mint (amd64). Other Debian-based distributions usually work with the same <b>.deb</b>. Tuned especially for Mint Cinnamon and XFCE fleets.</div></details>
       <details class="fade"><summary>How is it different from Rambox, Franz, or a WhatsApp CRM extension?</summary><div class="ans"><b>Franz / Rambox / Wavebox</b> are multi-app wrappers — great for tabs, not for “right-click in chat → live Zoho deal → paste to the customer.” <b>WhatsApp CRM Chrome extensions</b> are powerful but WhatsApp-and-browser only. Hub is a <b>WhatsApp-first work desk</b>: multi WhatsApp + mail + Zoho, warm/cold RAM, fleet secrets on the server, CRM lookup from the conversation, Open in browser so you Alt-Tab back to chat. Free on Linux, Windows, and macOS. It does not forward chats between WhatsApp and Arattai.</div></details>
       <details class="fade"><summary>What is Low Memory Mode?</summary><div class="ans">An optional setting for low-RAM / thin-client PCs (about 8&nbsp;GB, HP t640, Cutefish, Mint XFCE). It reduces warm apps, turns GPU off, throttles idle tabs, and pauses messengers when Hub is unfocused — so CPU does not sit near full load while you use other apps. Leave it off on faster 16&nbsp;GB machines for snappier switching.</div></details>
-      <details class="fade"><summary>Can I open a link in Chrome instead of Hub?</summary><div class="ans">Yes. Right-click any link → <b>Open in default browser</b>, or set link handling in Settings (Hub tab, external browser, ask, or block). <b>Open in Hub tab</b> is always available too.</div></details>
+      <details class="fade"><summary>Can I open a link in Chrome instead of Hub?</summary><div class="ans">Yes. Right-click any link → <b>Open in default browser</b>, or set link handling in Settings (Hub tab, external browser, ask, or block). <b>Open in Hub tab</b> is always available too. Right-click also offers <b>Copy link address</b>.</div></details>
+      <details class="fade"><summary>Can I zoom pages inside Hub?</summary><div class="ans">Yes. Use <b>View → Zoom In / Zoom Out</b> (<code>Ctrl++</code> / <code>Ctrl+-</code>), <b>Actual Size</b> (<code>Ctrl+0</code>), or zoom presets. Zoom is remembered per app.</div></details>
+      <details class="fade"><summary>What is Aspera Connect?</summary><div class="ans">An optional companion for <b>click-to-call</b>. When Connect is installed, phone numbers from the desk can place a call without leaving Hub’s workflow. Install Connect separately; Hub detects it when present.</div></details>
+      <details class="fade"><summary>What can I change in Settings?</summary><div class="ans">Twelve panels: <b>General</b>, <b>Downloads</b>, <b>Startup &amp; window</b>, <b>Security</b>, <b>Aspera AI</b>, <b>Integrations</b> (Zoho CRM + fleet), <b>Proxy</b>, <b>Performance</b>, <b>Error reporting</b>, <b>Updates</b>, <b>Compatibility</b> (link handling, spell checker, hide notification content), and <b>Add apps</b>. Keyboard shortcuts have their own panel in the Hub menu. See the full map under <a href="#settings-map">Features → Settings</a>.</div></details>
       <details class="fade"><summary>What happens if I download the same file twice?</summary><div class="ans">Hub asks <b>Replace / Keep both / Cancel</b> instead of silently creating <code>(1)</code> / <code>(2)</code> copies. Keep both still uses the safe numbered filename when you want it.</div></details>
       <details class="fade"><summary>If I’m several versions behind, do I install each one?</summary><div class="ans"><b>No.</b> Hub jumps straight to absolute latest, shows download progress, and resumes if the connection drops. You should not have to install mid-versions one by one.</div></details>
       <details class="fade"><summary>Where do my logins live?</summary><div class="ans">On your machine under <code class="mono" style="font-size:12px;background:#eef0ff;padding:2px 6px;border-radius:4px">~/.config/Aspera Dock</code>. Clearing a session in Hub signs that app out locally. There is no Hub cloud account. Crash reports go to Sentry by default — set Settings → Error reporting to <b>Local only</b> to keep them on this PC.</div></details>
       <details class="fade"><summary>How many apps can stay warm?</summary><div class="ans">By default <b>5</b> warm apps stay fully loaded. You can raise the cap to <b>7</b> in Settings. Everything else loads on click and can hibernate after about <b>45 minutes</b> idle. Max <b>10</b> apps in the dock.</div></details>
       <details class="fade"><summary>Does Aspera AI cost money?</summary><div class="ans">Hub never charges. AI is optional and <b>bring-your-own-key</b> (Gemini, Sarvam, Grok, DeepSeek, SambaNova, OpenRouter, or Anthropic). Many providers offer free tiers. Keys stay on your machine. Polish and summarize never auto-send — you insert or paste, then send yourself. Right-click <b>Summarize with Aspera AI</b> works on WhatsApp via the clipboard panel even when Safe Mode is on.</div></details>
       <details class="fade"><summary>What is Aspera Notes?</summary><div class="ans">A floating copy pad (<code>Ctrl+Shift+N</code>) for links and repeated text. Copy from Notes, then paste where you want. Hub never sends from Notes.</div></details>
+      <details class="fade"><summary>What is Catch me up?</summary><div class="ans">An Aspera AI skill that summarizes what you missed in one language you choose (English, Hindi, Marathi, Bengali, Telugu, Tamil, Gujarati, Kannada, Odia, or Malayalam). Open it from the Hub menu or Settings → Aspera AI. BYOK — Hub never auto-sends.</div></details>
+      <details class="fade"><summary>Where are notifications?</summary><div class="ans">The toolbar bell opens the <b>notification center</b> — per-app unread counts, mark all read, clear, and jump back to the chat. Focus mode and Mute shortcuts silence badges / sounds when you need quiet.</div></details>
       <details class="fade"><summary>Can I install Chrome extensions?</summary><div class="ans">Yes. Open the Extensions toolbar icon, paste a <b>Chrome Web Store</b> link, and Install. Extensions run in Hub guest apps (WhatsApp, Arattai, Gmail, Zoho, and the rest of the catalog).</div></details>
       <details class="fade"><summary>How does Zoho CRM lookup work?</summary><div class="ans">Optional. Enable it in Settings → Integrations, then select a keyword in any app, right-click, and look up matching Deals. The glance shows stage, Premises, Operation Owner, Sub Staff, and Process Manager Assigned when Zoho returns them. Copy a customer-ready update, or <b>Open in browser</b> and Alt-Tab back to WhatsApp. Office fleets use a Vercel fleet API so Zoho secrets stay off each PC.</div></details>
       <details class="fade"><summary>Can Hub forward a WhatsApp message to Arattai?</summary><div class="ans"><b>No.</b> Cross-app Forward is not available. Copy the text or file yourself, or use Aspera Notes as a paste pad. Hub never sends on your behalf.</div></details>
@@ -1316,7 +1372,7 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
   <div class="container">
     <div class="cta fade">
       <h2>Get <span class="grad">Aspera Hub</span></h2>
-      <p>WhatsApp-first work desk — chat, mail, and Zoho CRM in one warm window on <b>Linux, Windows, and macOS</b>. Free forever.</p>
+      <p>WhatsApp-first work desk — chat, mail, Zoho CRM, Notes, Catch me up, Connect, and a full Settings suite in one warm window on <b>Linux, Windows, and macOS</b>. Free forever.</p>
       <div class="os-downloads">
         <a class="os-dl primary" data-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/linux.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">Linux</span><span class="os-file">Download .deb</span></span></a>
         <a class="os-dl" data-win-download href="https://github.com/ramchandragada/AsperaDock/releases/latest"><span class="brand-ico lg" aria-hidden="true"><img src="assets/brands/windows.svg" alt="" width="28" height="28" loading="lazy" decoding="async"></span><span class="os-text"><span class="os-name">Windows</span><span class="os-file">Download Setup.exe</span></span></a>
@@ -1341,9 +1397,11 @@ footer{background:var(--surface);border-top:1px solid var(--border)}
       <div class="foot-col">
         <h5>Product</h5>
         <a href="#features">Features</a>
+        <a href="#settings-map">Settings map</a>
         <a href="#crm-desk">CRM glance</a>
         <a href="#apps">Apps</a>
         <a href="#idea">Memory</a>
+        <a href="#shortcuts">Shortcuts</a>
         <a href="#compare">Compare</a>
         <a href="#source">Build your own</a>
         <a href="#install">Download</a>
