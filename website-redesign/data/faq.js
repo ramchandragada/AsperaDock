@@ -150,3 +150,15 @@ window.AH_FAQ = [
     a: "It is on by default to reduce ban risk. Chat scrape/search, notification patches, and quick-reply send stay off on WhatsApp until you turn Safe Mode off. Clipboard Summarize with Aspera AI still works. Hub pins are not offered on WhatsApp. Arattai and mail apps are unaffected.",
   },
 ];
+
+/** Honest product limits (from live site) — shown under FAQ. */
+window.AH_LIMITS = [
+  "Ships for Linux (.deb), Windows (Setup.exe), and macOS (.dmg). First launch on Windows/macOS may show SmartScreen / Gatekeeper until you confirm Open / Run.",
+  "Hub pins are Arattai only while WhatsApp Safe Mode is on (default). WhatsApp Hub pins require turning Safe Mode off.",
+  "Hub does not forward messages between WhatsApp and Arattai.",
+  "Aspera AI works on WhatsApp, Arattai, Gmail, and Zoho Mail. WhatsApp uses clipboard Summarize while Safe Mode is on. Hub never auto-sends.",
+  "Notes is a copy pad — you paste yourself; Hub never sends from Notes.",
+  "Chrome extensions come from the Chrome Web Store into Hub guest apps.",
+  "Hardware acceleration is off on Linux so Hub starts reliably on Mint.",
+  "Low Memory Mode is optional — leave it off on fast 16 GB desks if you want every warm app at full speed.",
+];

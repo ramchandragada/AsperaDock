@@ -40,5 +40,13 @@
       document.querySelectorAll("#faq-list details").forEach((d) => (d.open = false));
     });
     render();
+
+    const limits = document.getElementById("faq-limits");
+    if (limits && window.AH_LIMITS) {
+      limits.innerHTML =
+        "<h3 style=\"margin:1.5rem 0 0.65rem;font-size:1.05rem\">Honest limits</h3><ul style=\"margin:0;padding-left:1.2rem;color:var(--muted);font-size:0.92rem\">" +
+        AH_LIMITS.map((l) => "<li style=\"margin-bottom:0.35rem\">" + l + "</li>").join("") +
+        "</ul>";
+    }
   });
 })();

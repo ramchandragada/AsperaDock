@@ -51,6 +51,7 @@ window.AH_SETTINGS = [
     fields: [
       { type: "check", id: "aiOn", label: "Enable AI", value: true },
       { type: "select", id: "catchLang", label: "Catch me up language", options: ["English", "Hindi", "Marathi", "Bengali", "Telugu", "Tamil", "Gujarati", "Kannada", "Odia", "Malayalam"], value: "English" },
+      { type: "note", label: "Extra languages", value: "Summarize / Polish / Suggest: English plus up to two selected Indian languages (default Hindi + Marathi)." },
       { type: "text", id: "provider", label: "Primary provider (demo)", value: "Gemini" },
       { type: "note", label: "Failover order", value: "Gemini → Sarvam → Grok → DeepSeek → SambaNova → OpenRouter → Anthropic" },
     ],
@@ -105,6 +106,7 @@ window.AH_SETTINGS = [
     title: "Compatibility",
     fields: [
       { type: "check", id: "hw", label: "Hardware acceleration", value: false },
+      { type: "note", label: "Linux note", value: "Hardware acceleration defaults off on Linux so Hub starts reliably on Mint." },
       { type: "check", id: "hidpi", label: "HiDPI", value: true },
       { type: "check", id: "media", label: "Media keys", value: true },
       { type: "select", id: "links", label: "Link handling", options: ["Hub tab", "Default browser", "Ask", "Block"], value: "Ask" },

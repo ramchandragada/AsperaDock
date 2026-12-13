@@ -41,7 +41,14 @@ Reference demo HTML / Rebuild Spec PDF / original app screenshots were **not pre
 - Shortcut key capture only while Edit is active (does not steal browser chords globally).
 - Performance Lighthouse scores were **not** measured in this environment (no Lighthouse CLI run); see PERFORMANCE.md.
 
+## Cross-check vs product extract (0.5.116)
+
+Confirmed aligned: 25 FAQ, 23 comparison rows, 12 Settings panels, AI failover order, five polish intents, CRM glance fields (no Amount/Probability), warm defaults 5/7, hibernate ~45m, dock max 10, Zoho DCs, release file patterns.
+
+Synced after extract: Zoho apps warm-by-default copy, AI “up to two Indian languages”, Linux hardware-acceleration-off note, FAQ honest-limits list.
+
 ## Application notes (not fixed — website-only project)
 
 - Premises Zoho API field name for some orgs may still need confirmation from live CRM metadata (office labels “Allocated” / MG Road).
 - macOS / Windows remain preview-oriented relative to Linux `.deb` fleet line per existing docs.
+- `Aspera-Hub.html` / Rebuild Spec PDF still not on disk (brief-only); closest materials remain `website/` + app shell.

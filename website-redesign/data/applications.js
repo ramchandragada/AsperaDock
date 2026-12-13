@@ -51,7 +51,7 @@ window.AH_APPS = [
     icon: "assets/brands/zoho-crm.png",
     caps: ["Right-click lookup", "Fleet credentials", "Open in browser"],
     accounts: "Local or company fleet config",
-    memory: "Warm-eligible",
+    memory: "Warm by default (draft safety)",
     limits: "Optional integration; glance fields depend on Zoho",
   },
   {
@@ -62,7 +62,7 @@ window.AH_APPS = [
     icon: "assets/brands/zoho-books.svg",
     caps: ["Catalog app", "Link handling", "Per-app zoom"],
     accounts: "Zoho session",
-    memory: "Hibernates when idle",
+    memory: "Warm by default",
     limits: "Curated catalog only",
   },
   {
@@ -71,9 +71,9 @@ window.AH_APPS = [
     domain: "workdrive.zoho.in",
     purpose: "Files and team folders",
     icon: "assets/brands/zoho-workdrive.svg",
-    caps: ["Downloads shelf", "Open in Hub tab"],
+    caps: ["Downloads shelf", "Open in Hub tab", "Writer/Sheet as Hub tabs"],
     accounts: "Zoho session",
-    memory: "Hibernates when idle",
+    memory: "Warm by default",
     limits: "Curated catalog only",
   },
   {
@@ -82,9 +82,9 @@ window.AH_APPS = [
     domain: "one.zoho.in",
     purpose: "Zoho suite launcher",
     icon: "assets/brands/zoho-one.png",
-    caps: ["Suite entry", "Per-app zoom"],
+    caps: ["Suite entry", "Links open as Hub tabs"],
     accounts: "Zoho session",
-    memory: "Hibernates when idle",
+    memory: "Warm by default",
     limits: "Curated catalog only",
   },
 ];
