@@ -1,0 +1,121 @@
+.settings-shell {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: 420px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  color: #111;
+  font-family: var(--font-ui);
+}
+
+.settings-hd {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: #0d1a38;
+  color: #e8edf8;
+}
+
+.settings-hd .title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 750;
+  font-size: 0.95rem;
+}
+
+.settings-hd .save {
+  background: #2563eb;
+  color: #fff;
+  padding: 0.35rem 0.85rem;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.settings-nav {
+  background: #f8fafc;
+  border-right: 1px solid #e5e7eb;
+  padding: 0.5rem;
+  overflow: auto;
+}
+
+.settings-nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: #334155;
+}
+
+.settings-nav button.active {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.settings-main {
+  padding: 1rem 1.15rem;
+  overflow: auto;
+}
+
+.settings-field {
+  display: grid;
+  grid-template-columns: 1fr minmax(140px, 220px);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.88rem;
+}
+
+.settings-field.note {
+  grid-template-columns: 1fr;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.settings-field select,
+.settings-field input[type="text"],
+.settings-field input[type="number"] {
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+  background: #fff;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 720px) {
+  .settings-shell {
+    grid-template-columns: 1fr;
+  }
+  .settings-nav {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .settings-nav button {
+    white-space: nowrap;
+    width: auto;
+  }
+  .settings-field {
+    grid-template-columns: 1fr;
+  }
+}

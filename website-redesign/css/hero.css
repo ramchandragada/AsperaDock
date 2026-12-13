@@ -1,0 +1,142 @@
+.hero {
+  position: relative;
+  padding: clamp(0.75rem, 2vw, 1.75rem) 0 clamp(1.25rem, 3vw, 2.5rem);
+  overflow: hidden;
+  min-height: min(88vh, 52rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+@media (max-height: 800px) and (min-width: 1024px) {
+  .hero {
+    min-height: auto;
+    padding-top: 0.5rem;
+  }
+  .hero-content {
+    margin-bottom: 0.85rem !important;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+  }
+  .hero .lede {
+    font-size: 1.05rem;
+  }
+}
+
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-sky img,
+.hero-sky svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 52rem;
+  margin: 0 auto 1.75rem;
+}
+
+.hero h1 {
+  margin: 0.35rem 0 0.9rem;
+}
+
+.hero h1 .serif {
+  color: var(--violet-bright);
+  display: inline;
+}
+
+.hero .lede {
+  margin: 0 auto 0.75rem;
+}
+
+.hero-support {
+  margin: 0 auto 1.35rem;
+  color: var(--ink);
+  font-weight: 650;
+  font-size: var(--text-small);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.hero-platforms {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-platforms span {
+  opacity: 0.45;
+  margin: 0 0.35rem;
+}
+
+.hero-demo-wrap {
+  position: relative;
+  z-index: 2;
+  width: min(100% - (var(--gutter) * 2), 68rem);
+  margin: 0.5rem auto 0;
+  perspective: 1400px;
+}
+
+.hero-demo-wrap .hub-window {
+  transform: translateY(0);
+  animation: heroRise 0.9s var(--ease) both;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-demo-wrap .hub-window {
+    animation: none;
+  }
+}
+
+.hero-explore {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.hero-explore a {
+  color: var(--muted);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.hero-explore a:hover {
+  color: var(--violet);
+}

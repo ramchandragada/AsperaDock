@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9BFF5"/>
+      <stop offset="28%" stop-color="#DDD6FF"/>
+      <stop offset="55%" stop-color="#F3EEFF"/>
+      <stop offset="78%" stop-color="#FFF4E2"/>
+      <stop offset="100%" stop-color="#FFDFD6"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B8A6F0"/>
+      <stop offset="100%" stop-color="#9B86E0"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B74DC"/>
+      <stop offset="100%" stop-color="#6A52C4"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5C48B8"/>
+      <stop offset="100%" stop-color="#3F328C"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="78%" cy="28%" r="18%">
+      <stop offset="0%" stop-color="#FFF8EE" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#FFE8C8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFE8C8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1440" height="820" fill="url(#sky)"/>
+  <circle cx="1120" cy="210" r="200" fill="url(#sun)"/>
+  <!-- far ridge -->
+  <path fill="url(#far)" opacity="0.55" d="M-40 520 C120 420 200 460 320 400 C420 350 500 430 620 380 C740 330 820 410 960 360 C1100 310 1200 400 1480 340 L1480 820 L-40 820 Z"/>
+  <!-- mid ridge -->
+  <path fill="url(#mid)" opacity="0.82" d="M-40 580 C80 500 180 540 280 470 C400 390 520 520 660 450 C800 380 900 500 1040 430 C1180 360 1300 470 1480 410 L1480 820 L-40 820 Z"/>
+  <!-- near ridge -->
+  <path fill="url(#near)" d="M-40 650 C100 560 220 620 340 560 C480 480 600 620 760 560 C900 510 1000 600 1140 540 C1280 480 1360 580 1480 530 L1480 820 L-40 820 Z"/>
+  <rect y="780" width="1440" height="40" fill="#FAF9FF" opacity="0.35"/>
+</svg>

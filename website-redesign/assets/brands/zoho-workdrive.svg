@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Zoho WorkDrive">
+  <rect width="24" height="24" rx="5" fill="#00A7B5"/>
+  <path fill="#fff" d="M4.5 8.2c0-1.1.9-2 2-2H10l1.6 1.6H17.5c1.1 0 2 .9 2 2v7.2c0 1.1-.9 2-2 2h-11c-1.1 0-2-.9-2-2V8.2z"/>
+  <path fill="#00A7B5" d="M7.2 12.2h9.6v1.6H7.2zm0 3h6.2v1.5H7.2z" opacity=".85"/>
+</svg>
