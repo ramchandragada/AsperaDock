@@ -1,0 +1,13 @@
+---
+description: Demo website is separate from asperahub.com and the Electron app — never mix them
+alwaysApply: true
+---
+
+# Demo website isolation (standing)
+
+When the user asks for **demo website** work (feature explorers, interactive marketing experiments, “Inside Aspera Hub” demos):
+
+- Edit **only** `demo-website/` (or a path the user names as the demo).
+- **Do not** change `website/` (live asperahub.com), Electron `src/`, `package.json` version, fleet-api, or app packaging for demo requests.
+- **Do not** merge demo-only commits into a release that ships Hub unless the user explicitly asks to promote demo work to the live site.
+- Remember this for the rest of this project: demo ≠ production site ≠ app.
