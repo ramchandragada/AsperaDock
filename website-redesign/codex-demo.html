@@ -129,10 +129,8 @@ aside .label{font-size:10px}
 .heading{padding:18px 24px;border-bottom:1px solid #e9e5f2}
 .heading strong{font-size:18px}
 #preview{color:#5836cd;font-size:14px;font-weight:750}
-.settingsGrid{display:grid;grid-template-columns:235px 1fr;min-height:568px}
-#categories{background:#f2effb;padding:16px 12px}
-#categories button{display:flex;justify-content:start;width:100%;font-size:14px;border-radius:10px;padding:12px;font-weight:650;text-align:left}
-#categories button[aria-pressed=true]{color:#5532c6;background:#e2dafa}
+/* settingsGrid Hub-accurate below */
+/* categories styled with Hub-accurate vertical bar below */
 #panel{padding:28px 32px}
 #panel h3{font-size:24px;letter-spacing:-1px}
 .hint{padding:13px 18px;background:#eef9f6;color:#235d55;border-radius:12px;font-size:14px;line-height:1.6}
@@ -388,10 +386,61 @@ html{scroll-padding-top:78px}
 #demo .workspace{grid-template-columns:46px 29% minmax(0,1fr);min-height:456px;display:grid}
 #demo .workspace.left{grid-template-columns:64px 42px 28% minmax(0,1fr)}
 .left #dock{flex-direction:column;background:var(--dock);padding:8px 3px;margin:0}
-#rail{display:flex;flex-direction:column;align-items:center;background:#f5f4f2;padding:18px 0;gap:22px;color:#565857}
-#rail button{width:33px;height:33px}
-#rail button:first-child{border-radius:50%;background:#e7e7e6;color:#141414}
-#rail button:last-child{margin-top:auto}
+#rail{display:flex;flex-direction:column;align-items:center;background:#f0f2f5;padding:10px 0 12px;gap:2px;color:#54656f;border-right:1px solid #e9edef}
+#rail .wa-rail-top,#rail .wa-rail-mid,#rail .wa-rail-bot{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+#rail .wa-rail-mid{margin-top:8px;padding-top:10px;border-top:1px solid #d1d7db;width:70%}
+#rail .wa-rail-bot{margin-top:auto;gap:10px;padding-top:8px}
+#rail button{position:relative;width:40px;height:40px;border-radius:12px;color:#54656f;display:grid;place-items:center}
+#rail button:hover{background:#e9edef}
+#rail button[aria-pressed=true]{background:#d9fdd3;color:#008069}
+#rail button svg{width:22px;height:22px}
+#rail button .badge{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#25d366;color:#fff;font:700 10px/16px system-ui,sans-serif}
+#rail button .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#25d366;box-shadow:0 0 0 2px #f0f2f5}
+#rail #railAsperaAi{padding:0}
+#rail #railAsperaAi img{width:26px;height:26px;border-radius:8px;display:block}
+#rail #railAvatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#94a3b8,#64748b);color:#fff;font:700 12px/1 system-ui,sans-serif}
+#hubMenuPop{position:fixed;z-index:120;top:56px;right:24px;width:min(280px,92vw);background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.22);padding:8px 0;display:none;max-height:min(78vh,640px);overflow:auto}
+#hubMenuPop.open{display:block}
+#hubMenuPop .hm-sec{padding:4px 0}
+#hubMenuPop .hm-label{padding:6px 14px 4px;font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8}
+#hubMenuPop button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 14px;font:500 13.5px/1.25 system-ui,sans-serif;color:#1e293b;background:transparent;border:0;cursor:pointer}
+#hubMenuPop button:hover{background:#f1f5f9}
+#hubMenuPop button svg{width:16px;height:16px;flex:none;color:#475569}
+#hubMenuPop hr{border:0;border-top:1px solid #eef2f7;margin:6px 0}
+#hubMenuPop .hm-foot{padding:8px 14px 4px;font:500 11px/1.45 system-ui,sans-serif;color:#94a3b8}
+#toolbox .tool-close{border:1px solid #e5e7eb;background:#fff;border-radius:10px;padding:8px 12px;font:700 13px system-ui,sans-serif;color:#334155;cursor:pointer}
+#toolbox.wide{width:min(560px,94%)}
+#toolbox .ai-inbox .section-label,#toolbox .notes-layout .section-label{font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#64748b;margin:12px 0 6px}
+#toolbox .ai-inbox textarea{min-height:110px}
+#toolbox .ai-skills{background:#f8fafc;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;margin:10px 0}
+#toolbox .ai-skills label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer}
+#toolbox .attach-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+#toolbox .attach-row .drop-hint{color:#64748b;font-size:12px;font-weight:600}
+#toolbox .notes-layout{display:grid;grid-template-columns:minmax(140px,168px) 1fr;gap:12px;min-height:280px}
+#toolbox .notes-list-pane{display:flex;flex-direction:column;gap:8px;min-height:0}
+#toolbox .notes-list{flex:1;min-height:120px;color:#94a3b8;font-size:12px;font-weight:600;padding:8px 4px}
+#toolbox .notes-editor{display:flex;flex-direction:column;gap:8px;min-height:0}
+#toolbox .notes-editor .title-in{font-weight:700}
+#toolbox .notes-editor textarea{flex:1;min-height:160px}
+#toolbox .notes-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#toolbox .notes-actions .danger{color:#b91c1c;background:#fef2f2}
+#categories .cat-label{margin:0 8px 8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#94a3b8}
+#categories{background:#f7f8fa;padding:12px 8px 16px;border-right:1px solid #e5e7eb}
+#categories button{display:block;width:100%;text-align:left;border:none;background:transparent;color:#1e293b;border-radius:8px;padding:8px 10px;font-size:13px;font-weight:500;cursor:pointer;line-height:1.25}
+#categories button:hover{background:rgba(15,23,42,.06)}
+#categories button[aria-pressed=true]{background:rgba(14,116,144,.14);color:#0e7490;font-weight:600;box-shadow:inset 3px 0 0 #0e7490}
+.settingsGrid{display:grid;grid-template-columns:200px 1fr;min-height:568px;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;background:#fff}
+#panel{padding:22px 28px;background:#fff}
+.setting.switch-row{justify-content:flex-start}
+.setting .toggle{width:42px;height:24px;border-radius:999px;background:#cbd5e1;position:relative;flex:none}
+.setting .toggle.on{background:#7c3aed}
+.setting .toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.setting .toggle.on::after{left:21px}
+.ai-failover{border:1px solid #e5e7eb;border-radius:12px;padding:12px;margin-top:8px;background:#f8fafc}
+.ai-failover .prov{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}
+.ai-failover .ok{color:#15803d;font-size:12px;font-weight:700}
+.lang-tags{display:flex;gap:8px;flex-wrap:wrap}
+.lang-tags span{padding:6px 10px;border-radius:8px;background:#eef2ff;color:#3730a3;font-size:12px;font-weight:700}
 #demo .list{min-height:0;padding:14px 10px;border-color:#e6e6e6}
 #demo .list .line{padding:0 6px 12px;color:#149c51}
 #demo .row{padding:10px 7px;font-size:14px;gap:10px}
@@ -578,8 +627,18 @@ html{scroll-padding-top:78px}
 /* Real Hub Top layout: no Hub icon rail — webviews are full-bleed */
 #demo .workspace{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important}
 #demo .workspace.left{grid-template-columns:64px minmax(0,30%) minmax(0,1fr)!important}
-#demo .workspace:not(.left) #rail{display:none!important}
-#demo .workspace.left #rail{display:none!important}
+#demo .workspace #rail{display:flex}
+#demo .workspace.mail-mode #rail,
+#demo .workspace.books-mode #rail,
+#demo .workspace.arattai-mode #rail{display:none!important}
+#demo .workspace{grid-template-columns:52px minmax(0,30%) minmax(0,1fr)!important}
+#demo .workspace.left{grid-template-columns:64px 52px minmax(0,28%) minmax(0,1fr)!important}
+#demo .workspace.mail-mode,
+#demo .workspace.books-mode,
+#demo .workspace.arattai-mode{grid-template-columns:minmax(0,1fr)!important}
+#demo .workspace.left.mail-mode,
+#demo .workspace.left.books-mode,
+#demo .workspace.left.arattai-mode{grid-template-columns:64px minmax(0,1fr)!important}
 #demo .workspace.mail-mode,
 #demo .workspace.books-mode,
 #demo .workspace.arattai-mode{grid-template-columns:minmax(0,1fr)!important}
@@ -636,6 +695,8 @@ html{scroll-padding-top:78px}
 <button id="zmail" class="zmail brand-tile" title="ZMail 2" aria-label="ZMail 2"><img src="assets/brands/zoho-mail.png" alt=""><span class="label">ZMail 2</span><i>2</i></button>
 </div>
 <button id="aiLogo" class="chrome-brand" title="Open Aspera AI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#9db7ff"/><path d="M16 35 21 23 26 35Z" fill="#d7e2ff"/></svg> ASPERA <span class="ai-hint">AI</span></button>
+<button id="notesBtn" class="icon-btn" aria-label="Notes" title="Notes — copy links and repeated text"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></button>
+
 <div class="chrome-cluster">
 <button id="chromeMenu" aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
 <button id="web" aria-label="Search" title="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
@@ -660,11 +721,27 @@ html{scroll-padding-top:78px}
 <button id="extensions" aria-label="Extensions" title="Extensions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></button>
 <button id="bell" aria-label="Notifications" title="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></button>
 <button id="shortcuts" hidden aria-hidden="true"></button><button id="profileMark" aria-label="Hub menu" title="Hub menu"><svg viewBox="0 0 40 40" aria-hidden="true" width="18" height="18"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#9db7ff"/><path d="M16 35 21 23 26 35Z" fill="#d7e2ff"/></svg></button>
+<div id="hubMenuPop" role="menu" aria-label="Aspera Hub menu" hidden></div>
+
 
 </div>
 <div class="pins" id="pins"></div><div class="workspace" id="workspaceRoot"><div class="app-stage" id="appStage" hidden></div>
-<div id="rail"><button id="railBell" aria-label="Messages" title="Messages"><svg aria-hidden="true" class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg> </button><button id="phoneRail" aria-label="Call" title="Call"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /> </svg> </button><button id="railSearch" aria-label="Web search" title="Web search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg> </button><button aria-label="Switch contact" title="Switch contact" id="switch"><svg aria-hidden="true" class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg> </button>
-<button aria-label="Settings" title="Settings" id="settings"><svg aria-hidden="true" class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /> </svg> </button><button aria-label="Demo guide" title="Demo guide" data-open="guide"><svg aria-hidden="true" class="lucide lucide-circle-help" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg> </button></div>
+<div id="rail" aria-label="WhatsApp navigation">
+<div class="wa-rail-top">
+<button type="button" id="railChats" aria-label="Chats" title="Chats" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg><span class="badge">13</span></button>
+<button type="button" id="phoneRail" aria-label="Calls" title="Calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.68 2.35a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.75.32 1.54.55 2.35.68A2 2 0 0 1 22 16.92z"/></svg></button>
+<button type="button" id="railStatus" aria-label="Status" title="Status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3"/></svg><span class="dot" aria-hidden="true"></span></button>
+<button type="button" id="railChannels" aria-label="Channels" title="Channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10c1.5 0 2.5.8 3 1.5.5-.7 1.5-1.5 3-1.5"/></svg><span class="dot" aria-hidden="true"></span></button>
+<button type="button" id="railCommunities" aria-label="Communities" title="Communities"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
+</div>
+<div class="wa-rail-mid">
+<button type="button" id="railAsperaAi" aria-label="Aspera AI" title="Aspera AI"><img src="assets/brands/aspera-ai.svg" alt=""></button>
+</div>
+<div class="wa-rail-bot">
+<button type="button" id="railStickers" aria-label="Stickers" title="Stickers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 21h10a4 4 0 0 0 4-4V7"/></svg></button>
+<button type="button" id="railAvatar" aria-label="Profile" title="Profile">RG</button>
+</div>
+</div>
 <div class="list" id="listRoot" data-kind="whatsapp"><div class="line"><span id="title">WhatsApp</span><svg aria-hidden="true" class="lucide lucide-messages-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg> </div><input type="search" id="chatFind" placeholder="Search chats" aria-label="Search chats"><div id="chatFilter"></div><div id="contacts"></div></div>
 <div class="room" id="roomRoot" data-kind="whatsapp"><div class="person" id="person"></div>
 <div class="messages" id="messages"></div><div id="deal" class="deal"></div>
@@ -769,10 +846,10 @@ html{scroll-padding-top:78px}
 <p>Explore the twelve Settings panels. Changes here apply only to this sample workspace.</p>
 <div id="explorer">
 <div class="line heading"><strong><svg aria-hidden="true" class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /> </svg>  Settings</strong><button id="preview">View workspace <svg aria-hidden="true" class="lucide lucide-arrow-up-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg> </button></div>
-<div class="settingsGrid">
-<div id="categories" aria-label="Settings categories"></div>
+<div class="settingsGrid" id="settingsPanel">
+<div id="categories" aria-label="Settings categories"><div class="cat-label">Categories</div></div>
 <section id="panel">
-<div class="hint">For individual apps, right-click the dock icon to change the name, sound or Keep warm setting.</div>
+<div class="hint">These are <strong>global</strong> dock settings. To change one app (sound, name, hibernate…), <strong>right-click</strong> that app's icon.</div>
 <h3 id="category">General</h3>
 <div id="options"></div>
 </section>
@@ -806,7 +883,7 @@ html{scroll-padding-top:78px}
 <div class="footLinks"><a href="#features">Features</a><a href="#explorer">Settings</a><a href="#crm-desk">CRM glance</a><a href="#apps">Apps</a><a href="#idea">Memory</a><a href="#shortcuts">Shortcuts</a><a href="#compare">Compare</a><a href="#build">Build &amp; contribute</a><a href="#install">Download guide</a><a href="#faq">FAQ</a></div>
 <footer><a href="#top" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#805bff"/><path d="M16 35 21 23 26 35Z" fill="#bc92ff"/></svg> Aspera Hub</a><span>© 2026 Aspera Technologies · Demo</span></footer>
 <dialog id="toolbox" aria-labelledby="toolTitle">
-<div class="line"><h3 id="toolTitle"></h3><button aria-label="Close" id="dismiss"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg> </button></div>
+<div class="line"><div><h3 id="toolTitle"></h3><p class="hint" id="toolMeta" style="margin:4px 0 0;display:none"></p></div><button aria-label="Close" id="dismiss" class="tool-close">Close</button></div>
 <div id="bodyPanel"></div>
 <small role="status" id="feedback"></small>
 </dialog>
@@ -1030,7 +1107,7 @@ function reveal(el){
  el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 byId('try').onclick=()=>{stage=0;render();reveal(byId('next'));byId('next').focus({preventScroll:true})};
-byId('switch').onclick=()=>{const n=threadsForProfile().length;current=(current+1)%n;stage=0;render()};
+if(byId('switch')) byId('switch').onclick=()=>{const n=threadsForProfile().length;current=(current+1)%n;stage=0;render()};
 byId('reset').onclick=()=>{layout('top');general.querySelectorAll('select').forEach(el=>el.selectedIndex=0);general.querySelector('#hide').checked=false;applySettings();current=0;mail=false;stage=0;render()};
 
 
@@ -1064,22 +1141,51 @@ const categories={
  'Add apps':{'Messaging':'WhatsApp and Arattai','Email':'Gmail and Zoho Mail','Zoho workspace':'CRM, Books, WorkDrive and One','Named profiles':'Add up to ten catalog apps and name each account separately.'}
 };
 const general=document.createElement('div');
-general.innerHTML='<label class="setting">Theme<select id="theme"><option>Light</option><option>Dark</option><option>System</option></select></label><label class="setting">App spacing<select id="spacing"><option>Standard</option><option>Ultra compact</option></select></label><label class="setting">App icon size<select id="size"><option>Standard</option><option>Small</option></select></label><label class="setting">Hide app labels<input id="hide" type="checkbox"></label><div class="setting"><small>The desktop app also offers second-row wrapping, active app titles, menu auto-hide and badge removal in Focus mode.</small></div>';
+general.innerHTML='<p style="margin:0 0 12px;font-size:13px;color:#64748b">Product site: <a href="https://asperahub.com">asperahub.com</a></p>'
++'<label class="setting">Theme<select id="theme"><option>System</option><option>Light</option><option>Dark</option></select></label>'
++'<label class="setting">App spacing<select id="spacing"><option>Ultra compact</option><option>Standard</option></select><small>Controls the space and tile width between apps. Use Ultra compact on small screens.</small></label>'
++'<label class="setting">App icon size<select id="size"><option>Small</option><option>Standard</option></select><small>Small icons fit more apps on laptops and low-res Mint displays.</small></label>'
++'<label class="setting">Display active app in window title<select id="activeTitle"><option>Disabled</option><option>Enabled</option></select></label>'
++'<label class="setting">Hide apps labels<input id="hide" type="checkbox"></label>'
++'<label class="setting switch-row"><span class="toggle" id="wrapToggle" role="switch" aria-checked="false"></span><span>Wrap apps onto a second row instead of scrolling</span></label>'
++'<label class="setting switch-row"><span class="toggle on" id="menuToggle" role="switch" aria-checked="true"></span><span>Auto-hide menu bar · Alt key to display<small>File, Edit, View, Window, Tools and Help</small></span></label>'
++'<label class="setting switch-row"><span class="toggle" id="focusBadgeToggle" role="switch" aria-checked="false"></span><span>Remove all badges when Focus mode is active</span></label>';
+const asperaAiPanel=document.createElement('div');
+asperaAiPanel.innerHTML='<p style="font-size:14px;line-height:1.55;color:#334155;margin:0 0 14px">Works in WhatsApp, Arattai, Gmail, and Zoho Mail. Use Gemini, Grok, Anthropic, and more — your keys stay on this PC.</p>'
++'<label class="setting switch-row"><span>Enable Aspera AI</span><span class="toggle on" id="aiEnable" role="switch" aria-checked="true"></span></label>'
++'<label class="setting">Catch me up language<select id="catchLang"><option>English</option><option>Hindi</option><option>Marathi</option></select></label>'
++'<div class="setting" style="flex-direction:column;align-items:flex-start"><div>Also include in Summarize / Refine / Suggest reply</div><div class="lang-tags"><span>English</span><span>Hindi (हिन्दी)</span><span>Marathi (मराठी)</span></div></div>'
++'<div class="ai-failover"><div class="line" style="display:flex;justify-content:space-between;align-items:center"><strong>Failover order</strong><button type="button" id="resetProviders">Reset to default</button></div>'
++'<div class="prov"><input type="checkbox" checked disabled /><strong>Google Gemini</strong><span class="ok">API key saved</span><button type="button">Edit</button><button type="button">Delete</button>'
++'<label style="margin-left:auto">Model<select><option>Auto (best available for this key)</option></select></label>'
++'<button type="button">Refresh models</button></div></div>';
+
 const options=byId('options');
 function showPanel(name){
  byId('category').textContent=name;
- for(const item of byId('categories').children)item.setAttribute('aria-pressed',item.textContent===name);
+ for(const item of byId('categories').querySelectorAll('button'))item.setAttribute('aria-pressed',item.textContent===name);
  options.replaceChildren();
- if(name==='General'){options.append(general);return}
- for(const [title,description] of Object.entries(categories[name])){
+ if(name==='General'){options.append(general);wireToggles(general);return}
+ if(name==='Aspera AI'){options.append(asperaAiPanel);wireToggles(asperaAiPanel);return}
+ for(const [title,description] of Object.entries(categories[name]||{})){
   const row=document.createElement('div');
   row.className='setting';
   row.innerHTML='<div>'+title+'<small>'+description+'</small></div>';
   options.append(row);
  }
 }
+function wireToggles(root){
+ root.querySelectorAll('.toggle').forEach(el=>{
+  el.onclick=()=>{
+   const on=!el.classList.contains('on');
+   el.classList.toggle('on',on);
+   el.setAttribute('aria-checked',on?'true':'false');
+  };
+ });
+}
 for(const name of Object.keys(categories)){
  const item=document.createElement('button');
+ item.type='button';
  item.textContent=name;
  item.onclick=()=>showPanel(name);
  byId('categories').append(item);
@@ -1088,15 +1194,15 @@ showPanel('General');
 function applySettings(){
  const theme=general.querySelector('#theme').value;
  workspace.classList.toggle('dark',theme==='Dark'||(theme==='System'&&matchMedia('(prefers-color-scheme: dark)').matches));
- workspace.classList.toggle('smallIcons',general.querySelector('#size').selectedIndex===1);
- workspace.classList.toggle('compact',general.querySelector('#spacing').selectedIndex===1);
+ workspace.classList.toggle('smallIcons',general.querySelector('#size').selectedIndex===0);
+ workspace.classList.toggle('compact',general.querySelector('#spacing').selectedIndex===0);
  const hide=general.querySelector('#hide').checked;
  workspace.classList.toggle('hideLabels',hide);
  byId('demo').querySelectorAll('.label').forEach(label=>label.hidden=hide);
 }
 general.onchange=applySettings;
 byId('preview').onclick=()=>reveal(byId('demo'));
-byId('settings').onclick=()=>{showPanel('General');reveal(byId('explorer'))};
+if(byId('settings')) byId('settings').onclick=()=>{showPanel('General');reveal(byId('settingsPanel')||byId('categories'));};
 const keys={'Ctrl+1…9':'Jump to an app','Ctrl+Tab':'Next app','Ctrl+/':'Quick search','Ctrl+F':'Find in page','Ctrl+E':'Web search','Ctrl+Shift+N':'Notes','Ctrl+Shift+D':'Focus mode','Ctrl+Shift+M':'Mute','Ctrl+Shift+H':'Hibernate background apps','Ctrl+Shift+L':'Lock workspace','Ctrl+,':'Settings','Ctrl+R':'Reload','Ctrl+P':'Print','Ctrl++ / −':'Zoom in or out','Ctrl+0':'Actual size','Alt+← / →':'Back or forward'};
 for(const [key,action] of Object.entries(keys))byId('keys').insertAdjacentHTML('beforeend','<kbd>'+key+'</kbd><span>'+action+'</span>');
 const stories=Array.from(document.querySelectorAll('.story'));
@@ -1153,6 +1259,13 @@ const area=byId('bodyPanel');
 const feedback=byId('feedback');
 function openTool(title,markup){
  byId('toolTitle').textContent=title;
+ const meta=byId('toolMeta');
+ if(meta){
+  if(title==='Aspera AI'){meta.style.display='block';meta.textContent='Paste or attach → Run → copy result back';}
+  else if(title==='Notes'){meta.style.display='block';meta.textContent='Copy, then paste where you want. Hub never sends.';}
+  else{meta.style.display='none';meta.textContent='';}
+ }
+ byId('toolbox').classList.toggle('wide', title==='Aspera AI' || title==='Notes' || title.indexOf('Aspera AI')===0);
  area.innerHTML=markup;
  feedback.textContent='';
  if(!panel.open)panel.showModal();
@@ -1200,29 +1313,175 @@ function chooseTone(){
  }
 }
 function ai(skill='Summarize',source='Text'){
- openTool('Aspera AI','<p>Explore prewritten examples. Everything stays in this demo.</p><div class="tray" id="skills"></div><div id="material"></div><button class="primary" id="run"><svg aria-hidden="true" class="lucide lucide-sparkles" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /> </svg>  Run Aspera AI</button>');
- for(const name of Object.keys(samples)){
-  const button=document.createElement('button');
-  button.textContent=name;
-  button.setAttribute('aria-pressed',name===skill);
-  button.onclick=()=>ai(name);
-  byId('skills').append(button);
+ const skillMap={Summarize:'summarize','Polish draft':'refine','Suggest reply':'suggest-reply'};
+ const selected=skillMap[skill]||'summarize';
+ openTool('Aspera AI',
+  '<div class="ai-inbox">'
+  
+  +'<div class="section-label">Your text (or paste a screenshot)</div>'
+  +'<textarea id="inboxText" placeholder="Paste text, or attach a PDF/image for Summarize."></textarea>'
+  +'<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px">'
+  +'<button type="button" id="inboxPaste">Paste from clipboard</button>'
+  +'<button type="button" id="inboxClear">Clear text</button></div>'
+  +'<div class="section-label">Or attach a file (Summarize)</div>'
+  +'<div class="attach-row"><button type="button" id="inboxAttach">Upload PDF / image…</button>'
+  +'<input type="file" id="inboxFile" accept=".pdf,application/pdf,image/*" hidden />'
+  +'<span class="drop-hint">or drop a file / paste a screenshot</span></div>'
+  +'<div class="ai-skills" role="radiogroup" aria-label="Aspera AI skill">'
+  +'<div class="section-label" style="margin-top:0">What do you need?</div>'
+  +'<label><input type="radio" name="inboxSkill" value="Summarize"'+(selected==='summarize'?' checked':'')+'/> Summarize</label>'
+  +'<label><input type="radio" name="inboxSkill" value="Polish draft"'+(selected==='refine'?' checked':'')+'/> Polish draft</label>'
+  +'<label><input type="radio" name="inboxSkill" value="Suggest reply"'+(selected==='suggest-reply'?' checked':'')+'/> Suggest reply</label>'
+  +'</div><div class="actions" style="margin-top:8px"><button class="primary" id="run">Run Aspera AI</button></div>'
+  +'<p class="hint" id="inboxStatus">Screenshot on clipboard — click Paste from clipboard to attach it for Summarize.</p></div>');
+ byId('toolbox').classList.add('wide');
+ const box=byId('inboxText');
+ if(source==='PDF') box.value='Agenda.pdf · 11:00 Account setup · 11:15 Live demo · 11:45 Questions';
+ else if(source==='Screenshot') box.value='Chat screenshot · Monday update! We’ll start at noon instead of 11. Please use the same link.';
+ else if(skill!=='Summarize') box.value=samples[skill]||'';
+ else box.value='';
+ byId('inboxPaste').onclick=async()=>{
+  try{box.value=await navigator.clipboard.readText();byId('inboxStatus').textContent='Pasted from clipboard.';}
+  catch{byId('inboxStatus').textContent='Clipboard blocked in this browser — type or use a sample.';box.value=samples.Summarize;}
+ };
+ byId('inboxClear').onclick=()=>{box.value='';byId('inboxStatus').textContent='Text cleared.';};
+ byId('inboxAttach').onclick=()=>byId('inboxFile').click();
+ byId('inboxFile').onchange=()=>{
+  const f=byId('inboxFile').files&&byId('inboxFile').files[0];
+  if(!f)return;
+  byId('inboxStatus').textContent='Attached '+f.name+' · Summarize selected.';
+  const sum=document.querySelector('input[name=inboxSkill][value="Summarize"]');
+  if(sum) sum.checked=true;
+ };
+ byId('run').onclick=()=>{
+  const picked=[...document.querySelectorAll('input[name=inboxSkill]')].find(r=>r.checked);
+  const skillName=(picked&&picked.value)||'Summarize';
+  if(!box.value.trim() && skillName!=='Summarize'){byId('inboxStatus').textContent='Paste a draft first.';return;}
+  if(!box.value.trim()) box.value=samples.Summarize;
+  results(skillName, byId('tone')&&byId('tone').value, box.value.trim().length>80?'Text':source);
+ };
+}
+function openNotes(){
+ openTool('Notes',
+  '<div class="notes-layout"><div class="notes-list-pane">'
+  +'<input type="search" id="noteSearch" placeholder="Search notes…" aria-label="Search notes" />'
+  +'<button type="button" class="primary" id="noteNew">New note</button>'
+  +'<div class="notes-list" id="noteList">No notes yet.</div></div>'
+  +'<div class="notes-editor">'
+  +'<input class="title-in" id="noteTitle" type="text" placeholder="Title (optional)" maxlength="80" />'
+  +'<textarea id="noteBody" placeholder="Links, addresses, or text you send often…"></textarea>'
+  +'<div class="notes-actions">'
+  +'<button type="button" class="primary" id="noteCopy">Copy</button>'
+  +'<button type="button" id="noteCopyAll">Copy title + text</button>'
+  +'<button type="button" class="danger" id="noteDelete">Delete</button></div>'
+  +'<p class="hint" id="noteStatus">Click New note, paste a link or repeated text, then Copy.</p>'
+  +'</div></div>');
+ byId('toolbox').classList.add('wide');
+ const notes=JSON.parse(sessionStorage.getItem('ahDemoNotes')||'[]');
+ let active=-1;
+ const list=byId('noteList');
+ const paint=()=>{
+  const q=(byId('noteSearch').value||'').toLowerCase();
+  const filtered=notes.map((n,i)=>({n,i})).filter(({n})=>!q||(n.title+n.body).toLowerCase().includes(q));
+  if(!filtered.length){list.textContent=notes.length?'No matches.':'No notes yet.';return;}
+  list.replaceChildren();
+  filtered.forEach(({n,i})=>{
+   const b=document.createElement('button');
+   b.type='button';
+   b.style.cssText='display:block;width:100%;text-align:left;padding:8px 9px;border-radius:8px;margin-bottom:4px;background:'+(i===active?'rgba(37,99,235,.12)':'transparent');
+   b.innerHTML='<strong style="display:block;font-size:13px">'+(n.title||'Untitled')+'</strong><small style="color:#64748b">'+(n.body||'').slice(0,48)+'</small>';
+   b.onclick=()=>{active=i;byId('noteTitle').value=n.title||'';byId('noteBody').value=n.body||'';paint();};
+   list.append(b);
+  });
+ };
+ const saveActive=()=>{
+  if(active<0)return;
+  notes[active]={title:byId('noteTitle').value,body:byId('noteBody').value};
+  sessionStorage.setItem('ahDemoNotes',JSON.stringify(notes));
+  paint();
+ };
+ byId('noteNew').onclick=()=>{
+  notes.unshift({title:'',body:''});active=0;
+  sessionStorage.setItem('ahDemoNotes',JSON.stringify(notes));
+  byId('noteTitle').value='';byId('noteBody').value='';paint();
+  byId('noteStatus').textContent='New note — paste a link or repeated text, then Copy.';
+ };
+ byId('noteTitle').oninput=saveActive;
+ byId('noteBody').oninput=saveActive;
+ byId('noteSearch').oninput=paint;
+ byId('noteCopy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(byId('noteBody').value||'');byId('noteStatus').textContent='Copied.';feedback.textContent='Copied to clipboard.';}
+  catch{byId('noteStatus').textContent='Copy blocked — select text manually.';}
+ };
+ byId('noteCopyAll').onclick=async()=>{
+  const t=[byId('noteTitle').value,byId('noteBody').value].filter(Boolean).join('\n\n');
+  try{await navigator.clipboard.writeText(t);byId('noteStatus').textContent='Copied title + text.';}
+  catch{byId('noteStatus').textContent='Copy blocked.';}
+ };
+ byId('noteDelete').onclick=()=>{
+  if(active<0){byId('noteStatus').textContent='Nothing to delete.';return;}
+  notes.splice(active,1);active=-1;
+  sessionStorage.setItem('ahDemoNotes',JSON.stringify(notes));
+  byId('noteTitle').value='';byId('noteBody').value='';paint();
+  byId('noteStatus').textContent='Note deleted.';
+ };
+ paint();
+}
+function openHubMenu(anchor){
+ const pop=byId('hubMenuPop');
+ if(!pop)return;
+ if(pop.classList.contains('open')){pop.classList.remove('open');pop.hidden=true;return;}
+ const ico=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+ pop.innerHTML=
+  '<div class="hm-sec"><div class="hm-label">Presence</div>'
+  +'<button type="button" data-hm="focus">'+ico('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>')+' Focus mode</button>'
+  +'<button type="button" data-hm="mute">'+ico('<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>')+' Mute</button></div><hr/>'
+  +'<div class="hm-sec"><div class="hm-label">Aspera AI</div>'
+  +'<button type="button" data-hm="ai">'+ico('<path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/><circle cx="12" cy="12" r="3"/>')+' Aspera AI…</button>'
+  +'<button type="button" data-hm="catch">'+ico('<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>')+' Catch me up</button>'
+  +'<button type="button" data-hm="ai-settings">'+ico('<path d="m12 3 1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3Z"/>')+' AI settings</button></div><hr/>'
+  +'<div class="hm-sec"><div class="hm-label">Current app</div>'
+  +'<button type="button" data-hm="copy-link">'+ico('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>')+' Copy link</button>'
+  +'<button type="button" data-hm="ram">'+ico('<rect x="4" y="4" width="16" height="16" rx="2.5"/><rect x="9" y="9" width="6" height="6" rx="1"/>')+' Free RAM</button></div><hr/>'
+  +'<div class="hm-sec"><div class="hm-label">Workspace</div>'
+  +'<button type="button" data-hm="notes">'+ico('<path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/>')+' Notes…</button>'
+  +'<button type="button" data-hm="profiles">'+ico('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>')+' Profiles</button></div><hr/>'
+  +'<button type="button" data-hm="lock">'+ico('<rect x="4" y="10.5" width="16" height="10.5" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>')+' Lock Hub</button><hr/>'
+  +'<button type="button" data-hm="settings">'+ico('<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/>')+' Settings</button>'
+  +'<button type="button" data-hm="shortcuts">'+ico('<rect x="2" y="6" width="20" height="13" rx="2"/>')+' Keyboard shortcuts</button>'
+  +'<button type="button" data-hm="connect">'+ico('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.4c.9.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/>')+' Open Aspera Connect…</button>'
+  +'<button type="button" data-hm="updates">'+ico('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>')+' Check for updates</button>'
+  +'<button type="button" data-hm="site">'+ico('<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>')+' asperahub.com</button>'
+  +'<button type="button" data-hm="about">'+ico('<circle cx="12" cy="12" r="9"/><path d="M12 16v-5"/><path d="M12 8h.01"/>')+' About Aspera Hub</button>'
+  +'<div class="hm-foot">Aspera Hub 0.5.116<br>asperahub.com</div>';
+ pop.hidden=false;pop.classList.add('open');
+ if(anchor&&anchor.getBoundingClientRect){
+  const r=anchor.getBoundingClientRect();
+  const w=Math.min(280, window.innerWidth*0.92);
+  let left=Math.min(r.right-w, window.innerWidth-w-8);
+  left=Math.max(8,left);
+  let top=r.bottom+6;
+  pop.style.left=left+'px';
+  pop.style.right='auto';
+  pop.style.top=top+'px';
  }
- const material=byId('material');
- if(skill==='Summarize'){
-  material.innerHTML='<label>Sample input<select id="inputKind"><option>Text</option><option>PDF</option><option>Screenshot</option></select></label>';
-  byId('inputKind').value=source;
-  byId('inputKind').onchange=e=>ai(skill,e.target.value);
- }
- const text=source==='PDF'?'Agenda.pdf · 11:00 Account setup · 11:15 Live demo · 11:45 Questions':source==='Screenshot'?'Chat screenshot · Monday update! We’ll start at noon instead of 11. Please use the same link.':samples[skill];
- const preview=document.createElement('p');
- preview.className='hint';
- preview.textContent=text;
- material.append(preview);
- if(skill==='Polish draft'){
-  material.insertAdjacentHTML('beforeend','<label>Style<select id="tone">'+Object.keys(tones).map(t=>'<option>'+t+'</option>').join('')+'</select></label>');
- }
- byId('run').onclick=()=>results(skill,byId('tone')?.value,source);
+ pop.onclick=(e)=>{
+  const btn=e.target.closest('button[data-hm]');
+  if(!btn)return;
+  const a=btn.dataset.hm;
+  pop.classList.remove('open');pop.hidden=true;
+  if(a==='ai'||a==='catch') ai('Summarize');
+  else if(a==='notes') openNotes();
+  else if(a==='ai-settings'||a==='settings'){showPanel(a==='ai-settings'?'Aspera AI':'General');reveal(byId('settingsPanel')||byId('categories'));}
+  else if(a==='site') location.href='https://asperahub.com';
+  else if(a==='copy-link'){navigator.clipboard&&navigator.clipboard.writeText('https://web.whatsapp.com').catch(()=>{});feedback.textContent='Link copied (demo).';}
+  else {
+   const msgs={focus:'Focus mode · Preview only',mute:'Mute · Preview only',ram:'Freed idle RAM · Preview only',profiles:'Profiles · Preview only',lock:'Workspace locked · Preview only',shortcuts:'Shortcuts · Preview only',connect:'Aspera Connect · Preview only',updates:'Up to date · Preview only',about:'Aspera Hub 0.5.116 · asperahub.com'};
+   feedback.textContent=msgs[a]||'Preview only';
+  }
+ };
+ const onDoc=(ev)=>{if(!pop.contains(ev.target)&&ev.target!==anchor&&!(anchor&&anchor.contains&&anchor.contains(ev.target))){pop.classList.remove('open');pop.hidden=true;document.removeEventListener('click',onDoc,true);}};
+ setTimeout(()=>document.addEventListener('click',onDoc,true),0);
 }
 function results(skill,tone,source='Text'){
  const texts=skill==='Polish draft'?tones[tone]:skill==='Summarize'?[summaries[source]]:['Yes, I’ll join on Monday at 11 AM.','हाँ, मैं सोमवार सुबह 11 बजे शामिल होऊँगा।','हो, मी सोमवारी सकाळी ११ वाजता सहभागी होईन.'];
@@ -1254,6 +1513,8 @@ function contextActions(){
  byId('lookup').onclick=()=>{panel.close();byId('crm').click()};
 }
 byId('aiLogo').onclick=()=>ai();
+if(byId('notesBtn')) byId('notesBtn').onclick=()=>openNotes();
+if(byId('railAsperaAi')) byId('railAsperaAi').onclick=()=>ai();
 byId('actions').onclick=contextActions;
 byId('polish').onclick=chooseTone;
 for(const id of ['messages','draft']){
@@ -1732,7 +1993,8 @@ try{
  byId('plus').onclick=()=>{const el=byId('actual'); el.textContent=(Math.min(150, parseInt(el.textContent,10)+10))+'%'};
  byId('minus').onclick=()=>{const el=byId('actual'); el.textContent=(Math.max(70, parseInt(el.textContent,10)-10))+'%'};
  byId('chromeMenu').onclick=()=>byId('aiLogo').click();
- byId('profileMark').onclick=()=>byId('aiLogo').click();
+ byId('profileMark').onclick=(e)=>{e.stopPropagation();openHubMenu(byId('profileMark'));};
+ if(byId('chromeMenu')) byId('chromeMenu').onclick=(e)=>{e.stopPropagation();openHubMenu(byId('chromeMenu'));};
  byId('lockBtn').onclick=()=>{if(typeof feedback!=='undefined'&&feedback) feedback.textContent='Workspace locked · Preview only'};
  byId('downloads').onclick=()=>{const a=byId('apps'); if(a) reveal(a)};
  byId('extensions').onclick=()=>{if(typeof feedback!=='undefined'&&feedback) feedback.textContent='Extensions · Preview only'};
@@ -1760,7 +2022,7 @@ function populatePins(){
 populatePins();
 byId('reset').addEventListener('click',()=>{populatePins();positionDock();loadProfile(0)});
 byId('backChat').onclick=()=>{const n=threadsForProfile().length;current=(current+n-1)%n;stage=0;render()};
-byId('forwardChat').onclick=()=>byId('switch').click();
+byId('forwardChat').onclick=()=>byId('switch')&&byId('switch').click();
 byId('reloadChat').onclick=()=>render();
 byId('addDock').onclick=()=>reveal(byId('apps'));
 if(byId('phoneRail')) byId('phoneRail').onclick=()=>byId('phone').click();
