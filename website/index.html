@@ -1515,8 +1515,11 @@ function openLicense(){
  filterStories();
  byId('source').querySelector('details').open=true;
 }
-document.querySelector('a[href="#source"]').onclick=openLicense;
-if(location.hash==='#source')openLicense();
+(function(){
+ const srcLink=document.querySelector('a[href="#source"], a[href="#build"], a[href="#mission"]');
+ if(srcLink) srcLink.onclick=openLicense;
+ if(location.hash==='#source' || location.hash==='#build') openLicense();
+})();
 document.querySelectorAll('#feature-10 .sample strong').forEach(shortcut=>{
  const parts=shortcut.textContent.split(' + ');
  shortcut.replaceChildren();
