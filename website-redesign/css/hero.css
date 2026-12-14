@@ -104,9 +104,15 @@
   perspective: 1400px;
 }
 
-.hero-demo-wrap .hub-window {
+/* Animate the stable wrapper once — never .hub-window (it is rebuilt on every demo interaction). */
+.hero-demo-wrap > [data-hub-root] {
   transform: translateY(0);
   animation: heroRise 0.9s var(--ease) both;
+}
+
+.hero-demo-wrap .hub-window {
+  opacity: 1;
+  transform: none;
 }
 
 @keyframes heroRise {
@@ -121,8 +127,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-demo-wrap .hub-window {
+  .hero-demo-wrap > [data-hub-root] {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 

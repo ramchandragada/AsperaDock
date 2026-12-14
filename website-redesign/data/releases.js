@@ -1,39 +1,42 @@
-/** Demo-only release block — no live GitHub metadata on this staging site. */
+/** Staging release config — real installer links; chat/CRM demo content stays fictional. */
 (function (global) {
-  var VERSION = "9.9.9-demo";
+  var VERSION = "0.5.116";
+  var REPO = "ramchandragada/AsperaDock";
+  var BASE = "https://github.com/" + REPO + "/releases/download/v" + VERSION + "/";
+
   global.ASPERA_HUB_SITE = {
     version: VERSION,
     sampleMode: true,
-    demoOnly: true,
-    repo: "demo/aspera-hub-sample",
-    githubUrl: "#demo-source",
-    releasesUrl: "#demo-releases",
+    demoOnly: false,
+    repo: REPO,
+    githubUrl: "https://github.com/" + REPO,
+    releasesUrl: "https://github.com/" + REPO + "/releases",
     trust: {
       stars: "—",
-      downloadsLabel: "Sample installers (demo)",
-      officesLine: "Fictional desk scenarios only",
+      downloadsLabel: "GitHub Releases",
+      officesLine: "Interactive demo uses fictional desk scenarios",
     },
     downloads: {
       linux: {
         file: "asperadock_" + VERSION + "_amd64.deb",
-        url: "#demo-download-linux",
-        label: ".deb · sample package name",
-        shortLabel: "Sample .deb",
-        status: "demo",
+        url: BASE + "asperadock_" + VERSION + "_amd64.deb",
+        label: ".deb · Mint · Ubuntu · Debian",
+        shortLabel: "Download .deb",
+        status: "primary",
       },
       windows: {
         file: "AsperaHubSetup-" + VERSION + ".exe",
-        url: "#demo-download-windows",
-        label: "Setup-" + VERSION + ".exe · sample",
-        shortLabel: "Sample Setup.exe",
-        status: "demo",
+        url: BASE + "AsperaHubSetup-" + VERSION + ".exe",
+        label: "Setup-" + VERSION + ".exe · 64-bit",
+        shortLabel: "Download Setup.exe",
+        status: "available",
       },
       macos: {
         file: "AsperaHub-macOS-" + VERSION + ".dmg",
-        url: "#demo-download-macos",
-        label: ".dmg · sample disk image",
-        shortLabel: "Sample .dmg",
-        status: "demo",
+        url: BASE + "AsperaHub-macOS-" + VERSION + ".dmg",
+        label: ".dmg · Apple Silicon · Install Aspera Hub",
+        shortLabel: "Download .dmg",
+        status: "available",
       },
     },
     aiFailoverOrder: [

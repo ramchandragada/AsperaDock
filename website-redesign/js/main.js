@@ -60,7 +60,7 @@
       { id: "fleet", title: "Fleet CRM secrets", body: "Company fleets can keep Zoho credentials on a server-side proxy. Devices enroll with one-time invites and can be revoked." },
       { id: "updates", title: "Update integrity", body: "Updates verify with SHA-256. Installer signing is a separate platform consideration. Hub can jump directly to latest." },
       { id: "errors", title: "Error reporting", body: "Defaults follow the app implementation (Sentry available). Local-only reporting is available in Settings." },
-      { id: "oss", title: "Open-source transparency", body: "The real Hub ships under MIT. This localhost page uses #demo-source placeholders instead of live repository links." },
+      { id: "oss", title: "Open-source transparency", body: "MIT-licensed source on GitHub. Audit, modify, and redistribute under the license terms." },
     ];
     const grid = document.getElementById("security-grid");
     const detail = document.getElementById("security-detail");
@@ -85,9 +85,9 @@
         const os = tab.dataset.buildOs;
         const pre = document.getElementById("build-cmd");
         if (!pre) return;
-        const common = `# Sample commands — fictional repo URL for this staging demo
-git clone https://demo.asperahub.local/sample/aspera-hub.git
-cd aspera-hub
+        const common = `# Clone the MIT-licensed source
+git clone https://github.com/ramchandragada/AsperaDock.git
+cd AsperaDock
 
 # Install deps and run in development
 npm ci
