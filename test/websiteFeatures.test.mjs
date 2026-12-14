@@ -117,15 +117,31 @@ test('website download filenames track the const version', () => {
   assert.ok(m, 'index.html must define const version');
   const version = m[1];
   const esc = version.replace(/\./g, '\\.');
-  // Hardcoded release URLs (JS-independent) must match const version
+  // Linux .deb and macOS .dmg track const version. Windows Setup is published
+  // on its own pipeline and can lag; the href must still be a real release file.
+  assert.equal(version, pkg.version);
   assert.match(html, new RegExp(`asperadock_${esc}_amd64\\.deb`));
-  assert.match(html, new RegExp(`AsperaHubSetup-${esc}\\.exe`));
   assert.match(html, new RegExp(`AsperaHub-macOS-${esc}\\.dmg`));
+  assert.match(html, /AsperaHubSetup-\d+\.\d+\.\d+\.exe/);
   assert.match(html, /id="platformSha"/);
   assert.match(html, /sha256:'[a-f0-9]{64}'/);
   assert.doesNotMatch(html, /Offline release preview/);
   assert.ok(pkg.version, 'package.json version present');
 });
+test('header nav omits Memory, Settings map, Shortcuts, and duplicate Download link', () => {
+  const nav = html.match(/<header>[\s\S]*?<nav>([\s\S]*?)<\/nav>/)?.[1] || '';
+  assert.doesNotMatch(nav, /Memory/);
+  assert.doesNotMatch(nav, /Settings map/);
+  assert.doesNotMatch(nav, /Shortcuts/);
+  assert.doesNotMatch(nav, />Download</);
+  assert.match(nav, /Who it/);
+  assert.match(nav, /Interactive demo/);
+  assert.match(nav, /Features/);
+  assert.match(nav, /Requirements/);
+  assert.match(nav, /FAQ/);
+  assert.match(html, /header>[\s\S]*?<button class="pill" data-open="download">/);
+});
+
 test('website and product copy never mention Electron by name', () => {
   assert.doesNotMatch(html, /Electron/i);
   const about = fs.readFileSync(path.join(root, 'src/aboutCopy.js'), 'utf8');

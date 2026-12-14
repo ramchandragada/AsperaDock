@@ -5,9 +5,9 @@
 Several WhatsApp, Arattai, Gmail and Zoho Mail accounts in one window. Free (MIT) for Linux, Windows, and macOS. No Hub account. **Macs are Apple Silicon only — Intel is not supported yet.**
 
 [![Website](https://img.shields.io/badge/site-asperahub.com-5b3fd6)](https://asperahub.com)
-[![Linux .deb](https://img.shields.io/badge/Download-Linux_.deb-111111)](https://github.com/ramchandragada/AsperaDock/releases/latest/download/asperadock_0.5.119_amd64.deb)
+[![Linux .deb](https://img.shields.io/badge/Download-Linux_.deb-111111)](https://github.com/ramchandragada/AsperaDock/releases/latest/download/asperadock_0.5.120_amd64.deb)
 [![Windows .exe](https://img.shields.io/badge/Download-Windows_.exe-0078D4)](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHubSetup-0.5.116.exe)
-[![macOS .dmg](https://img.shields.io/badge/Download-macOS_Apple_Silicon_.dmg-000000)](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHub-macOS-0.5.116.dmg)
+[![macOS .dmg](https://img.shields.io/badge/Download-macOS_Apple_Silicon_.dmg-000000)](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.120/AsperaHub-macOS-0.5.120.dmg)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE)
 
 Website: [asperahub.com](https://asperahub.com) · Install steps: [asperahub.com/download](https://asperahub.com/download/) · Releases: [GitHub Releases](https://github.com/ramchandragada/AsperaDock/releases/latest)
@@ -20,11 +20,11 @@ If this replaces a row of browser profiles, [star the repo](https://github.com/r
 
 | Platform | Installer | Notes |
 |----------|-----------|--------|
-| **Linux** | [`asperadock_0.5.119_amd64.deb`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.119/asperadock_0.5.119_amd64.deb) | Mint, Ubuntu, Debian · amd64 |
+| **Linux** | [`asperadock_0.5.120_amd64.deb`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.120/asperadock_0.5.120_amd64.deb) | Mint, Ubuntu, Debian · amd64 |
 | **Windows** | [`AsperaHubSetup-0.5.116.exe`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHubSetup-0.5.116.exe) | Windows 10/11 x64. Not code-signed — SmartScreen may warn |
-| **macOS** | [`AsperaHub-macOS-0.5.116.dmg`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHub-macOS-0.5.116.dmg) | **Apple Silicon only.** Intel Macs are not supported yet. Not notarized — Gatekeeper may need Open Anyway |
+| **macOS** | [`AsperaHub-macOS-0.5.120.dmg`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.120/AsperaHub-macOS-0.5.120.dmg) | **Apple Silicon only.** Intel Macs are not supported yet. Not notarized — Gatekeeper may need Open Anyway |
 
-The Linux file above matches the current `v0.5.119` release. Windows and macOS files are the ones named in [`latest.json`](https://github.com/ramchandragada/AsperaDock/releases/latest/download/latest.json) and can lag a build until those installers are republished. Install steps, including SmartScreen and Gatekeeper: [asperahub.com/download](https://asperahub.com/download/).
+The Linux and macOS files above match the current `v0.5.120` release. The Windows Setup in [`latest.json`](https://github.com/ramchandragada/AsperaDock/releases/latest/download/latest.json) is still 0.5.116 until that installer is republished. Install steps, including SmartScreen and Gatekeeper: [asperahub.com/download](https://asperahub.com/download/).
 
 Support is [GitHub Issues](https://github.com/ramchandragada/AsperaDock/issues). This repo does not publish a public support email (`package.json` has an author name and site, and no address). Do not invent one.
 
