@@ -126,6 +126,23 @@ test('website download filenames track the const version', () => {
   assert.doesNotMatch(html, /Offline release preview/);
   assert.ok(pkg.version, 'package.json version present');
 });
+test('website and product copy never mention Electron by name', () => {
+  assert.doesNotMatch(html, /Electron/i);
+  const about = fs.readFileSync(path.join(root, 'src/aboutCopy.js'), 'utf8');
+  assert.doesNotMatch(about, /Electron \$\{|`Electron |Electron \$\{/);
+  assert.doesNotMatch(about, /Electron \$\{electronVersion\}|`Electron /);
+  const settingsHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.doesNotMatch(settingsHtml, /Electron/i);
+  const updateNotes = fs.readFileSync(path.join(root, 'src/updateNotes.js'), 'utf8');
+  assert.doesNotMatch(
+    updateNotes,
+    /Electron is bundled|includes Electron|Electron runtime is bundled(?![\s\S]*replace)/i,
+  );
+  // Dialog copy itself must not advertise Electron
+  assert.match(updateNotes, /The package is about 85 MB\./);
+  assert.doesNotMatch(updateNotes, /85 MB \(Electron/);
+});
+
 test('website lists system requirements for Linux, Windows, and macOS', () => {
   assert.match(html, /id="requirements"/);
   assert.match(html, /System <em>requirements\.<\/em>/);

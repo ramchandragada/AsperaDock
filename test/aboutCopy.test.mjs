@@ -28,11 +28,12 @@ test('early contributors stay alphabetical and under the 25-name cap', () => {
 
 test('About text lists contributors as alphabetical', () => {
   const detail = aboutDetailText({
-    electronVersion: '1.0.0',
     chromeVersion: '2.0.0',
   });
   assert.match(detail, /Early contributors \(alphabetical order\):/);
   assert.match(detail, /Website: https:\/\/asperahub\.com/);
+  assert.match(detail, /Chromium 2\.0\.0/);
+  assert.doesNotMatch(detail, /Electron/i);
   const amar = detail.indexOf('Amar Vallakati');
   const annapurna = detail.indexOf('Annapurna Margam');
   const arati = detail.indexOf('Arati Gandhal');

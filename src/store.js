@@ -143,7 +143,7 @@ export const DEFAULTS = {
   errorReportEmail: '',
 
   /**
-   * Seamless self-update via GitHub Releases (incl. bundled Electron runtime).
+   * Seamless self-update via GitHub Releases (full Hub package).
    * Empty updateFeedUrl → https://github.com/ramchandragada/AsperaDock/releases/latest/download
    */
   autoUpdateEnabled: true,

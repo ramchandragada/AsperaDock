@@ -300,7 +300,7 @@ const body = [
   '- **macOS (preview):** `AsperaHub-macOS-<version>.dmg` when attached by the macOS workflow.',
   '- Linux `.deb` remains the primary / fleet release.',
   '',
-  '_Electron runtime is bundled — users never update Electron separately._',
+  '_The installer is a full Aspera Hub package — update Hub only; no separate runtime install._',
 ].join('\n');
 
 const existing = ghPipe(['release', 'view', tag, '--repo', GITHUB_SLUG]);

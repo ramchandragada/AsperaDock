@@ -80,7 +80,7 @@ npm start
 
 Requires Node.js 18+ (22 recommended).
 
-On some Linux setups Electron’s `chrome-sandbox` needs root permissions. `npm start` passes `--no-sandbox` for easy local development. Packaged Linux builds also use Chromium flags tuned for Mint/Cinnamon/XFCE fleets (GPU off, reliable start on thin clients).
+On some Linux setups the bundled `chrome-sandbox` helper needs root permissions. `npm start` passes `--no-sandbox` for easy local development. Packaged Linux builds also use Chromium flags tuned for Mint/Cinnamon/XFCE fleets (GPU off, reliable start on thin clients).
 
 ## Package
 

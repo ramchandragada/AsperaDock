@@ -177,7 +177,6 @@ test('junk chat names reject unread badges mistaken for contacts', () => {
 
 test('about copy honours Cursor, Linux, Linus, and free forever', () => {
   const detail = aboutDetailText({
-    electronVersion: '1.2.3',
     chromeVersion: '4.5.6',
   });
   assert.match(detail, /Aspera Technologies Pte Ltd/i);
@@ -186,5 +185,6 @@ test('about copy honours Cursor, Linux, Linus, and free forever', () => {
   assert.match(detail, /Linus Torvalds/i);
   assert.match(detail, /open source/i);
   assert.match(detail, /100% free/i);
-  assert.match(detail, /Electron 1\.2\.3/);
+  assert.match(detail, /Chromium 4\.5\.6/);
+  assert.doesNotMatch(detail, /Electron/i);
 });
