@@ -1,13 +1,22 @@
 # Aspera Hub
 
-**Multi WhatsApp, Arattai, Gmail & Zoho in one light desktop workspace.**  
-Free forever (MIT) for **Linux**, **Windows**, and **macOS (Apple Silicon)**.
+**The WhatsApp-first work desk for people who also live in Zoho.**  
+Free forever (MIT) for **Linux**, **Windows**, and **macOS (Apple Silicon — not Intel)**.
 
-🌐 **Website:** [asperahub.com](https://asperahub.com)  
-📦 **Downloads:** [GitHub Releases](https://github.com/ramchandragada/AsperaDock/releases/latest)  
+[![Download Linux](https://img.shields.io/badge/Download-Linux_.deb-5033a2)](https://github.com/ramchandragada/AsperaDock/releases/latest)
+[![Download Windows](https://img.shields.io/badge/Download-Windows_.exe-5033a2)](https://github.com/ramchandragada/AsperaDock/releases/latest)
+[![Download macOS](https://img.shields.io/badge/Download-macOS_.dmg-5033a2)](https://github.com/ramchandragada/AsperaDock/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+🌐 **Website:** [asperahub.com](https://asperahub.com) · guides for [multiple WhatsApp](https://asperahub.com/multiple-whatsapp-accounts/), [Arattai](https://asperahub.com/arattai-desktop/), [compare](https://asperahub.com/compare/)  
+📦 **Downloads:** [GitHub Releases](https://github.com/ramchandragada/AsperaDock/releases/latest) · [asperahub.com/download](https://asperahub.com/download/)  
 💬 **Issues / community:** [github.com/ramchandragada/AsperaDock/issues](https://github.com/ramchandragada/AsperaDock/issues)
 
+⭐ **Star the repo if Hub helps your desk** — it helps others find a free Zoho + WhatsApp alternative to paid aggregators.
+
 ![Aspera Hub workspace](docs/images/asperahub-desktop.png)
+
+> Screenshot: replace/update `docs/images/asperahub-desktop.png` when you capture a fresh desk.
 
 ## Download
 
