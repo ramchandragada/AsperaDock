@@ -1,9 +1,9 @@
 /**
  * Seamless self-update for Aspera Hub.
  *
- * Model: the whole app (including the bundled Electron runtime) is replaced by a
- * new build, so "update Aspera Hub" == "update Electron". Users never manage
- * Electron themselves — every runtime change ships inside an Aspera Hub update.
+ * Model: the whole app (including the bundled desktop runtime) is replaced by a
+ * new build. Users never manage a separate runtime — every change ships inside
+ * an Aspera Hub update.
  *
  * How it works:
  *  - Fetches a small JSON manifest (latest.json) from updateFeedUrl.

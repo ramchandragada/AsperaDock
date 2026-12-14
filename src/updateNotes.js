@@ -1,6 +1,6 @@
 /**
  * Format release notes for update prompts so users know what to check after updating.
- * Pure helpers — no Electron.
+ * Pure helpers — no desktop-shell imports.
  */
 
 /** Strip install boilerplate from GitHub release bodies for dialog display. */
@@ -107,7 +107,7 @@ export function formatUpdatePromptDetail(opts = {}) {
     parts.push(formatDownloadProgressLine(opts.progress));
     parts.push('');
     parts.push(
-      'The package is about 85 MB (Electron is bundled). GitHub downloads can be slow from India even on a fast ISP — Hub resumes if the connection drops.',
+      'The package is about 85 MB. GitHub downloads can be slow from India even on a fast ISP — Hub resumes if the connection drops.',
     );
     parts.push(
       'Click OK and wait — Hub will prompt Install & restart when ready. Or download the .deb in Chrome and install with apt.',

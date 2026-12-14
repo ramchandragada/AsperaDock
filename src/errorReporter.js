@@ -211,7 +211,7 @@ function githubIssuesApi(settings) {
 function formatIssueBody(report) {
   const summary = [
     `**Kind:** \`${report.kind}\``,
-    `**Version:** ${report.app?.version || '?'} (Electron ${report.system?.electron || '?'})`,
+    `**Version:** ${report.app?.version || '?'} (Chromium ${report.system?.chrome || report.system?.electron || '?'})`,
     `**OS:** ${report.system?.platform || '?'} ${report.system?.arch || ''} · ${report.system?.osRelease || ''}`,
     `**When:** ${report.createdAt || ''}`,
     `**Report id:** \`${report.id}\``,
