@@ -123,9 +123,9 @@ export const DEFAULTS = {
    * Preferred: Sentry (paste DSN). Also saves local JSON reports.
    * Fallbacks: GitHub Issues, custom URL, or local-only.
    */
-  errorReportingEnabled: true,
+  errorReportingEnabled: false,
   /** sentry | github | url | none */
-  errorReportTarget: 'sentry',
+  errorReportTarget: 'none',
   /**
    * Sentry DSN override. Empty = use the built-in Aspera Hub project
    * (zarpat/asperadock) from sentryMain.js. ASPERADOCK_SENTRY_DSN wins over both.

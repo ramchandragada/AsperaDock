@@ -86,7 +86,7 @@ module.exports = {
             'Aspera Hub — free Linux company workspace for WhatsApp, Arattai, Google Workspace, and Zoho',
           categories: ['Office', 'Network'],
           section: 'utils',
-          maintainer: 'Aspera <support@aspera.local>',
+          maintainer: 'Aspera Technologies <ramchandragada@users.noreply.github.com>',
           icon: './assets/icon.png',
           // Matches app.setName('asperadock') / --class=asperadock for Mint Cinnamon + XFCE panels.
           desktopTemplate: './packaging/asperadock.desktop.ejs',
