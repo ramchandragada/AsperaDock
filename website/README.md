@@ -7,3 +7,5 @@ Production marketing site for Aspera Hub.
 - Security headers live in `vercel.json`.
 
 Do not resurrect a parallel staging tree as the live site — edit here.
+
+<!-- pages redeploy 20261214082534 -->
