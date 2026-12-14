@@ -39,5 +39,8 @@ test('website download buttons have real hrefs in HTML', () => {
   assert.match(website, /Ferdium \/ Rambox \/ Franz/);
   assert.match(website, /Intel Mac/);
   assert.match(website, /platformSha/);
-  assert.match(website, /assets\/screenshots\/asperahub-desktop\.png/);
+  // Interactive hero demo is the product preview — no duplicate static Hub screenshot.
+  assert.match(website, /id="demo"/);
+  assert.doesNotMatch(website, /id="product-shot"/);
+  assert.doesNotMatch(website, /assets\/screenshots\/asperahub-desktop\.png/);
 });
