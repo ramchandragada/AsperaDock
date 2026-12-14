@@ -335,9 +335,6 @@ html{scroll-padding-top:78px}
 #closingLinks a.primary{text-decoration:none}
 
 /* Live-parity blocks */
-.trust-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;list-style:none;margin:18px auto 0;padding:12px 16px;background:#ffffffb8;border:1px solid #e5e0f2;border-radius:14px;max-width:620px}
-.trust-bar li{font-size:12.5px;color:#5b5670;font-weight:550;display:flex;align-items:center;gap:6px}
-.trust-bar strong{color:#191732;font-weight:800}
 
 .privacy-line{display:flex;align-items:flex-start;gap:10px;margin:14px auto 0;max-width:620px;padding:12px 14px;border-radius:12px;background:#6366f112;border:1px solid #6366f133;font-size:13.5px;line-height:1.55;color:#514d67;text-align:left}
 .privacy-line b{color:#191732;font-weight:700}
@@ -789,12 +786,6 @@ html{scroll-padding-top:78px}
 <h1>One window. <em>In sync.</em></h1>
 <p>Bring WhatsApp, email and Zoho into one desktop workspace. Check a deal without leaving the conversation.</p>
 <div class="buttons"><button class="primary" data-open="download"><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg>  Get Aspera Hub</button><button class="secondary" id="try"><svg aria-hidden="true" class="lucide lucide-circle-play" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /> <circle cx="12" cy="12" r="10" /> </svg>  Try the demo</button></div>
-<ul class="trust-bar" aria-label="Trust signals">
- <li><strong data-trust-stars>—</strong> GitHub stars</li>
- <li><strong data-trust-release>v0.5.116</strong> latest</li>
- <li><strong data-trust-downloads>GitHub Releases</strong></li>
- <li><strong data-trust-offices>Used across Aspera’s own offices</strong></li>
-</ul>
 <div class="privacy-line" role="note"><b>Your chats stay yours.</b> Hub runs on your PC. Optional Aspera AI is bring-your-own-key and never auto-sends.</div>
 <a class="quick" href="#features">Explore all features <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg> </a>
 </div>
@@ -2122,23 +2113,9 @@ systemsUI[0].click();
   if(tag){
    const eye=document.querySelector('#install .eyebrow');
    if(eye) eye.textContent='v'+tag+' · GitHub Releases';
-   const relEl=document.querySelector('[data-trust-release]');
-   if(relEl) relEl.textContent=rel.tag_name||('v'+tag);
   }
-  let dlCount=0;
-  (rel.assets||[]).forEach(a=>{ if(typeof a.download_count==='number') dlCount+=a.download_count; });
-  const dlEl=document.querySelector('[data-trust-downloads]');
-  if(dlEl && dlCount>0) dlEl.textContent=dlCount.toLocaleString()+'+ downloads';
  }catch(_){}
 })();
-fetch('https://api.github.com/repos/ramchandragada/AsperaDock',{headers:{Accept:'application/vnd.github+json'}})
- .then(r=>r.ok?r.json():null)
- .then(repo=>{
-  if(!repo) return;
-  const stars=document.querySelector('[data-trust-stars]');
-  if(stars && typeof repo.stargazers_count==='number') stars.textContent=String(repo.stargazers_count);
- })
- .catch(()=>{});
 (function(){
  const demo=byId('ram-demo');
  if(!demo) return;
