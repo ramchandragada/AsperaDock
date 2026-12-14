@@ -123,3 +123,12 @@ test('website download filenames track the const version', () => {
   assert.match(html, /asperadock_['"]?\+?version/);
   assert.ok(pkg.version, 'package.json version present');
 });
+test('website interactive boot does not bind missing #source nav link', () => {
+  // Cutover removed nav a[href="#source"]; naked .onclick on null aborts FAQ/matrix/catalog init.
+  assert.equal(
+    /document\.querySelector\(['"]a\[href="#source"\]['"]\)\.onclick\s*=/.test(html),
+    false,
+    'unguarded a[href="#source"] onclick must not remain',
+  );
+  assert.match(html, /srcLink\s*=\s*document\.querySelector/);
+});
