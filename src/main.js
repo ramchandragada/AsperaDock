@@ -13452,8 +13452,7 @@ async function showTroubleshooting() {
     message: 'Troubleshooting information',
     detail: [
       `Aspera Hub ${app.getVersion()}`,
-      `Electron ${process.versions.electron}`,
-      `Chrome ${process.versions.chrome}`,
+      `Chromium ${process.versions.chrome}`,
       `Platform ${process.platform} ${process.arch}`,
       `Data folder: ${app.getPath('userData')}`,
     ].join('\n'),
@@ -13661,7 +13660,6 @@ function showAboutDialog() {
       title: 'About Aspera Hub',
       message: `Aspera Hub ${app.getVersion()}`,
       detail: aboutDetailText({
-        electronVersion: process.versions.electron,
         chromeVersion: process.versions.chrome,
       }),
       buttons: ['Website', 'OK'],

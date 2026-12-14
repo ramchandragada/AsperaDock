@@ -54,6 +54,7 @@ test('formatUpdatePromptDetail downloading phase shows progress and size hint', 
   assert.match(detail, /85 MB/);
   assert.match(detail, /Install & restart/);
   assert.match(detail, /What's new in 0\.5\.88/);
+  assert.doesNotMatch(detail, /Electron/i);
 });
 
 test('formatDownloadProgressLine covers starting and retry', () => {

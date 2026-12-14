@@ -1,6 +1,6 @@
 # Aspera Hub architecture
 
-Company multi-app Electron workspace (WhatsApp, Arattai, Gmail, Zoho) on Linux.
+Company multi-app desktop workspace (WhatsApp, Arattai, Gmail, Zoho) on Linux.
 
 ## Runtime shape
 

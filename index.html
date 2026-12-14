@@ -602,17 +602,17 @@
           <label class="switch-row">
             <input id="set-error-reporting" type="checkbox" />
             <span>
-              Automatically collect crash / freeze / error reports
-              <small>Saved locally; sent to Sentry when a DSN is set</small>
+              Send crash / freeze / error reports (off by default)
+              <small>Opt in to upload reports. Local JSON copies stay on this PC either way.</small>
             </span>
           </label>
           <label class="field">
             <span>Report target</span>
             <select id="set-error-target">
-              <option value="sentry">Sentry (recommended)</option>
+              <option value="none">Local only</option>
+              <option value="sentry">Sentry</option>
               <option value="github">GitHub Issues</option>
               <option value="url">Custom HTTPS URL</option>
-              <option value="none">Local only</option>
             </select>
           </label>
           <label class="field">
@@ -623,7 +623,7 @@
               autocomplete="off"
               placeholder="Leave empty = built-in Aspera Hub project"
             />
-            <p class="hint-text">Reports already go to the Aspera Hub Sentry project. Only set this to use a different project.</p>
+            <p class="hint-text">Only used when reporting is on and target is Sentry. Empty uses the built-in Aspera Hub project.</p>
           </label>
           <label class="field">
             <span>GitHub repo (only if target = GitHub)</span>
@@ -660,7 +660,7 @@
             <input id="set-auto-update" type="checkbox" />
             <span>
               Keep Aspera Hub up to date automatically
-              <small>Downloads from GitHub Releases — includes Electron runtime</small>
+              <small>Downloads from GitHub Releases — full app package</small>
             </span>
           </label>
           <label class="switch-row">

@@ -1,6 +1,6 @@
-# Electron / Mint + Zorin + Q4OS + Ubuntu smoke matrix
+# Desktop runtime / Mint + Zorin + Q4OS + Ubuntu smoke matrix
 
-Use this checklist on **Linux Mint XFCE**, **Linux Mint Cinnamon**, **Zorin OS**, **Q4OS Andromeda (Plasma / Trinity)**, and **Ubuntu** after Electron bumps or Hub releases that touch guests, overlays, or downloads.
+Use this checklist on **Linux Mint XFCE**, **Linux Mint Cinnamon**, **Zorin OS**, **Q4OS Andromeda (Plasma / Trinity)**, and **Ubuntu** after desktop-runtime bumps or Hub releases that touch guests, overlays, or downloads.
 
 Local installs only until every row is green.
 
@@ -43,9 +43,9 @@ Local installs only until every row is green.
 | **Plasma compositor off** (`KWIN_COMPOSE=N`) | Opaque floats | Auto one-shot | Same black-menu risk as XFCE. |
 | **Ubuntu GNOME** | Transparent floats OK | Opt-in only | Prefer X11 (`--ozone-platform=x11`) when session is Wayland. |
 
-## Electron status
+## Desktop runtime status
 
-| Electron | Result |
+| Runtime | Result |
 |----------|--------|
 | **37.10.3** | Known good — ship this until matrix re-pass |
 | **42.x** | **Failed** on Mint/Wayland (`Connection reset by peer`). Do not bump without full matrix. |
@@ -60,4 +60,4 @@ Wrapper (`packaging/asperadock-wrapper.sh`) and early `main.js` switches:
 - `--disable-smooth-scrolling` on lean fleet desktops only
 - Always maximize on launch / raise / restore (with delayed re-assert on Zorin/GNOME)
 
-Do **not** bump Electron the same day as navigation-policy or guest-lifecycle changes without a Mint XFCE + Cinnamon (+ Zorin / Q4OS if shipping to that fleet) pass.
+Do **not** bump the desktop runtime the same day as navigation-policy or guest-lifecycle changes without a Mint XFCE + Cinnamon (+ Zorin / Q4OS if shipping to that fleet) pass.

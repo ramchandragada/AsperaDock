@@ -5,7 +5,7 @@
 ```bash
 npm install
 npm start                 # Forge + Vite (may use --no-sandbox on Linux)
-npm test                  # Fast pure unit tests (no Electron window)
+npm test                  # Fast pure unit tests (no app window)
 npm run make              # Package .deb under out/make/
 ```
 
@@ -23,7 +23,7 @@ Ship user-facing changes with a `package.json` version bump in the same commit (
 
 ## Tests / CI
 
-`npm test` runs `node --test test/**/*.mjs` — pure modules only (nav policy, password crypto, Google headers, HTTPS checks). Keep new pure logic out of Electron imports so CI stays fast and does not launch the UI.
+`npm test` runs `node --test test/**/*.mjs` — pure modules only (nav policy, password crypto, Google headers, HTTPS checks). Keep new pure logic free of desktop-shell imports so CI stays fast and does not launch the UI.
 
 ## Architecture notes
 

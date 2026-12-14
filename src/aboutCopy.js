@@ -32,16 +32,11 @@ export function sortedContributors(names = EARLY_CONTRIBUTORS) {
 }
 
 export function aboutDetailText({
-  electronVersion = '',
   chromeVersion = '',
   contributors = EARLY_CONTRIBUTORS,
 } = {}) {
-  const runtime = [
-    electronVersion ? `Electron ${electronVersion}` : '',
-    chromeVersion ? `Chrome ${chromeVersion}` : '',
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  // Do not surface the desktop-shell toolkit name in About — Chromium build is enough.
+  const runtime = chromeVersion ? `Chromium ${chromeVersion}` : '';
 
   const people = sortedContributors(contributors);
   const contributorsBlock =

@@ -7,8 +7,6 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'website/index.html'), 'utf8');
 const vercel = fs.readFileSync(path.join(root, 'website/vercel.json'), 'utf8');
-const siteJs = fs.readFileSync(path.join(root, 'website/site.js'), 'utf8');
-const siteConfig = fs.readFileSync(path.join(root, 'website/site-config.js'), 'utf8');
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 
 const REQUIRED = [
@@ -104,24 +102,82 @@ test('website audit P0 copy and a11y guards', () => {
   assert.match(html, /assets\/og-1200x630\.jpg/);
   assert.match(html, /application\/ld\+json/);
   assert.equal(html.includes('fonts.googleapis.com'), false);
-  // apt copy lives in site.js (filled from site-config / #deb-ver), not inline HTML
-  assert.match(siteJs, /sudo apt install \.\/asperadock_" \+ ver \+ "/);
+  assert.match(html, /sudo apt install/);
   assert.match(html, /id="deb-ver"/);
-  assert.match(html, /site-config\.js/);
-  assert.match(html, /site\.js/);
+  // Single-file production site (no separate site.js / site-config.js)
+  assert.equal(fs.existsSync(path.join(root, 'website/site.js')), false);
+  assert.equal(fs.existsSync(path.join(root, 'website/site-config.js')), false);
   assert.match(vercel, /stale-while-revalidate/);
   assert.match(vercel, /frame-ancestors 'none'/);
+  assert.match(vercel, /Strict-Transport-Security/);
 });
 
-test('website download version lives in site-config only', () => {
-  // package.json = Electron app release. site-config.js = download buttons / filenames.
-  // They can differ briefly (site points at last verified installers while a new app build ships).
-  const m = siteConfig.match(/var VERSION = "(\d+\.\d+\.\d+)"/);
-  assert.ok(m, 'site-config.js must define VERSION');
-  assert.match(siteConfig, /AsperaHubSetup-" \+ VERSION \+ "\.exe/);
-  assert.match(siteConfig, /AsperaHub-macOS-" \+ VERSION \+ "\.dmg/);
-  assert.match(siteConfig, /asperadock_" \+ VERSION \+ "_amd64\.deb/);
-  // No leftover hard-coded release versions in the HTML (only site-config holds them).
-  assert.equal(/\b0\.5\.\d+\b/.test(html), false, 'index.html must not hard-code 0.5.x');
+test('website download filenames track the const version', () => {
+  const m = html.match(/const version=['"](\d+\.\d+\.\d+)['"]/);
+  assert.ok(m, 'index.html must define const version');
+  const version = m[1];
+  const esc = version.replace(/\./g, '\\.');
+  // Hardcoded release URLs (JS-independent) must match const version
+  assert.match(html, new RegExp(`asperadock_${esc}_amd64\\.deb`));
+  assert.match(html, new RegExp(`AsperaHubSetup-${esc}\\.exe`));
+  assert.match(html, new RegExp(`AsperaHub-macOS-${esc}\\.dmg`));
+  assert.match(html, /id="platformSha"/);
+  assert.match(html, /sha256:'[a-f0-9]{64}'/);
+  assert.doesNotMatch(html, /Offline release preview/);
   assert.ok(pkg.version, 'package.json version present');
+});
+test('header nav omits Memory, Settings map, Shortcuts, and duplicate Download link', () => {
+  const nav = html.match(/<header>[\s\S]*?<nav>([\s\S]*?)<\/nav>/)?.[1] || '';
+  assert.doesNotMatch(nav, /Memory/);
+  assert.doesNotMatch(nav, /Settings map/);
+  assert.doesNotMatch(nav, /Shortcuts/);
+  assert.doesNotMatch(nav, />Download</);
+  assert.match(nav, /Who it/);
+  assert.match(nav, /Interactive demo/);
+  assert.match(nav, /Features/);
+  assert.match(nav, /Requirements/);
+  assert.match(nav, /FAQ/);
+  assert.match(html, /header>[\s\S]*?<button class="pill" data-open="download">/);
+});
+
+test('website and product copy never mention Electron by name', () => {
+  assert.doesNotMatch(html, /Electron/i);
+  const about = fs.readFileSync(path.join(root, 'src/aboutCopy.js'), 'utf8');
+  assert.doesNotMatch(about, /Electron \$\{|`Electron |Electron \$\{/);
+  assert.doesNotMatch(about, /Electron \$\{electronVersion\}|`Electron /);
+  const settingsHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  assert.doesNotMatch(settingsHtml, /Electron/i);
+  const updateNotes = fs.readFileSync(path.join(root, 'src/updateNotes.js'), 'utf8');
+  assert.doesNotMatch(
+    updateNotes,
+    /Electron is bundled|includes Electron|Electron runtime is bundled(?![\s\S]*replace)/i,
+  );
+  // Dialog copy itself must not advertise Electron
+  assert.match(updateNotes, /The package is about 85 MB\./);
+  assert.doesNotMatch(updateNotes, /85 MB \(Electron/);
+});
+
+test('website lists system requirements for Linux, Windows, and macOS', () => {
+  assert.match(html, /id="requirements"/);
+  assert.match(html, /System <em>requirements\.<\/em>/);
+  assert.match(html, /Minimum/);
+  assert.match(html, /Full-fledged \/ extreme/);
+  assert.match(html, /Low Memory Mode/);
+  assert.match(html, /2–3 warm apps|2-3 warm apps|2–3 apps/);
+  assert.match(html, /16\s*&nbsp;GB|16\s*GB/);
+  assert.match(html, /5 by default, up to 7|5–7 warm apps|5-7 warm apps/);
+  assert.match(html, /Apple Silicon only/);
+  assert.match(html, /Windows 10 or 11/);
+  assert.match(html, /Linux Mint/);
+  assert.match(html, /What are the system requirements\?/);
+});
+
+test('website interactive boot does not bind missing #source nav link', () => {
+  // Cutover removed nav a[href="#source"]; naked .onclick on null aborts FAQ/matrix/catalog init.
+  assert.equal(
+    /document\.querySelector\(['"]a\[href="#source"\]['"]\)\.onclick\s*=/.test(html),
+    false,
+    'unguarded a[href="#source"] onclick must not remain',
+  );
+  assert.match(html, /srcLink\s*=\s*document\.querySelector/);
 });
