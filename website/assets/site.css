@@ -1,0 +1,68 @@
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/manrope-400.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-500.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/manrope-600.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/manrope-700.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/manrope-800.woff2) format("woff2")}
+@font-face{font-family:Instrument;font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/instrument-serif-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Noto Sans Devanagari";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/noto-sans-devanagari-400.woff2) format("woff2");unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#191732;background:#faf9ff;font:500 17px/1.6 Manrope,Arial,sans-serif}
+a{color:#4c32b0}
+a:hover{color:#2f1d86}
+:focus-visible{outline:3px solid #e58c22;outline-offset:3px}
+img{max-width:100%;height:auto}
+.skip{position:absolute;left:12px;top:-40px;background:#1c1936;color:#fff;padding:8px 12px;border-radius:8px;z-index:5}
+.skip:focus{top:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:22px 6vw}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#191732;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.04em}
+.brand svg{width:32px;height:32px;flex:none}
+.topnav{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:700}
+.topnav a{color:#3d3658;text-decoration:none}
+.hero{background:linear-gradient(#f8f8ff,#e8e3ff 42%,#ffdfd6 78%,#c9b8f6);padding:12px 6vw 48px}
+.hero-inner{max-width:760px;margin:0 auto}
+.crumbs{font-size:13px;font-weight:700;color:#5c5678;margin:0 0 14px}
+.crumbs a{color:#4c32b0;text-decoration:none}
+.eyebrow{font-size:13px;font-weight:700;color:#514575;margin:0 0 8px}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.045em;font-weight:650;margin:0 0 14px}
+h1 em,.prose h2 em{font-family:Instrument,Georgia,serif;font-style:italic;font-weight:400;color:#6743dc}
+.lede{font-size:clamp(18px,2vw,21px);color:#3e3a52;margin:0 0 22px}
+.downloads{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:999px;padding:12px 18px;font-weight:700;font-size:15px}
+.btn-primary{background:linear-gradient(110deg,#7756f6,#5935da);color:#fff;box-shadow:0 5px 18px #502bb633}
+.btn-primary:hover{color:#fff;background:#492acd}
+.btn-quiet{background:#ffffffd0;color:#2a2348;border:1px solid #43289222}
+.btn-quiet:hover{color:#2a2348}
+.fine{font-size:14px;color:#514d67;margin:0}
+.fine a{font-weight:700}
+main{max-width:760px;margin:0 auto;padding:36px 6vw 64px}
+.prose h2{font-size:clamp(28px,4vw,40px);line-height:1.15;letter-spacing:-.04em;font-weight:650;margin:36px 0 10px}
+.prose h3{font-size:22px;margin:28px 0 8px;letter-spacing:-.03em}
+.prose p{margin:0 0 14px}
+.prose ul,.prose ol{margin:0 0 16px;padding-left:1.2em}
+.prose li{margin:0 0 8px}
+.prose table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 18px}
+.prose th,.prose td{border-bottom:1px solid #e4dff2;text-align:left;vertical-align:top;padding:10px 8px}
+.prose th{font-size:13px}
+.note{background:#fff;border:1px solid #e4dff2;border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.cards{display:grid;gap:12px;margin:0 0 16px}
+.card{background:#fff;border:1px solid #e4dff2;border-radius:16px;padding:14px 16px}
+.card h3{margin:0 0 6px}
+.card p{margin:0}
+details{border-bottom:1px solid #e4dff2;padding:12px 0}
+summary{cursor:pointer;font-weight:700}
+summary:hover{color:#4c32b0}
+details p{margin:8px 0 0;color:#3e3a52}
+[lang="hi"]{font-family:"Noto Sans Devanagari",Manrope,Arial,sans-serif}
+.related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.related a{background:#fff;border:1px solid #e4dff2;border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px;font-weight:700}
+.site-footer{border-top:1px solid #e6e1f5;padding:22px 6vw 40px;color:#5c5678;font-size:14px}
+.site-footer .inner{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.site-footer a{font-weight:700}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:#f1ecff;padding:.1em .35em;border-radius:6px}
+@media(max-width:720px){
+  .topnav{display:none}
+  h1{font-size:clamp(34px,10vw,48px)}
+  .prose table{display:block;overflow-x:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -117,10 +117,12 @@ test('website download filenames track the const version', () => {
   assert.ok(m, 'index.html must define const version');
   const version = m[1];
   const esc = version.replace(/\./g, '\\.');
-  // Hardcoded release URLs (JS-independent) must match const version
+  // Linux .deb and macOS .dmg track const version. Windows Setup is published
+  // on its own pipeline and can lag; the href must still be a real release file.
+  assert.equal(version, pkg.version);
   assert.match(html, new RegExp(`asperadock_${esc}_amd64\\.deb`));
-  assert.match(html, new RegExp(`AsperaHubSetup-${esc}\\.exe`));
   assert.match(html, new RegExp(`AsperaHub-macOS-${esc}\\.dmg`));
+  assert.match(html, /AsperaHubSetup-\d+\.\d+\.\d+\.exe/);
   assert.match(html, /id="platformSha"/);
   assert.match(html, /sha256:'[a-f0-9]{64}'/);
   assert.doesNotMatch(html, /Offline release preview/);
