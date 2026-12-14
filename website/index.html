@@ -308,7 +308,8 @@ kbd{background:#eeeafa;padding:6px 10px;border-radius:6px}
 }
 @media(max-width:445px){.zoom{order:2;flex-basis:100%;justify-content:center}}
 html{scroll-padding-top:78px}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth;scroll-padding-top:76px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
 .jump{position:sticky;top:0;z-index:6;display:flex;gap:5px;justify-content:safe center;overflow:auto;background:#faf9fff5;backdrop-filter:blur(16px);padding:10px;border-bottom:1px solid #e3dfef;scrollbar-width:thin}
 .jump a,.switcher button,.footLinks a,#restore,#lean,#addProfile{padding:11px 15px;border-radius:24px;font-size:13px;font-weight:750;white-space:nowrap}
 .jump a[aria-current],.switcher button[aria-pressed=true],#addProfile{background:#282144;color:white}
@@ -867,7 +868,7 @@ html{scroll-padding-top:78px}
 <nav class="jump" aria-label="Explore Hub">
 <a href="#who">Workspace</a><a href="#apps">Apps</a><a href="#idea">Memory</a><a href="#crm-desk">CRM</a><a href="#features">Features</a><a href="#security">Privacy</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
 </nav>
-<main>
+<main id="main">
 <section class="wrap" id="who">
 <div class="line rowHead"><h2>Who it’s <em>for.</em></h2></div>
 <p style="max-width:720px;color:#514d67;line-height:1.55;margin:0 0 8px">One Hub for <b>sales desks and fleets</b> — and for <b>individuals</b> who just want chat + mail in a quiet window that respects RAM.</p>
@@ -898,11 +899,11 @@ html{scroll-padding-top:78px}
 </div>
 <div class="line rowHead" style="margin-top:28px"><h2>Build <em>your desk.</em></h2><div class="switcher" id="audience"><button aria-pressed="true">Personal</button><button>Sales team</button></div></div>
 <p id="scenario" aria-live="polite"></p>
-<p class="apps-dock-note">Curated Aspera catalog — up to <b>10 apps</b> at once, including several of the same one with separate profiles. WhatsApp Safe Mode (default) keeps Hub pins Arattai-only and blocks Hub Forward on WhatsApp.</p>
+<p class="apps-dock-note">Today Hub uses the <b>Aspera catalog only</b> (WhatsApp, Arattai, Gmail, Zoho Mail/CRM/Books/WorkDrive/One) — up to <b>10 apps</b> at once, including several of the same one with separate profiles (no arbitrary HTTPS apps). WhatsApp Safe Mode (default) keeps <b>Hub pins (Arattai only)</b>; <b>WhatsApp Hub pins are not offered</b> while Safe Mode is on.</p>
 
 <div class="lab" id="apps">
 <div class="catalog"><div class="line"><h3>What lives in the dock</h3><small>8 services · up to 10 apps</small></div>
-<p class="apps-dock-note" style="margin:0 0 12px">Curated Aspera catalog — WhatsApp, Arattai, Gmail, Zoho Mail / CRM / Books / WorkDrive / One. Several of the same app with separate profiles.</p><div id="catalogList"></div>
+<p class="apps-dock-note" style="margin:0 0 12px">Aspera catalog only — WhatsApp, Arattai, Gmail, Zoho Mail / CRM / Books / WorkDrive / One. Several of the same app with separate profiles. Company catalog only (no arbitrary HTTPS apps).</p><div id="catalogList"></div>
 <div class="aboutApp"><strong id="domain"></strong><p id="behavior"></p><button id="addProfile"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg>  Add profile</button></div></div>
 <div class="nightDesk" id="idea">
 <div class="line"><h3>Your dock</h3><button id="restore"><svg aria-hidden="true" class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg>  Restore</button></div>
@@ -954,7 +955,7 @@ html{scroll-padding-top:78px}
 <section id="crm-desk" class="wrap">
 <div class="split">
 <div><div class="eyebrow"><svg aria-hidden="true" class="lucide lucide-database" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5v14a9 3 0 0 0 18 0V5" /> <path d="M3 12a9 3 0 0 0 18 0" /> </svg>  Zoho CRM</div><h2>From chat <em>to deal.</em></h2>
-<p>Select a company in any dock app, right-click and choose Lookup in Zoho CRM. Review the matching record and copy only the customer update.</p>
+<p>Select a company in any dock app, right-click and choose <b>Zoho CRM lookup</b>. Glance shows Stage, Created, State, <b>Operation Owner</b>, <b>Sub Staff</b>, <b>Process Manager Assigned</b>, and <b>Premises</b>. Review the matching record and copy only the customer update.</p>
 <div class="switcher" id="dealSteps"><button>1 · Select</button><button aria-pressed="true">2 · Glance</button><button>3 · Copy</button></div>
 <p>Available with a local connection or company enrollment. Supported Zoho regions include India, US, Europe, Australia, Japan and Canada.</p></div>
 <div class="paper" id="record" aria-live="polite"></div>
@@ -962,7 +963,7 @@ html{scroll-padding-top:78px}
 </section>
 <section class="content" id="features">
 <div id="showcase">
-<div class="guideTitle"><h2>Inside <em>Aspera Hub.</em></h2><input type="search" id="search" aria-label="Search features" placeholder="Search features or shortcuts"></div>
+<div class="guideTitle"><h2>Features — <em>what Hub actually does.</em></h2><input type="search" id="search" aria-label="Search features" placeholder="Search features or shortcuts"></div>
 <div class="line filters"><div id="groups" aria-label="Filter features"><button aria-pressed="true">All</button><button aria-pressed="false">Workspace</button><button aria-pressed="false">AI & CRM</button><button aria-pressed="false">Controls</button></div><a href="#explorer">Settings <svg aria-hidden="true" class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /> </svg> </a></div>
 <p class="notice">Try the controls in each preview. All examples use sample data.</p>
 <p id="empty" hidden>No matches. Try “Zoho”, “AI” or “zoom”.</p>
@@ -1027,13 +1028,13 @@ html{scroll-padding-top:78px}
 
 <section class="wrap" id="settings-map">
 <div class="settings-map">
- <h2>Settings — <em>full control.</em></h2>
+ <h2>Settings — full control</h2>
  <p class="lead">Twelve panels under <code>Ctrl+,</code> (plus a separate Shortcuts panel). Global dock settings — per-app sound, name, and warm flags live on right-click. Try the interactive explorer below.</p>
  <dl>
   <dt>General</dt><dd>Theme, app spacing, icon size, hide labels, wrap tabs, active app in title, auto-hide menu bar, clear badges in Focus mode.</dd>
   <dt>Downloads</dt><dd>Download folder, open folder/file when finished, Replace / Keep both / Cancel when the name already exists.</dd>
   <dt>Startup &amp; window</dt><dd>Autostart, taskbar / tray / both, close → quit or tray, always on top, tray unread badge, flash taskbar, confirm quit.</dd>
-  <dt>Security</dt><dd>Password lock, lock when the PC sleeps, <b>WhatsApp Safe Mode</b> (on by default).</dd>
+  <dt>Security</dt><dd>Password lock; auto-lock when your <b>screen locks or your PC sleeps</b>; <b>WhatsApp Safe Mode</b> (on by default).</dd>
   <dt>Aspera AI</dt><dd>Enable AI, Catch me up language, BYOK provider keys, failover order, Catch me up button.</dd>
   <dt>Integrations</dt><dd>Zoho CRM Deals lookup, data center, fleet URL/token → Fetch from cloud, or paste credentials locally.</dd>
   <dt>Proxy</dt><dd>None / system / manual rules and bypass list.</dd>
@@ -1063,6 +1064,15 @@ html{scroll-padding-top:78px}
 <section class="wrap" id="compare">
 <div class="line rowHead"><h2>Compare <em>workflows.</em></h2><select aria-label="Compare capabilities" id="scope"><option>Every capability</option><option>Desk essentials</option><option>Teams &amp; AI</option><option>Platform</option></select></div>
 <p>Typical setups vary by browser, suite and extensions. A dash indicates that support depends on the product or configuration.</p>
+
+<table class="sr-only" aria-label="Capability comparison summary">
+ <thead><tr><th>Capability</th><th>Aspera Hub</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">Warm / cold RAM control</th><td>Default 5 warm, up to 7</td></tr>
+  <tr><th scope="row">Cross-app Forward</th><td>Not available</td></tr>
+  <tr><th scope="row">Hub pins</th><td>Hub pins (Arattai only)</td></tr>
+ </tbody>
+</table>
 <div id="matrix"></div><button class="secondary" id="allRows"></button>
 </section>
 
@@ -1097,6 +1107,9 @@ html{scroll-padding-top:78px}
   <li>Chrome extensions come from the Chrome Web Store into Hub guest apps.</li>
   <li>Hardware acceleration is <b>off</b> on Linux so Hub starts reliably on Mint.</li>
   <li>Low Memory Mode is optional — leave it off on fast 16&nbsp;GB desks if you want every warm app at full speed.</li>
+  <li><b>Link choices</b> — right-click → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Right-click any link → <b>Copy link address</b>.</li>
+  <li><b>Zoom in / Zoom out</b> — View menu or <code>Ctrl++</code> / <code>Ctrl+-</code>, reset with <code>Ctrl+0</code>. Per-app zoom is remembered.</li>
+  <li><b>Back / Forward</b> — navigate inside the active app without leaving Hub.</li>
  </ul>
 </div>
 </section>
@@ -1120,6 +1133,7 @@ html{scroll-padding-top:78px}
 </div>
 <a href="#build">Build your own <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg> </a></section>
 <section class="wrap" id="install">
+<p class="sr-only">Install with <code>sudo apt install ./asperadock_<span id="deb-ver">—</span>_amd64.deb</code></p>
 <div class="line rowHead"><h2>Get <em>Aspera Hub.</em></h2><span class="eyebrow">v0.5.116 · Offline release preview</span></div>
 <div class="platforms" id="platforms"><button aria-pressed="true"><svg aria-hidden="true" class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /> </svg>  Linux <small>amd64 · .deb</small></button><button><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>  Windows <small>64-bit · .exe</small></button><button><svg aria-hidden="true" class="lucide lucide-laptop" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /> <path d="M20.054 15.987H3.946" /> </svg>  macOS <small>Apple Silicon · .dmg</small></button></div>
 <div class="guideBox"><div><h3 id="fileName"></h3><p id="directions"></p>
@@ -1130,7 +1144,7 @@ html{scroll-padding-top:78px}
 <div id="references" class="switcher"></div><p id="reference" aria-live="polite"></p>
 </section>
 <section id="faq" class="wrap">
-<div class="line rowHead"><h2>Quick <em>answers.</em></h2><input type="search" id="faqQuery" placeholder="Search 25 answers" aria-label="Search questions and answers"></div>
+<div class="line rowHead"><h2>Quick <em>answers.</em></h2><input type="search" id="faqQuery" placeholder="Search answers" aria-label="Search questions and answers"></div>
 <div class="switcher" id="faqFilters"></div>
 <div id="answers"></div><p id="faqStatus" aria-live="polite"></p><button id="moreAnswers" class="secondary"></button>
 </section>
@@ -2065,7 +2079,8 @@ function commands(id,text){
  parent.lastChild.onclick=e=>copyLocal(e.currentTarget,text);
 }
 choices('distros',[],i=>{
- commands('linuxCmd','# '+['Debian','Ubuntu','Linux Mint'][i]+' · amd64\nsudo apt install ./'+systems[0][0]);
+ commands('linuxCmd','# '+['Debian','Ubuntu','Linux Mint'][i]+' · amd64\nsudo apt install ./asperadock_'+version+'_amd64.deb');
+ const debVer=byId('deb-ver'); if(debVer) debVer.textContent=version;
 })[0].click();
 const systemsUI=choices('platforms',[],i=>{
  const [name,instructions,platform]=systems[i];
@@ -2171,14 +2186,16 @@ const questions=[
  ['How do I add Chrome extensions?','Open the puzzle icon, paste a Chrome Web Store link and choose Install. Extensions run in compatible guest apps.'],
  ['How do I look up Zoho deals?','Enable CRM in Integrations. Select a keyword, right-click and choose Lookup in Zoho CRM. Open a match or copy the prepared update. A company can manage this through its fleet proxy.'],
  ['Where are my logins and reports?','Sessions live in your user profile. Clearing a session signs out that app locally. Sentry is the default reporting target. Choose Local only to keep reports on the device.'],
- ['Can Hub forward WhatsApp messages to Arattai?','Cross-app forwarding is unavailable. Copy the text or use Notes and send it yourself.'],
+ ['Can Hub forward a WhatsApp message to Arattai?','Cross-app Forward is Not available. Copy the text or use Notes and send it yourself.'],
+ ['Do Hub pins work on WhatsApp?','With WhatsApp Safe Mode on (default), Hub pins (Arattai only). WhatsApp Hub pins are not offered. Turn Safe Mode off only if you accept the ban risk.'],
  ['Can I pin WhatsApp chats?','Use native WhatsApp pins with Safe Mode enabled. Hub supports up to ten Arattai pins. Turning off Safe Mode can expose additional WhatsApp actions and increases account risk.'],
- ['What does WhatsApp Safe Mode do?','Enabled by default, it limits chat scraping, search, notification patches, Hub pins and quick replies. Clipboard summaries and separate WhatsApp accounts still work.']
+ ['What does WhatsApp Safe Mode do?','Enabled by default, it limits chat scraping, search, notification patches, Hub pins and quick replies. Clipboard summaries and separate WhatsApp accounts still work.'],
+ ['What can I change in Settings?','Twelve panels under Settings — full control: General, Downloads, Startup & window, Security, Aspera AI, Integrations, Proxy, Performance, Error reporting, Updates, Compatibility, and Add apps. Plus Shortcuts in the Hub menu.']
 ];
 let faqGroup=0,showAll=false;
 function showFAQ(){
  const query=byId('faqQuery').value.toLowerCase().trim();
- const ranges=[[0,25],[0,3],[3,8],[8,12],[12,21],[21,25]];
+ const ranges=[[0,27],[0,3],[3,8],[8,12],[12,21],[21,27]];
  const [from,to]=ranges[faqGroup];
  const matches=questions.slice(from,to).filter(pair=>pair.join(' ').toLowerCase().includes(query));
  const list=byId('answers');
