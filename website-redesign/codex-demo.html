@@ -574,6 +574,42 @@ html{scroll-padding-top:78px}
 #demo .workspace.books-mode .list,#demo .workspace.books-mode .room,#demo .workspace.books-mode .deal,#demo .workspace.books-mode .draft,#demo .workspace.books-mode .toolsExtra{display:none!important}
 #demo .workspace.books-mode{grid-template-columns:58px 1fr}
 
+
+/* Real Hub Top layout: no Hub icon rail — webviews are full-bleed */
+#demo .workspace{grid-template-columns:minmax(0,32%) minmax(0,1fr)!important}
+#demo .workspace.left{grid-template-columns:64px minmax(0,30%) minmax(0,1fr)!important}
+#demo .workspace:not(.left) #rail{display:none!important}
+#demo .workspace.left #rail{display:none!important}
+#demo .workspace.mail-mode,
+#demo .workspace.books-mode,
+#demo .workspace.arattai-mode{grid-template-columns:minmax(0,1fr)!important}
+#demo .workspace.left.mail-mode,
+#demo .workspace.left.books-mode,
+#demo .workspace.left.arattai-mode{grid-template-columns:64px minmax(0,1fr)!important}
+#demo .app-stage{grid-column:1 / -1}
+#demo .workspace.left .app-stage{grid-column:2 / -1}
+#demo .tools{display:flex;align-items:center;gap:4px;padding:4px 8px;justify-content:flex-start;flex-wrap:nowrap}
+#demo .tools #dock{margin-right:auto;max-width:52%}
+#demo .chrome-brand{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:10px;color:#e8ecff;font-weight:800;letter-spacing:.02em;flex:none}
+#demo .chrome-brand svg{width:22px;height:22px}
+#demo .chrome-brand .ai-hint{font-size:10px;font-weight:800;letter-spacing:.06em;color:#9db7ff;background:#2a3f7a;padding:3px 6px;border-radius:6px}
+#demo .chrome-cluster{display:inline-flex;align-items:center;gap:2px;flex:none}
+#demo .nav-history{display:inline-flex;align-items:center;gap:1px;padding:2px;margin:0 2px;border-radius:10px;background:#ffffff14;border:1px solid #ffffff22}
+#demo .nav-history button,#demo .chrome-cluster>button{min-width:32px;min-height:32px;border-radius:9px;color:#dae1f3}
+#demo .nav-zoom{display:inline-flex;align-items:center;border-left:1px solid #ffffff30;margin-left:2px;padding-left:2px}
+#demo .zoom-pct{min-width:36px;font-size:10px;font-weight:750;color:#e8ecff}
+#demo .chrome-divider{width:1px;height:26px;background:#ffffff22;margin:0 4px}
+#demo .mail-shell{grid-template-columns:200px minmax(0,1fr);min-height:420px;background:#fff}
+#demo .mail-nav{background:#f6f8fc;padding:12px 8px 12px 12px}
+#demo .mail-logo{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-weight:700;color:#202124;font-size:18px}
+#demo .mail-logo img{width:28px;height:28px}
+#demo .arattai-shell{grid-template-columns:56px 270px minmax(0,1fr);min-height:420px;background:#fff}
+#demo .arattai-app-rail{background:#0f172a;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 0;color:#94a3b8}
+#demo .arattai-app-rail button{width:38px;height:38px;border-radius:12px;color:#cbd5e1}
+#demo .arattai-app-rail button[aria-pressed=true]{background:#2563eb;color:#fff}
+#demo .arattai-app-rail svg{width:18px;height:18px}
+#demo .zmail-shell{grid-template-columns:180px minmax(0,1fr);min-height:420px}
+
 </style>
 <body>
 <section class="hero" id="top">
@@ -599,12 +635,32 @@ html{scroll-padding-top:78px}
 <button id="accounts" class="accounts brand-tile" title="Accounts" aria-label="Accounts"><img src="assets/brands/zoho-books.svg" alt=""><span class="label">Accounts</span></button>
 <button id="zmail" class="zmail brand-tile" title="ZMail 2" aria-label="ZMail 2"><img src="assets/brands/zoho-mail.png" alt=""><span class="label">ZMail 2</span><i>2</i></button>
 </div>
-<button id="aiLogo" title="Open Aspera AI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#805bff"/><path d="M16 35 21 23 26 35Z" fill="#bc92ff"/></svg> ASPERA <b>AI</b></button>
-<button id="web" aria-label="Google web search" title="Google web search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg> </button>
-<button id="backChat" aria-label="Previous conversation" title="Previous conversation"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg> </button><button id="forwardChat" aria-label="Next conversation" title="Next conversation"><svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> </button><button id="reloadChat" aria-label="Refresh conversation" title="Refresh conversation"><svg aria-hidden="true" class="lucide lucide-rotate-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> </svg> </button><button id="copyLink" aria-label="Copy page link" title="Copy page link"><svg aria-hidden="true" class="lucide lucide-link" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /> </svg> </button>
-<button id="phone" aria-label="Aspera Connect" title="Aspera Connect"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /> </svg> </button>
-<div class="zoom"><button id="minus" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true" class="lucide lucide-zoom-out" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="8" x2="14" y1="11" y2="11" /> </svg> </button><button id="actual" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true" class="lucide lucide-zoom-in" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /> </svg> </button></div>
-<button id="lockDemo" aria-label="Lock preview" title="Lock preview"><svg aria-hidden="true" class="lucide lucide-lock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg> </button><button id="addDock" aria-label="Add apps" title="Add apps"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> </button><button id="filesDemo" aria-label="Downloads" title="Downloads"><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> </button><button id="extensionDemo" aria-label="Extensions" title="Extensions"><svg aria-hidden="true" class="lucide lucide-puzzle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /> </svg> </button><button id="bell" aria-label="Notification center" title="Notification center"><svg aria-hidden="true" class="lucide lucide-bell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> </svg> </button><button id="shortcuts" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><svg aria-hidden="true" class="lucide lucide-keyboard" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /> </svg> </button>
+<button id="aiLogo" class="chrome-brand" title="Open Aspera AI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#9db7ff"/><path d="M16 35 21 23 26 35Z" fill="#d7e2ff"/></svg> ASPERA <span class="ai-hint">AI</span></button>
+<div class="chrome-cluster">
+<button id="chromeMenu" aria-label="Menu" title="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+<button id="web" aria-label="Search" title="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+</div>
+<div class="nav-history" role="group" aria-label="Navigation">
+<button id="backChat" aria-label="Back" title="Back"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m15 18-6-6 6-6"/></svg></button>
+<button id="forwardChat" aria-label="Forward" title="Forward"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m9 18 6-6-6-6"/></svg></button>
+<button id="reloadChat" aria-label="Reload" title="Reload"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button>
+<button id="copyLink" aria-label="Copy link" title="Copy link"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
+<button id="phone" aria-label="Aspera Connect" title="Aspera Connect"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></button>
+<span class="nav-zoom">
+<button id="minus" aria-label="Zoom out" title="Zoom out">−</button>
+<button class="zoom-pct" id="actual" title="Zoom">100%</button>
+<button id="plus" aria-label="Zoom in" title="Zoom in">+</button>
+</span>
+</div>
+<span class="chrome-divider" aria-hidden="true"></span>
+<button id="lockBtn" aria-label="Lock" title="Lock"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></button>
+<button id="addDock" aria-label="Add app" title="Add app"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
+<span class="chrome-divider" aria-hidden="true"></span>
+<button id="downloads" aria-label="Downloads" title="Downloads"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></svg></button>
+<button id="extensions" aria-label="Extensions" title="Extensions"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></button>
+<button id="bell" aria-label="Notifications" title="Notifications"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></button>
+<button id="shortcuts" hidden aria-hidden="true"></button><button id="profileMark" aria-label="Hub menu" title="Hub menu"><svg viewBox="0 0 40 40" aria-hidden="true" width="18" height="18"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#9db7ff"/><path d="M16 35 21 23 26 35Z" fill="#d7e2ff"/></svg></button>
+
 </div>
 <div class="pins" id="pins"></div><div class="workspace" id="workspaceRoot"><div class="app-stage" id="appStage" hidden></div>
 <div id="rail"><button id="railBell" aria-label="Messages" title="Messages"><svg aria-hidden="true" class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg> </button><button id="phoneRail" aria-label="Call" title="Call"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /> </svg> </button><button id="railSearch" aria-label="Web search" title="Web search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg> </button><button aria-label="Switch contact" title="Switch contact" id="switch"><svg aria-hidden="true" class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg> </button>
@@ -851,7 +907,7 @@ function renderGmailShell(){
   const active=rows[current];
   const folders=[['Inbox', String(rows.filter(r=>r[4]==='unread').length)],['Starred',''],['Snoozed',''],['Sent',''],['Drafts','2']];
   setWorkspaceMode('mail');
-  byId('appStage').innerHTML='<div class="mail-shell"><div class="mail-nav"><button class="compose">Compose</button>'+
+  byId('appStage').innerHTML='<div class="mail-shell"><div class="mail-nav"><div class="mail-logo"><img src="assets/brands/gmail.svg" alt="">Gmail</div><button class="compose">Compose</button>'+
     folders.map((f,i)=>'<button '+(i===0?'aria-pressed="true"':'')+'>'+f[0]+(f[1]?'<small>'+f[1]+'</small>':'')+'</button>').join('')+
     '</div><div class="mail-main"><div class="mail-top"><div class="ask">Ask Gmail · '+p.account.replace('Gmail ','')+'</div></div><div class="mail-rows" id="mailRows"></div><div class="mail-read" id="mailRead"></div></div></div>';
   const box=byId('mailRows');
@@ -887,7 +943,7 @@ function renderArattaiShell(){
   if(current>=rows.length) current=0;
   const active=rows[current];
   setWorkspaceMode('arattai');
-  byId('appStage').innerHTML='<div class="arattai-shell"><div class="arattai-list"><div class="tabs"><button aria-pressed="true">Chats</button><button>Channels</button><button>Direct</button></div><div id="arattaiRows"></div></div><div class="arattai-room"><div class="head">'+avatar(['','','','','',active[5],active[6]])+'<div><b>'+active[0]+'</b><small>'+active[1]+'</small></div></div><div class="arattai-feed" id="arattaiFeed"></div><div class="arattai-compose">Type your message here…</div></div></div>';
+  byId('appStage').innerHTML='<div class="arattai-shell"><div class="arattai-app-rail" aria-label="Arattai"><button aria-pressed="true" title="Chats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></button><button title="Channels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></button><button title="Calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></button><button title="Starred"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button></div><div class="arattai-list"><div class="tabs"><button aria-pressed="true">Chats</button><button>Channels</button><button>Direct</button></div><div id="arattaiRows"></div></div><div class="arattai-room"><div class="head">'+avatar(['','','','','',active[5],active[6]])+'<div><b>'+active[0]+'</b><small>'+active[1]+'</small></div></div><div class="arattai-feed" id="arattaiFeed"></div><div class="arattai-compose">Type your message here…</div></div></div>';
   const list=byId('arattaiRows');
   rows.forEach((r,i)=>{
     const btn=document.createElement('button');
@@ -1239,7 +1295,7 @@ byId('actual').onclick=()=>changeZoom(100);
 byId('plus').onclick=()=>changeZoom(zoom+10);
 byId('reset').addEventListener('click',()=>changeZoom(100));
 const bindings=Object.entries(keys).map(([key,name])=>({key,name,enabled:true}));
-byId('shortcuts').onclick=()=>{
+if(byId('shortcuts')) byId('shortcuts').onclick=()=>{
  openTool('Shortcuts','<p>Preview a remap. Select a key, then press Ctrl, Alt or Shift with another key. Backspace resets it. Esc cancels. Changes last for this demo session.</p><button class="primary" id="saveKeys">Save and close</button>');
  const editing=structuredClone(bindings);
  editing.forEach((entry,i)=>{
@@ -1671,6 +1727,17 @@ function loadProfile(i){
  render();
 }
 Array.from(dock.children).forEach((btn,i)=>btn.onclick=()=>loadProfile(i));
+
+try{
+ byId('plus').onclick=()=>{const el=byId('actual'); el.textContent=(Math.min(150, parseInt(el.textContent,10)+10))+'%'};
+ byId('minus').onclick=()=>{const el=byId('actual'); el.textContent=(Math.max(70, parseInt(el.textContent,10)-10))+'%'};
+ byId('chromeMenu').onclick=()=>byId('aiLogo').click();
+ byId('profileMark').onclick=()=>byId('aiLogo').click();
+ byId('lockBtn').onclick=()=>{if(typeof feedback!=='undefined'&&feedback) feedback.textContent='Workspace locked · Preview only'};
+ byId('downloads').onclick=()=>{const a=byId('apps'); if(a) reveal(a)};
+ byId('extensions').onclick=()=>{if(typeof feedback!=='undefined'&&feedback) feedback.textContent='Extensions · Preview only'};
+}catch(e){}
+
 function populatePins(){
  const pins=byId('pins');
  pins.innerHTML='<strong>PINNED</strong>';
@@ -1696,12 +1763,12 @@ byId('backChat').onclick=()=>{const n=threadsForProfile().length;current=(curren
 byId('forwardChat').onclick=()=>byId('switch').click();
 byId('reloadChat').onclick=()=>render();
 byId('addDock').onclick=()=>reveal(byId('apps'));
-byId('phoneRail').onclick=()=>byId('phone').click();
-byId('railBell').onclick=notificationCenter;
-byId('railSearch').onclick=()=>byId('web').click();
-byId('lockDemo').onclick=()=>openTool('Workspace locked','<p>Preview · Close to unlock the sample workspace.</p>');
-byId('filesDemo').onclick=()=>byId('feature-7').querySelectorAll('.launch')[1].click();
-byId('extensionDemo').onclick=()=>openTool('Extensions','<p>In the desktop app, paste a Chrome Web Store link here to install an extension for guest apps.</p>');
+if(byId('phoneRail')) byId('phoneRail').onclick=()=>byId('phone').click();
+if(byId('railBell')) byId('railBell').onclick=notificationCenter;
+if(byId('railSearch')) byId('railSearch').onclick=()=>byId('web').click();
+if(byId('lockDemo')) byId('lockDemo').onclick=()=>openTool('Workspace locked','<p>Preview · Close to unlock the sample workspace.</p>');
+if(byId('filesDemo')) byId('filesDemo').onclick=()=>byId('feature-7').querySelectorAll('.launch')[1].click();
+if(byId('extensionDemo')) byId('extensionDemo').onclick=()=>openTool('Extensions','<p>In the desktop app, paste a Chrome Web Store link here to install an extension for guest apps.</p>');
 byId('bell').dataset.count='21';
 document.querySelectorAll('.scene').forEach(scene=>scene.insertAdjacentHTML('afterbegin','<div class="miniTop" aria-hidden="true"><svg aria-hidden="true" fill="#53e191" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> <svg aria-hidden="true" fill="#ff8e81" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Gmail</title><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg> <svg aria-hidden="true" class="lucide lucide-mail-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0z" /> <path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10" /> </svg>  <b>ASPERA AI</b> <svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg>  <svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /> </svg>  <svg aria-hidden="true" class="lucide lucide-bell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> </svg> </div>'));
 </script>
