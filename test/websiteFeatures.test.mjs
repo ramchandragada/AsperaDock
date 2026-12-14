@@ -126,6 +126,21 @@ test('website download filenames track the const version', () => {
   assert.doesNotMatch(html, /Offline release preview/);
   assert.ok(pkg.version, 'package.json version present');
 });
+test('website lists system requirements for Linux, Windows, and macOS', () => {
+  assert.match(html, /id="requirements"/);
+  assert.match(html, /System <em>requirements\.<\/em>/);
+  assert.match(html, /Minimum/);
+  assert.match(html, /Full-fledged \/ extreme/);
+  assert.match(html, /Low Memory Mode/);
+  assert.match(html, /2–3 warm apps|2-3 warm apps|2–3 apps/);
+  assert.match(html, /16\s*&nbsp;GB|16\s*GB/);
+  assert.match(html, /5 by default, up to 7|5–7 warm apps|5-7 warm apps/);
+  assert.match(html, /Apple Silicon only/);
+  assert.match(html, /Windows 10 or 11/);
+  assert.match(html, /Linux Mint/);
+  assert.match(html, /What are the system requirements\?/);
+});
+
 test('website interactive boot does not bind missing #source nav link', () => {
   // Cutover removed nav a[href="#source"]; naked .onclick on null aborts FAQ/matrix/catalog init.
   assert.equal(

@@ -19,6 +19,16 @@ Free forever (MIT) for **Linux**, **Windows**, and **macOS (Apple Silicon)**.
 
 Checksums (SHA-256) ship in [`latest.json`](https://github.com/ramchandragada/AsperaDock/releases/latest/download/latest.json) and on [asperahub.com](https://asperahub.com/#install).
 
+### System requirements
+
+| | Minimum | Recommended (full-fledged) |
+|--|---------|----------------------------|
+| **Linux** | Debian/Ubuntu/Mint amd64, dual-core, 4–8 GB RAM + Low Memory Mode | Mint/Ubuntu, CPU &lt; ~4 years old, **16 GB+**, 5–7 warm apps |
+| **Windows** | Windows 10/11 x64, dual-core, 4–8 GB + Low Memory Mode | Windows 11, recent 4+ core CPU, **16 GB+**, 5–7 warm apps |
+| **macOS** | Apple Silicon, macOS 11+, 8 GB + Low Memory Mode | M1+ (recent Silicon), **16 GB+**, 5–7 warm apps |
+
+On **8 GB and below**, Low Memory Mode keeps about **2–3 warm apps** comfortable. Full table: [asperahub.com/#requirements](https://asperahub.com/#requirements).
+
 ```bash
 # Linux
 sudo apt install ./asperadock_*_amd64.deb
