@@ -300,6 +300,15 @@ html{scroll-padding-top:78px}
 #catalogList{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:22px 0}
 #catalogList button{justify-content:start;border:1px solid #eeeaf7;padding:12px 9px;border-radius:13px;font-size:13px;font-weight:750;text-align:left}
 #catalogList button[aria-pressed=true],.platforms button[aria-pressed=true]{background:#f1ecff;border-color:#9071fe;color:#5033a2}
+#platformDownload{display:inline-flex;align-items:center;gap:8px;margin:14px 0 8px;text-decoration:none}
+.dl-meta{margin:0 0 14px;font-size:12px;font-weight:650;color:#726e87}
+#download .dl-option{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-top:1px solid #eee;text-decoration:none;color:inherit}
+#download .dl-option:hover{color:#5033a2}
+#download .dl-option strong{font-size:15px}
+#download .dl-option small{display:block;font-weight:550;color:#726e87}
+#download .secondary,#download .primary{display:inline-flex;margin-top:14px;text-decoration:none}
+#closingLinks a.primary{text-decoration:none}
+
 .glyph{display:grid;place-items:center;width:32px;height:32px;flex:none;background:var(--tile);color:white;border-radius:10px;font-weight:800}
 .aboutApp{padding:18px;border-radius:17px;background:#f7f5fe;font-size:14px}
 .aboutApp p{min-height:66px;margin:8px 0 14px}
@@ -868,8 +877,11 @@ html{scroll-padding-top:78px}
 <section id="mission"><h2>Free for <em>every desk.</em></h2><p>Built by Aspera Technologies and used in its own offices. No subscription, ads or Hub cloud account. Use, modify and share under the MIT license. Keep the license and copyright notices with your copies.</p><a href="#build">Build your own <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg> </a></section>
 <section class="wrap" id="install">
 <div class="line rowHead"><h2>Get <em>Aspera Hub.</em></h2><span class="eyebrow">v0.5.116 · Offline release preview</span></div>
-<div class="platforms" id="platforms"><button aria-pressed="true"><svg aria-hidden="true" class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /> </svg>  Linux <small>amd64 · .deb</small></button><button><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>  Windows <small>64-bit · Preview</small></button><button><svg aria-hidden="true" class="lucide lucide-laptop" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /> <path d="M20.054 15.987H3.946" /> </svg>  macOS <small>Apple Silicon · Preview</small></button></div>
-<div class="guideBox"><div><h3 id="fileName"></h3><p id="directions"></p><div id="distros" class="switcher"><button aria-pressed="true">Debian</button><button>Ubuntu</button><button>Mint</button></div><div id="linuxCmd"></div></div>
+<div class="platforms" id="platforms"><button aria-pressed="true"><svg aria-hidden="true" class="lucide lucide-monitor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /> </svg>  Linux <small>amd64 · .deb</small></button><button><svg aria-hidden="true" class="lucide lucide-panels-top-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M9 21V9" /> </svg>  Windows <small>64-bit · .exe</small></button><button><svg aria-hidden="true" class="lucide lucide-laptop" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z" /> <path d="M20.054 15.987H3.946" /> </svg>  macOS <small>Apple Silicon · .dmg</small></button></div>
+<div class="guideBox"><div><h3 id="fileName"></h3><p id="directions"></p>
+<a class="primary download-cta" id="platformDownload" href="#" download>Download .deb</a>
+<p class="dl-meta" id="downloadMeta">Latest release · GitHub</p>
+<div id="distros" class="switcher"><button aria-pressed="true">Debian</button><button>Ubuntu</button><button>Mint</button></div><div id="linuxCmd"></div></div>
 <div id="build"><h3>Build from source</h3><p>Use Git and Node.js 22. Build each installer on its target operating system.</p><div id="commands"></div></div></div>
 <div id="references" class="switcher"></div><p id="reference" aria-live="polite"></p>
 </section>
@@ -878,7 +890,7 @@ html{scroll-padding-top:78px}
 <div class="switcher" id="faqFilters"></div>
 <div id="answers"></div><p id="faqStatus" aria-live="polite"></p><button id="moreAnswers" class="secondary"></button>
 </section>
-<section class="closing"><h2>Choose <em>your platform.</em></h2><div class="buttons" id="closingLinks"><button class="primary">Linux</button><button class="primary">Windows</button><button class="primary">macOS</button></div><small>Aspera Hub 0.5.116 · MIT · Installation previews</small></section>
+<section class="closing"><h2>Choose <em>your platform.</em></h2><div class="buttons" id="closingLinks"><a class="primary" id="closeLinux" href="#">Download .deb</a><a class="primary" id="closeWindows" href="#">Download .exe</a><a class="primary" id="closeMac" href="#">Download .dmg</a></div><small>Aspera Hub 0.5.116 · MIT · Linux · Windows · macOS</small></section>
 </main>
 <div class="footLinks"><a href="#features">Features</a><a href="#explorer">Settings</a><a href="#crm-desk">CRM glance</a><a href="#apps">Apps</a><a href="#idea">Memory</a><a href="#shortcuts">Shortcuts</a><a href="#compare">Compare</a><a href="#build">Build &amp; contribute</a><a href="#install">Download guide</a><a href="#faq">FAQ</a></div>
 <footer><a href="#top" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#805bff"/><path d="M16 35 21 23 26 35Z" fill="#bc92ff"/></svg> Aspera Hub</a><span>© 2026 Aspera Technologies · Demo</span></footer>
@@ -887,11 +899,13 @@ html{scroll-padding-top:78px}
 <div id="bodyPanel"></div>
 <small role="status" id="feedback"></small>
 </dialog>
-<dialog id="download"><div class="line"><h3>Aspera Hub for desktop</h3><button aria-label="Close"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg> </button></div>
-<p>This standalone preview shows platform options. Installer downloads are disabled.</p>
-<div class="option">Linux <small>Debian, Ubuntu and Mint · amd64 · .deb</small></div>
-<div class="option">Windows preview <small>Windows 10 and 11 · 64-bit · .exe</small></div>
-<div class="option">macOS preview <small>Apple Silicon · .dmg</small></div></dialog>
+<dialog id="download"><div class="line"><h3>Download Aspera Hub</h3><button aria-label="Close"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg> </button></div>
+<p>Pick your OS. Files come from the latest GitHub Release.</p>
+<a class="option dl-option" id="dlgLinux" href="#"><strong>Linux · .deb</strong><small>Debian, Ubuntu and Mint · amd64</small></a>
+<a class="option dl-option" id="dlgWindows" href="#"><strong>Windows · .exe</strong><small>Windows 10 and 11 · 64-bit Setup</small></a>
+<a class="option dl-option" id="dlgMac" href="#"><strong>macOS · .dmg</strong><small>Apple Silicon · Install Aspera Hub</small></a>
+<a class="secondary" href="#install" id="toInstall">Installation guides</a>
+</dialog>
 <dialog id="guide"><div class="line"><h3>Try the workspace</h3><button aria-label="Close"><svg aria-hidden="true" class="lucide lucide-x" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg> </button></div><p>Click the Aspera AI logo to summarize a sample, polish a draft or suggest a reply. Right-click a chat bubble or tap Message actions. Use the magnifier for a Google search preview. Switch between chat and mail, pick a customer using the people icon, then look up the deal and prepare a reply. Everything stays in this preview.</p></dialog>
 <script>
 const byId = id => document.getElementById(id);
@@ -1768,10 +1782,38 @@ comparison();
 const version='0.5.116';
 const repo='https://github.com/ramchandragada/AsperaDock';
 const systems=[
- ['asperadock_'+version+'_amd64.deb','Open the package with your software installer or run the command in Downloads. The package name stays asperadock to preserve profiles. Launch Aspera Hub from your app menu.','linux'],
- ['AsperaHubSetup-'+version+'.exe','Windows 10 or 11, 64-bit. Verify the installer source before opening Setup. This unsigned preview can trigger SmartScreen.','windows'],
- ['AsperaHub-macOS-'+version+'.dmg','On Apple Silicon, mount the image and use Install Aspera Hub to copy the app to Applications. This preview is unsigned and may trigger Gatekeeper. Launch the installed copy from Applications.','macos']
+ ['asperadock_'+version+'_amd64.deb','Open the package with your software installer or run the command in Downloads. The package name stays asperadock to preserve profiles. Launch Aspera Hub from your app menu.','linux','Download .deb'],
+ ['AsperaHubSetup-'+version+'.exe','Windows 10 or 11, 64-bit. Verify the installer source before opening Setup. This unsigned preview can trigger SmartScreen.','windows','Download .exe'],
+ ['AsperaHub-macOS-'+version+'.dmg','On Apple Silicon, mount the image and use Install Aspera Hub to copy the app to Applications. This preview is unsigned and may trigger Gatekeeper. Launch the installed copy from Applications.','macos','Download .dmg']
 ];
+const releaseTag='v'+version;
+function assetUrl(file){
+ return repo+'/releases/download/'+releaseTag+'/'+file;
+}
+const downloads={
+ linux:{file:systems[0][0], url:assetUrl(systems[0][0]), label:'Download .deb'},
+ windows:{file:systems[1][0], url:assetUrl(systems[1][0]), label:'Download .exe'},
+ macos:{file:systems[2][0], url:assetUrl(systems[2][0]), label:'Download .dmg'}
+};
+function applyDownloadHrefs(){
+ [['dlgLinux','linux'],['dlgWindows','windows'],['dlgMac','macos'],['closeLinux','linux'],['closeWindows','windows'],['closeMac','macos']].forEach(([id,key])=>{
+  const el=byId(id); if(!el) return;
+  el.href=downloads[key].url;
+  el.setAttribute('download','');
+ });
+}
+applyDownloadHrefs();
+function setPlatformDownload(i){
+ const key=['linux','windows','macos'][i];
+ const d=downloads[key];
+ const btn=byId('platformDownload');
+ if(!btn) return;
+ btn.href=d.url;
+ btn.textContent=d.label;
+ btn.setAttribute('download','');
+ const meta=byId('downloadMeta');
+ if(meta) meta.textContent=d.file+' · GitHub Releases';
+}
 function commands(id,text){
  const parent=byId(id);
  parent.innerHTML='<pre class="commands"></pre><button class="copyCommand">Copy commands</button>';
@@ -1787,10 +1829,40 @@ const systemsUI=choices('platforms',[],i=>{
  byId('directions').textContent=instructions;
  byId('distros').style.display=i?'none':'flex';
  byId('linuxCmd').hidden=!!i;
+ setPlatformDownload(i);
  commands('commands','git clone '+repo+'.git\ncd AsperaDock\nnpm ci\nnpm start\n# After closing the app\nnpm run make:'+platform);
 });
 systemsUI[0].click();
-choices('closingLinks',[],i=>{systemsUI[i].click();location.hash='install'});
+// Closing links are direct downloads; also jump install pane for that OS when used as hash nav
+['closeLinux','closeWindows','closeMac'].forEach((id,i)=>{
+ const el=byId(id);
+ if(!el) return;
+ el.addEventListener('click',()=>{ systemsUI[i].click(); });
+});
+// Refresh asset URLs from GitHub latest when available
+(async()=>{
+ try{
+  const res=await fetch('https://api.github.com/repos/ramchandragada/AsperaDock/releases/latest',{headers:{Accept:'application/vnd.github+json'}});
+  if(!res.ok) return;
+  const rel=await res.json();
+  const assets=rel.assets||[];
+  const pick=(re)=>assets.find(a=>re.test(a.name||''));
+  const linux=pick(/\.deb$/i) || pick(/amd64.*\.deb$/i);
+  const win=pick(/^AsperaHubSetup(-[\d.]+)?\.exe$/i);
+  const mac=pick(/^AsperaHub-macOS(-[\d.]+)?\.dmg$/i);
+  if(linux&&linux.browser_download_url){ downloads.linux={file:linux.name,url:linux.browser_download_url,label:'Download .deb'}; systems[0][0]=linux.name; }
+  if(win&&win.browser_download_url){ downloads.windows={file:win.name,url:win.browser_download_url,label:'Download .exe'}; systems[1][0]=win.name; }
+  if(mac&&mac.browser_download_url){ downloads.macos={file:mac.name,url:mac.browser_download_url,label:'Download .dmg'}; systems[2][0]=mac.name; }
+  applyDownloadHrefs();
+  const pressed=[...byId('platforms').querySelectorAll('button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
+  setPlatformDownload(pressed<0?0:pressed);
+  const tag=String(rel.tag_name||'').replace(/^v/,'');
+  if(tag){
+   const eye=document.querySelector('#install .eyebrow');
+   if(eye) eye.textContent='v'+tag+' · GitHub Releases';
+  }
+ }catch(_){}
+})();
 const references=['/blob/master/README.md','/blob/master/CONTRIBUTING.md','/issues','/blob/master/LICENSE','/releases/tag/v'+version];
 choices('references',['README','Contributing','Report an issue','MIT license','Releases'],i=>{
  const ref=repo+references[i];
@@ -1801,7 +1873,6 @@ choices('references',['README','Contributing','Report an issue','MIT license','R
  button.onclick=()=>copyLocal(button,ref);
  byId('reference').append(button);
 })[0].click();
-byId('download').insertAdjacentHTML('beforeend','<a class="primary" href="#install" id="toInstall">Explore installation guides</a>');
 byId('toInstall').onclick=()=>byId('download').close();
 const questions=[
  ['Is Hub really free?','Yes. MIT licensing allows commercial and personal use, changes and redistribution. Keep the license notices. There are no ads or subscription fees.'],
