@@ -1,0 +1,16 @@
+{
+  "name": "Aspera Hub",
+  "short_name": "Aspera Hub",
+  "description": "WhatsApp-first work desk for people who also live in Zoho.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f7ff",
+  "theme_color": "#5033a2",
+  "icons": [
+    {
+      "src": "/favicon-64.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    }
+  ]
+}

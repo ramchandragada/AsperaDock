@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#241d42"/>
+  <rect x="0" y="0" width="1200" height="630" fill="#5033a2" opacity="0.35"/>
+  <text x="80" y="260" font-family="system-ui,sans-serif" font-size="64" fill="#fff" font-weight="800">Aspera Hub</text>
+  <text x="80" y="340" font-family="system-ui,sans-serif" font-size="32" fill="#eee9ff">WhatsApp-first work desk for people who also live in Zoho</text>
+  <text x="80" y="520" font-family="system-ui,sans-serif" font-size="24" fill="#cbbfff">asperahub.com · Free · MIT</text>
+</svg>
