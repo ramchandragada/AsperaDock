@@ -1,3 +1,4 @@
-# Staging redesign — keep out of search indexes until approved for production.
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://asperahub.com/sitemap.xml
