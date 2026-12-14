@@ -116,11 +116,14 @@ test('website download filenames track the const version', () => {
   const m = html.match(/const version=['"](\d+\.\d+\.\d+)['"]/);
   assert.ok(m, 'index.html must define const version');
   const version = m[1];
-  assert.match(html, new RegExp(`asperadock_['"\\+]*${version.replace(/\./g, '\\.')}|asperadock_"\\+version\\+"_amd64\\.deb|asperadock_'\\+version\\+'_amd64\\.deb`));
-  // Prefer versioned installer name patterns in the download map
-  assert.match(html, /AsperaHubSetup-['"]?\+?version/);
-  assert.match(html, /AsperaHub-macOS-['"]?\+?version/);
-  assert.match(html, /asperadock_['"]?\+?version/);
+  const esc = version.replace(/\./g, '\\.');
+  // Hardcoded release URLs (JS-independent) must match const version
+  assert.match(html, new RegExp(`asperadock_${esc}_amd64\\.deb`));
+  assert.match(html, new RegExp(`AsperaHubSetup-${esc}\\.exe`));
+  assert.match(html, new RegExp(`AsperaHub-macOS-${esc}\\.dmg`));
+  assert.match(html, /id="platformSha"/);
+  assert.match(html, /sha256:'[a-f0-9]{64}'/);
+  assert.doesNotMatch(html, /Offline release preview/);
   assert.ok(pkg.version, 'package.json version present');
 });
 test('website interactive boot does not bind missing #source nav link', () => {

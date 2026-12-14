@@ -11,18 +11,9 @@ import {
   migrateShortcutsMap,
   normalizeShortcutEntry,
 } from './shortcutsConfig.js';
-// Renderer errors route through main → Sentry when DSN is configured.
-import('@sentry/electron/renderer')
-  .then((SentryRenderer) => {
-    try {
-      SentryRenderer.init();
-    } catch {
-      // ignore
-    }
-  })
-  .catch(() => {
-    // Optional — main process still captures crashes; missing module must not blank UI.
-  });
+// Crash / error reporting is opt-in. Main process initializes Sentry only when
+// Settings → Error reporting is enabled (see sentryMain.js). Do not bootstrap
+// the renderer SDK here — that would send before the user opts in.
 
 const els = {
   appsTop: document.getElementById('apps-top'),
@@ -1295,8 +1286,8 @@ function fillSettingsForm() {
   set('set-max-warm', Math.min(7, s.maxWarmViews ?? 5));
   set('set-low-memory', s.lowMemoryMode === true);
   set('set-consumption', s.consumptionMonitor);
-  set('set-error-reporting', s.errorReportingEnabled !== false);
-  set('set-error-target', s.errorReportTarget || 'sentry');
+  set('set-error-reporting', s.errorReportingEnabled === true);
+  set('set-error-target', s.errorReportTarget || 'none');
   set('set-sentry-dsn', s.sentryDsn || '');
   set('set-error-repo', s.errorReportGithubRepo || '');
   set('set-error-token', s.errorReportGithubToken || '');

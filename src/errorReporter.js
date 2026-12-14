@@ -317,9 +317,9 @@ async function uploadToCustomUrl(report, filePath, settings) {
 
 async function uploadReport(report, filePath) {
   const settings = settingsProvider?.() || {};
-  if (settings.errorReportingEnabled === false) return { uploaded: false };
+  if (settings.errorReportingEnabled !== true) return { uploaded: false };
 
-  const target = String(settings.errorReportTarget || 'sentry');
+  const target = String(settings.errorReportTarget || 'none');
 
   // Always try Sentry when a DSN is present (even if target is github/url as dual-ship).
   let sentryOk = false;
@@ -380,7 +380,7 @@ export function openReportOnGithub(report) {
  */
 export async function reportError(kind, payload = {}) {
   const settings = settingsProvider?.() || {};
-  if (settings.errorReportingEnabled === false) {
+  if (settings.errorReportingEnabled !== true) {
     return { id: null, file: null, uploaded: false, skipped: true };
   }
 
@@ -494,7 +494,7 @@ export function getReportsDir() {
 /** Start Electron crashReporter (native crashes). */
 export function startNativeCrashReporter() {
   const settings = settingsProvider?.() || {};
-  if (settings.errorReportingEnabled === false) return;
+  if (settings.errorReportingEnabled !== true) return;
 
   const submitURL = String(settings.errorReportUrl || '').trim();
   try {
@@ -562,7 +562,7 @@ function startFreezeWatch() {
   if (freezeTimer) return;
   freezeTimer = setInterval(() => {
     const settings = settingsProvider?.() || {};
-    if (settings.errorReportingEnabled === false) return;
+    if (settings.errorReportingEnabled !== true) return;
     if (freezePaused) {
       lastHeartbeatAt = Date.now();
       return;
@@ -587,7 +587,7 @@ export function installErrorReporting({ getSettings, getContext } = {}) {
   if (getContext) contextProvider = getContext;
 
   const settings = settingsProvider?.() || {};
-  reportingEnabled = settings.errorReportingEnabled !== false;
+  reportingEnabled = settings.errorReportingEnabled === true;
 
   initSentryMain(settings);
   startNativeCrashReporter();

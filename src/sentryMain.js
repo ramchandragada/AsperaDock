@@ -13,8 +13,8 @@ import * as Sentry from '@sentry/electron/main';
 
 /**
  * Aspera Hub Sentry project (org: zarpat, project: asperadock).
- * A DSN is a write-only ingest key — safe to ship in the app so every company PC
- * reports automatically with no per-machine setup.
+ * A DSN is a write-only ingest key. Used only when the user opts in to
+ * error reporting in Settings (off by default).
  */
 export const DEFAULT_SENTRY_DSN =
   'https://dd355d556cdd20608f3659a57817aec4@o4511041705738240.ingest.de.sentry.io/4511797041102928';
@@ -40,9 +40,13 @@ export function resolveSentryDsn(settings = {}) {
 
 /**
  * Init as early as possible in main. Safe to call multiple times.
+ * Opt-in only: errorReportingEnabled must be explicitly true.
  * @returns {boolean} whether Sentry is active
  */
 export function initSentryMain(settings = {}) {
+  if (settings.errorReportingEnabled !== true && !process.env.ASPERADOCK_SENTRY_DSN) {
+    return false;
+  }
   const dsn = resolveSentryDsn(settings);
   if (!dsn) return false;
   if (initialized) return true;
