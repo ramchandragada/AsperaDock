@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aspera Hub — Free Desktop Workspace for WhatsApp, Gmail & Zoho (Staging)</title>
+  <meta name="description" content="Bring WhatsApp, Arattai, Gmail and Zoho together in one free, open-source desktop workspace. Multiple accounts, optional AI, CRM lookup and intelligent memory management.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="http://127.0.0.1:8765/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aspera Hub — One window. In sync.">
+  <meta property="og:description" content="Free forever desktop workspace for WhatsApp, email and Zoho. Open source under MIT.">
+  <meta property="og:image" content="assets/images/og-1200x630.jpg">
+  <meta property="og:url" content="http://127.0.0.1:8765/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aspera Hub — One window. In sync.">
+  <meta name="twitter:description" content="Free forever desktop workspace for WhatsApp, email and Zoho.">
+  <meta name="twitter:image" content="assets/images/og-1200x630.jpg">
+  <link rel="icon" href="assets/images/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/images/icon.png">
+  <link rel="preload" href="assets/fonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/navigation.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/application.css">
+  <link rel="stylesheet" href="css/features.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Aspera Hub",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Linux, Windows, macOS",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "http://127.0.0.1:8765/",
+    "description": "Free open-source desktop workspace for WhatsApp, Arattai, Gmail and Zoho."
+  }
+  </script>
+</head>
+<body id="top">
+  <p class="demo-staging-banner" role="note">Staging redesign · Interactive demo uses fictional desk content · Installers come from GitHub Releases</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Aspera Hub home">
+        <img src="assets/images/icon.png" alt="" width="32" height="32">
+        <span>Aspera Hub</span>
+      </a>
+      <nav class="nav-center" aria-label="Primary">
+        <a href="#demo" data-spy>Product</a>
+        <a href="#features" data-spy>Features</a>
+        <a href="#apps" data-spy>Apps</a>
+        <a href="#ai" data-spy>Aspera AI</a>
+        <a href="#mission" data-spy>Open Source</a>
+        <a href="#faq" data-spy>FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <a class="btn btn-primary" href="#downloads" style="min-height:2.4rem;padding:0.45rem 1rem;font-size:0.88rem">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0l4-4m-4 4l-4-4M5 21h14"/></svg>
+          Download
+        </a>
+        <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <p class="group-label">Explore</p>
+    <a href="#demo" data-spy>Product demo</a>
+    <a href="#features" data-spy>Features</a>
+    <a href="#apps" data-spy>Apps</a>
+    <a href="#ai" data-spy>Aspera AI</a>
+    <a href="#crm-desk">Zoho CRM</a>
+    <a href="#idea">Memory</a>
+    <a href="#settings-map">Settings</a>
+    <a href="#shortcuts">Shortcuts</a>
+    <p class="group-label">Trust</p>
+    <a href="#security">Security</a>
+    <a href="#compare">Compare</a>
+    <a href="#mission" data-spy>Open Source</a>
+    <a href="#source">Build from source</a>
+    <a href="#faq" data-spy>FAQ</a>
+    <a class="btn btn-primary" href="#downloads" style="margin-top:1rem;width:100%">Download</a>
+  </div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-sky" aria-hidden="true">
+        <img src="assets/illustrations/mountains.svg" alt="" width="1440" height="720" decoding="async">
+        <div class="hero-grain"></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">Desktop workspace · MIT · Free forever</p>
+        <h1 id="hero-title">One window. <span class="serif">In sync.</span></h1>
+        <p class="lede">Bring WhatsApp, email and Zoho into one desktop workspace. Check a deal without leaving the conversation.</p>
+        <p class="hero-support">Free forever. Open source. Yours to customize.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#downloads">Get Aspera Hub</a>
+          <a class="btn btn-secondary" href="#demo">Try the interactive demo</a>
+        </div>
+        <p class="hero-platforms">Linux <span>·</span> Windows <span>·</span> macOS</p>
+        <p class="hero-explore"><a href="#features">Explore all features</a></p>
+      </div>
+      <div class="hero-demo-wrap" id="demo">
+        <div data-hub-root></div>
+        <div class="layout-toggle" role="group" aria-label="Dock layout preview">
+          <button type="button" class="active" data-layout="top">Top</button>
+          <button type="button" data-layout="left">Left</button>
+        </div>
+        <p class="layout-note" id="layout-note">Top dock matches the current Aspera Hub release.</p>
+        <div style="text-align:center;margin-top:0.75rem">
+          <button type="button" class="btn btn-ghost" id="reset-demo">Reset demonstration</button>
+          <span class="sim-badge" style="margin-left:0.5rem">Simulated · fictional data</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="section" style="padding-top:0" aria-label="Product highlights">
+      <div class="container">
+        <div class="trust-strip reveal">
+          <div class="trust-item"><strong>Free</strong><span>Forever · MIT · no ads</span></div>
+          <div class="trust-item"><strong>3</strong><span>Platforms · Linux first</span></div>
+          <div class="trust-item"><strong>8</strong><span>Catalog apps · 10 dock max</span></div>
+          <div class="trust-item"><strong>5→7</strong><span>Warm apps · ~45 min hibernate</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE BUILDER -->
+    <section class="section section-alt" id="workspace" aria-labelledby="ws-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Workspace</p>
+          <h2 id="ws-title">Build your desk.</h2>
+          <p class="lede">Add profiles, keep apps warm, and stay within the curated catalog — max ten in the dock.</p>
+        </div>
+        <div id="workspace-builder" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- MEMORY -->
+    <section class="section" id="idea" aria-labelledby="mem-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Performance</p>
+          <h2 id="mem-title">Keep what matters ready.</h2>
+          <p class="lede">Warm apps stay loaded. The rest hibernate. Built for Mint desks, thin clients, and multi-account days.</p>
+        </div>
+        <div id="memory-demo"></div>
+      </div>
+    </section>
+
+    <!-- CRM -->
+    <section class="section section-alt" id="crm-desk" aria-labelledby="crm-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Zoho CRM</p>
+          <h2 id="crm-title">From chat to deal.</h2>
+          <p class="lede">Answer customer questions without losing the conversation. Optional integration · local or fleet credentials · India, US, Europe, Australia, Japan, Canada.</p>
+        </div>
+        <div class="crm-steps reveal">
+          <button type="button" class="crm-step active" data-crm-step="1" data-crm-goto="1"><div class="n">STEP 1</div><strong>Select</strong><p style="margin:0.35rem 0 0;font-size:0.85rem;color:var(--muted)">Highlight <strong>Lumen Fieldworks</strong> in chat</p></button>
+          <button type="button" class="crm-step" data-crm-step="2" data-crm-goto="2"><div class="n">STEP 2</div><strong>Glance</strong><p style="margin:0.35rem 0 0;font-size:0.85rem;color:var(--muted)">Deal card without Amount or Probability</p></button>
+          <button type="button" class="crm-step" data-crm-step="3" data-crm-goto="3"><div class="n">STEP 3</div><strong>Copy or open</strong><p style="margin:0.35rem 0 0;font-size:0.85rem;color:var(--muted)">Customer update → composer</p></button>
+        </div>
+        <div data-hub-root data-compact="1" style="max-width:52rem;margin:0 auto"></div>
+        <p style="text-align:center;margin-top:0.75rem"><button type="button" class="btn btn-secondary" data-crm-goto="2">Lookup in Zoho CRM</button></p>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="section" id="ai" aria-labelledby="ai-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Aspera AI</p>
+          <h2 id="ai-title">Your words. <span class="serif" style="color:var(--violet-bright)">Beautifully understood.</span></h2>
+          <p class="lede">Think in your language. Communicate with confidence. Optional BYOK — you control the final message. Hub never auto-sends.</p>
+        </div>
+        <div class="card-grid reveal" style="margin-bottom:1.5rem">
+          <article class="feature-tile">
+            <h3>Summarize</h3>
+            <p>Clipboard-first summaries for WhatsApp Safe Mode, Arattai, Gmail, Zoho Mail, PDF and images.</p>
+            <button type="button" class="btn btn-ghost" id="open-ai-demo" style="margin-top:0.5rem">Open AI panel</button>
+          </article>
+          <article class="feature-tile">
+            <h3>Polish draft</h3>
+            <p>Five styles with English, Hindi and Marathi side by side. Edit, copy, or Use in chat.</p>
+            <div class="chip-row" style="margin-top:0.65rem">
+              <button type="button" class="chip" data-polish-demo="polish">Clarity</button>
+              <button type="button" class="chip" data-polish-demo="grammar">Grammar</button>
+              <button type="button" class="chip" data-polish-demo="shorter">Shorter</button>
+              <button type="button" class="chip" data-polish-demo="polite">Polite</button>
+              <button type="button" class="chip" data-polish-demo="formal">Formal</button>
+            </div>
+          </article>
+          <article class="feature-tile">
+            <h3>Catch me up</h3>
+            <p>Missed-thread summary in the language you choose.</p>
+            <label style="display:block;margin-top:0.65rem;font-size:0.85rem">Language
+              <select id="catch-lang" style="display:block;width:100%;margin-top:0.35rem;border:1px solid var(--border);border-radius:8px;padding:0.5rem"></select>
+            </label>
+            <p id="catch-out" class="deva" style="margin-top:0.65rem;font-size:0.92rem"></p>
+          </article>
+        </div>
+        <div class="reveal">
+          <h3 class="h3" style="margin-bottom:0.65rem">Provider fallback</h3>
+          <p class="lede" style="margin-bottom:0.85rem">Verified order: Gemini → Sarvam → Grok → DeepSeek → SambaNova → OpenRouter → Anthropic.</p>
+          <div id="provider-demo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section section-alt" id="features" aria-labelledby="feat-title">
+      <div class="container">
+        <div class="section-head reveal" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;max-width:none;align-items:end">
+          <div>
+            <p class="eyebrow">Inside Aspera Hub</p>
+            <h2 id="feat-title">Inside <span class="serif" style="color:var(--violet-bright)">Aspera Hub.</span></h2>
+          </div>
+          <input id="feat-search" type="search" placeholder="Search features or shortcuts" aria-label="Search features" style="border:1px solid var(--border);border-radius:999px;padding:0.7rem 1rem;min-width:min(100%,240px);background:#fff">
+        </div>
+        <div class="chip-row feat-cats reveal" style="margin-bottom:1rem">
+          <button type="button" class="chip active" data-cat="all">All features</button>
+          <button type="button" class="chip" data-cat="workspace">Workspace</button>
+          <button type="button" class="chip" data-cat="messaging">Messaging</button>
+          <button type="button" class="chip" data-cat="ai">AI</button>
+          <button type="button" class="chip" data-cat="crm">CRM</button>
+          <button type="button" class="chip" data-cat="productivity">Productivity</button>
+          <button type="button" class="chip" data-cat="performance">Performance</button>
+          <button type="button" class="chip" data-cat="security">Security</button>
+          <button type="button" class="chip" data-cat="customization">Customization</button>
+          <button type="button" class="chip" data-cat="enterprise">Enterprise</button>
+        </div>
+        <div class="accordion reveal" id="feature-explorer"></div>
+      </div>
+    </section>
+
+    <!-- APPS -->
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Catalog</p>
+          <h2 id="apps-title">Eight apps. Ten slots.</h2>
+          <p class="lede">Curated catalog — multiple profiles, not arbitrary websites.</p>
+        </div>
+        <div class="apps-catalog" id="apps-catalog"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="section section-alt" id="settings-map" aria-labelledby="set-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Settings</p>
+          <h2 id="set-title">Twelve panels. One desk.</h2>
+          <p class="lede">Explore the Settings map. Changes stay in this browser session only.</p>
+        </div>
+        <div id="settings-demo" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="section" id="who" aria-labelledby="who-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Audience</p>
+          <h2 id="who-title">Who is Aspera Hub for?</h2>
+        </div>
+        <div class="audience-tabs chip-row reveal">
+          <button type="button" class="chip active" data-audience="individuals">Individuals</button>
+          <button type="button" class="chip" data-audience="sales">Sales & support</button>
+          <button type="button" class="chip" data-audience="office">Office operations</button>
+          <button type="button" class="chip" data-audience="it">IT administrators</button>
+        </div>
+        <div class="audience-panel reveal" id="audience-panel"></div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section class="section section-alt" id="security" aria-labelledby="sec-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Trust</p>
+          <h2 id="sec-title">Your workspace. <span class="serif" style="color:var(--violet-bright)">Under your control.</span></h2>
+          <p class="lede">Factual privacy — no absolute claims. Explore how sessions, AI, fleet CRM and updates work.</p>
+        </div>
+        <div class="security-grid reveal" id="security-grid"></div>
+        <div class="security-detail reveal" id="security-detail"></div>
+      </div>
+    </section>
+
+    <!-- SHORTCUTS -->
+    <section class="section" id="shortcuts" aria-labelledby="sc-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Keyboard</p>
+          <h2 id="sc-title">Shortcuts that stay out of the way.</h2>
+          <p class="lede">Search, preview, and edit configurable shortcuts in this demo. Reserved chords stay protected.</p>
+        </div>
+        <div class="explorer-bar reveal">
+          <input id="shortcut-search" type="search" placeholder="Search shortcuts" aria-label="Search shortcuts">
+          <div class="chip-row shortcut-cats">
+            <button type="button" class="chip active" data-group="all">All</button>
+            <button type="button" class="chip" data-group="navigation">Navigation</button>
+            <button type="button" class="chip" data-group="sections">Sections</button>
+            <button type="button" class="chip" data-group="productivity">Productivity</button>
+            <button type="button" class="chip" data-group="browser">Browser</button>
+            <button type="button" class="chip" data-group="security">Security</button>
+            <button type="button" class="chip" data-group="window">Window</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="shortcut-reset" style="min-height:36px">Reset</button>
+          <button type="button" class="btn btn-violet" id="shortcut-save" style="min-height:36px">Save demo</button>
+        </div>
+        <div id="shortcuts-list" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- COMPARE -->
+    <section class="section section-alt" id="compare" aria-labelledby="cmp-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Compare</p>
+          <h2 id="cmp-title">Hub vs tabs vs suites.</h2>
+        </div>
+        <div class="chip-row cmp-cats reveal" style="margin-bottom:0.85rem">
+          <button type="button" class="chip active" data-cat="all">All</button>
+          <button type="button" class="chip" data-cat="workspace">Workspace</button>
+          <button type="button" class="chip" data-cat="ai">AI and CRM</button>
+          <button type="button" class="chip" data-cat="productivity">Productivity</button>
+          <button type="button" class="chip" data-cat="platform">Platform</button>
+          <button type="button" class="chip" data-cat="security">Security</button>
+          <button type="button" class="chip" data-cat="performance">Performance</button>
+          <button type="button" class="chip" data-cat="messaging">Messaging</button>
+          <button type="button" class="chip" data-cat="customization">Customization</button>
+          <button type="button" class="chip" data-cat="enterprise">Enterprise</button>
+        </div>
+        <div class="cmp-wrap reveal">
+          <table class="cmp">
+            <caption class="sr-only">Capability comparison</caption>
+            <thead>
+              <tr><th scope="col">Capability</th><th scope="col">Aspera Hub</th><th scope="col">Browser tabs</th><th scope="col">Typical desktop suites</th></tr>
+            </thead>
+            <tbody id="compare-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MISSION -->
+    <section class="section" id="mission" aria-labelledby="mission-title">
+      <div class="container">
+        <div class="mission-block reveal">
+          <p class="eyebrow" style="color:#c4b5fd">Open source</p>
+          <h2 id="mission-title" style="color:#fff">Free for every desk.</h2>
+          <p style="max-width:36rem;font-size:1.1rem;opacity:0.92">We built Aspera Hub for our own teams. We decided everyone should have the freedom to use it, improve it and make it their own.</p>
+          <p style="opacity:0.85">No subscription. No advertising. No trial expiration. No premium paywall. MIT — personal use, commercial use, modification, redistribution (retain the notice).</p>
+          <div class="mission-actions">
+            <a class="btn btn-primary" style="background:#fff;color:var(--ink)" href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener">View source code</a>
+            <a class="btn btn-secondary" href="https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE" target="_blank" rel="noopener">Read MIT license</a>
+            <a class="btn btn-secondary" href="#source">Build your own</a>
+            <a class="btn btn-secondary" href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
+            <a class="btn btn-secondary" href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Report an issue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUILD -->
+    <section class="section section-alt" id="source" aria-labelledby="build-title">
+      <!-- deep link alias: #build -->
+      <div id="build" class="sr-only" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Developers</p>
+          <h2 id="build-title">Build from source.</h2>
+          <p class="lede">Git + Node.js 18+ (22 recommended). Prefer an installer? Jump to <a href="#downloads">Download</a>.</p>
+        </div>
+        <div class="chip-row reveal" style="margin-bottom:0.75rem">
+          <button type="button" class="chip active" data-build-os="linux">Linux</button>
+          <button type="button" class="chip" data-build-os="windows">Windows</button>
+          <button type="button" class="chip" data-build-os="macos">macOS</button>
+          <button type="button" class="btn btn-secondary" style="min-height:36px" data-copy-cmd="#build-cmd">Copy</button>
+        </div>
+        <div class="term reveal">
+          <div class="term-hd">
+            <span class="dot" style="background:#ff5f57"></span>
+            <span class="dot" style="background:#febc2e"></span>
+            <span class="dot" style="background:#28c840"></span>
+            <span style="margin-left:0.5rem;opacity:0.7">build from source</span>
+          </div>
+          <pre id="build-cmd"></pre>
+        </div>
+        <p style="margin-top:1rem;font-size:0.9rem;color:var(--muted)">
+          <a href="https://github.com/ramchandragada/AsperaDock/blob/master/README.md" target="_blank" rel="noopener">README</a> ·
+          <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING</a> ·
+          <a href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Issues</a> ·
+          <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">Releases</a> ·
+          <a href="https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- DOWNLOADS -->
+    <section class="section" id="install" aria-labelledby="dl-title">
+      <div class="container" id="downloads">
+        <div class="section-head reveal">
+          <p class="eyebrow">Download</p>
+          <h2 id="dl-title">Get Aspera Hub <span data-version></span></h2>
+          <p class="lede">Desktop only. On phones, pick the installer for your office PC. Links open GitHub Releases — nothing downloads automatically.</p>
+        </div>
+        <div class="download-grid reveal">
+          <article class="dl-card" data-dl-card="linux">
+            <div class="os"><img src="assets/brands/linux.svg" alt="" width="28" height="28"><span>Linux</span></div>
+            <p class="meta">Debian · Ubuntu · Linux Mint · amd64 · .deb · primary release line</p>
+            <p class="mono" style="font-size:0.78rem" data-dl-file="linux"></p>
+            <a class="btn btn-primary" data-dl="linux" href="https://github.com/ramchandragada/AsperaDock/releases/latest">Download .deb</a>
+            <p class="mono" style="font-size:0.75rem;color:var(--muted)" data-apt-cmd></p>
+            <button type="button" class="btn btn-ghost" data-copy-cmd="[data-apt-cmd]">Copy apt command</button>
+          </article>
+          <article class="dl-card" data-dl-card="windows">
+            <div class="os"><img src="assets/brands/windows.svg" alt="" width="28" height="28"><span>Windows</span></div>
+            <p class="meta">Windows 10 / 11 · 64-bit · Setup.exe</p>
+            <p class="mono" style="font-size:0.78rem" data-dl-file="windows"></p>
+            <a class="btn btn-secondary" data-dl="windows" href="https://github.com/ramchandragada/AsperaDock/releases/latest">Download Setup.exe</a>
+            <p class="meta">SmartScreen may ask once on first launch.</p>
+          </article>
+          <article class="dl-card" data-dl-card="macos">
+            <div class="os"><img src="assets/brands/apple.svg" alt="" width="28" height="28"><span>macOS</span></div>
+            <p class="meta">Apple Silicon · .dmg · Install Aspera Hub</p>
+            <p class="mono" style="font-size:0.78rem" data-dl-file="macos"></p>
+            <a class="btn btn-secondary" data-dl="macos" href="https://github.com/ramchandragada/AsperaDock/releases/latest">Download .dmg</a>
+            <p class="meta">Gatekeeper: Control-click → Open. See FAQ for Sequoia steps.</p>
+          </article>
+        </div>
+        <p style="margin-top:1.25rem;text-align:center;color:var(--muted);font-size:0.9rem">
+          <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All GitHub Releases</a> · SHA-256 on release assets when published
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Good to know.</h2>
+        </div>
+        <div class="explorer-bar reveal">
+          <input id="faq-search" type="search" placeholder="Search questions" aria-label="Search FAQ">
+          <div class="chip-row faq-cats">
+            <button type="button" class="chip active" data-cat="all">All</button>
+            <button type="button" class="chip" data-cat="pricing">Pricing</button>
+            <button type="button" class="chip" data-cat="install">Installation</button>
+            <button type="button" class="chip" data-cat="product">Product</button>
+            <button type="button" class="chip" data-cat="productivity">Productivity</button>
+            <button type="button" class="chip" data-cat="ai">AI and CRM</button>
+            <button type="button" class="chip" data-cat="security">Security</button>
+          </div>
+          <button type="button" class="chip" id="faq-expand">Expand all</button>
+          <button type="button" class="chip" id="faq-collapse">Collapse all</button>
+        </div>
+        <div id="faq-list" class="reveal"></div>
+        <div id="faq-limits" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section" aria-labelledby="final-cta">
+      <div class="container" style="text-align:center">
+        <h2 id="final-cta">One window. <span class="serif" style="color:var(--violet-bright)">In sync.</span></h2>
+        <p class="lede" style="margin:0.75rem auto 1.25rem">Free forever on Linux, Windows, and macOS.</p>
+        <a class="btn btn-primary" href="#downloads">Get Aspera Hub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <a href="#top" class="brand" style="color:#fff;margin-bottom:0.75rem">
+            <img src="assets/images/favicon-64.png" alt="" width="28" height="28" style="border-radius:7px">
+            Aspera Hub
+          </a>
+          <p>Free workspace for Linux, Windows, and macOS. Staging redesign — interactive chats and CRM cards use fictional demo content.</p>
+        </div>
+        <div class="foot-col">
+          <h5>Product</h5>
+          <a href="#features">Features</a>
+          <a href="#settings-map">Settings map</a>
+          <a href="#crm-desk">CRM glance</a>
+          <a href="#apps">Apps</a>
+          <a href="#idea">Memory</a>
+          <a href="#ai">Aspera AI</a>
+          <a href="#shortcuts">Shortcuts</a>
+          <a href="#compare">Compare</a>
+          <a href="#source">Build your own</a>
+          <a href="#install">Download</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="foot-col">
+          <h5>Download</h5>
+          <a data-dl="linux" href="https://github.com/ramchandragada/AsperaDock/releases/latest">Linux .deb</a>
+          <a data-dl="windows" href="https://github.com/ramchandragada/AsperaDock/releases/latest">Windows Setup</a>
+          <a data-dl="macos" href="https://github.com/ramchandragada/AsperaDock/releases/latest">macOS disk image</a>
+          <a href="#install">Install guide</a>
+          <a href="https://github.com/ramchandragada/AsperaDock/releases" target="_blank" rel="noopener">All releases</a>
+        </div>
+        <div class="foot-col">
+          <h5>Source</h5>
+          <a href="#source">Build your own</a>
+          <a href="https://github.com/ramchandragada/AsperaDock" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/ramchandragada/AsperaDock/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Report an issue</a>
+          <a href="https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE" target="_blank" rel="noopener">MIT License</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Aspera Hub · MIT License · Staging redesign</span>
+        <span><a href="https://asperahub.com/">asperahub.com</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/demo-world.js"></script>
+  <script src="data/releases.js"></script>
+  <script src="data/applications.js"></script>
+  <script src="data/features.js"></script>
+  <script src="data/settings.js"></script>
+  <script src="data/shortcuts.js"></script>
+  <script src="data/faq.js"></script>
+  <script src="js/product-demo.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/memory-demo.js" defer></script>
+  <script src="js/crm-demo.js" defer></script>
+  <script src="js/ai-demo.js" defer></script>
+  <script src="js/workspace-builder.js" defer></script>
+  <script src="js/feature-explorer.js" defer></script>
+  <script src="js/settings-demo.js" defer></script>
+  <script src="js/shortcuts.js" defer></script>
+  <script src="js/faq.js" defer></script>
+  <script src="js/downloads.js" defer></script>
+  <script src="js/accessibility.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
