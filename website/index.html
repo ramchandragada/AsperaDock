@@ -2281,10 +2281,10 @@ const questions=[
  ['What can I change in Settings?','Twelve panels under Settings — full control: General, Downloads, Startup & window, Security, Aspera AI, Integrations, Proxy, Performance, Error reporting, Updates, Compatibility, and Add apps. Plus Shortcuts in the Hub menu.'],
  ['Is my clients\' chat data safe?','Hub runs on your PC with no cloud account. Safe Mode is on by default, nothing is sent without you pressing send, and you can password-lock the whole workspace.']
 ];
-let faqGrouplet faqGroup=0,showAll=false;
+let faqGroup=0,showAll=false;
 function showFAQ(){
  const query=byId('faqQuery').value.toLowerCase().trim();
- const ranges=[[0,30],[0,3],[3,8],[8,12],[12,21],[21,30]];
+ const ranges=[[0,31],[0,3],[3,9],[9,14],[14,23],[23,31]];
  const [from,to]=ranges[faqGroup];
  const matches=questions.slice(from,to).filter(pair=>pair.join(' ').toLowerCase().includes(query));
  const list=byId('answers');
