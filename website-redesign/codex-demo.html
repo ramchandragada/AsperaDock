@@ -484,6 +484,69 @@ html{scroll-padding-top:78px}
 #demo .room[data-kind=gmail] .answer,#demo .room[data-kind=zmail] .answer{background:#d2e3fc!important;color:#174ea6}
 #demo .room[data-kind=accounts] .answer{background:#c9f0df!important;color:#0f6b4c}
 #demo .deal[hidden],#demo .draft[hidden]{display:none!important}
+
+#dock button.brand-tile img{width:30px;height:30px;border-radius:8px;display:block;object-fit:cover;background:#fff}
+#dock button.brand-tile svg{width:30px;height:30px}
+#demo .mail-shell{display:grid;grid-template-columns:148px 1fr;min-height:360px;background:#fff;border-radius:0 0 20px 0;overflow:hidden}
+#demo .mail-nav{background:#f6f8fc;border-right:1px solid #e6eaf2;padding:14px 10px;font-size:12px}
+#demo .mail-nav .compose{display:flex;align-items:center;justify-content:center;gap:8px;background:#c2e7ff;color:#001d35;font-weight:700;border-radius:16px;padding:12px 10px;margin-bottom:12px;width:100%}
+#demo .mail-nav button{width:100%;display:flex;justify-content:flex-start;gap:10px;padding:8px 10px;border-radius:0 18px 18px 0;color:#3c4043;font-weight:600;margin:2px 0}
+#demo .mail-nav button[aria-pressed=true]{background:#d3e3fd;color:#041e49}
+#demo .mail-nav small{color:#5f6368;margin-left:auto;font-weight:700}
+#demo .mail-main{display:flex;flex-direction:column;min-width:0}
+#demo .mail-top{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #eef1f6}
+#demo .mail-top .ask{flex:1;background:#eaf1fb;border-radius:24px;padding:10px 16px;color:#444746;font-size:13px}
+#demo .mail-rows{padding:4px 0;overflow:auto}
+#demo .mail-row{width:100%;display:grid;grid-template-columns:28px 140px 1fr 64px;gap:8px;align-items:center;padding:10px 16px;border:0;border-bottom:1px solid #f1f3f4;background:#fff;text-align:left;font-size:13px;color:#202124}
+#demo .mail-row[aria-pressed=true],#demo .mail-row:hover{background:#f2f6fc}
+#demo .mail-row.unread{font-weight:750}
+#demo .mail-row .who{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#demo .mail-row .subj{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3c4043;font-weight:550}
+#demo .mail-row time{color:#5f6368;font-size:12px;justify-self:end}
+#demo .mail-read{padding:18px 22px;border-top:1px solid #eef1f6;background:linear-gradient(#fff,#f8fafc)}
+#demo .mail-read h3{margin:0 0 6px;font-size:18px;letter-spacing:-.03em}
+#demo .mail-read .meta{color:#5f6368;font-size:12px;margin-bottom:14px}
+#demo .mail-read .body{line-height:1.55;color:#202124;font-size:14px;max-width:620px}
+#demo .mail-read .attach{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 12px;border:1px solid #dadce0;border-radius:8px;font-size:12px;color:#174ea6;background:#fff}
+#demo .zmail-shell{display:grid;grid-template-columns:168px 1fr;min-height:360px;background:#f4f6f8;border-radius:0 0 20px 0}
+#demo .zmail-nav{background:#fff;border-right:1px solid #e3e7ee;padding:12px}
+#demo .zmail-nav .new{width:100%;background:#2b6de5;color:#fff;font-weight:700;border-radius:8px;padding:10px;margin-bottom:12px}
+#demo .zmail-nav button{width:100%;display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;color:#334155;font-size:12px;font-weight:650;margin:2px 0}
+#demo .zmail-nav button[aria-pressed=true]{background:#e8f0ff;color:#1d4ed8}
+#demo .zmail-main{display:flex;flex-direction:column;min-width:0;background:#fff;margin:10px;border-radius:10px;border:1px solid #e5e9f0;overflow:hidden}
+#demo .zmail-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #eef1f6;font-weight:750}
+#demo .zmail-head img{width:22px;height:22px;border-radius:4px}
+#demo .zmail-table{width:100%;border-collapse:collapse;font-size:12.5px}
+#demo .zmail-table th{text-align:left;padding:8px 12px;color:#64748b;font-weight:650;border-bottom:1px solid #eef1f6;background:#fafbfc}
+#demo .zmail-table td{padding:10px 12px;border-bottom:1px solid #f1f5f9;color:#0f172a}
+#demo .zmail-table tr[aria-pressed=true],#demo .zmail-table tr:hover{background:#f5f9ff}
+#demo .zmail-table tr.unread td{font-weight:750}
+#demo .zmail-read{padding:16px 18px;border-top:1px solid #eef1f6}
+#demo .arattai-shell{display:grid;grid-template-columns:280px 1fr;min-height:360px;background:#fff;border-radius:0 0 20px 0;overflow:hidden}
+#demo .arattai-list{border-right:1px solid #eceff4;display:flex;flex-direction:column;background:#fbfcfe}
+#demo .arattai-list .tabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid #eef1f6}
+#demo .arattai-list .tabs button{flex:1;padding:8px;border-radius:10px;font-size:12px;font-weight:750;color:#475569;background:#eef2f7}
+#demo .arattai-list .tabs button[aria-pressed=true]{background:#dbeafe;color:#1e40af}
+#demo .arattai-row{width:100%;display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border:0;background:transparent;text-align:left}
+#demo .arattai-row[aria-pressed=true]{background:#e8f1ff}
+#demo .arattai-row b{display:block;font-size:13px;color:#0f172a}
+#demo .arattai-row small{color:#64748b;font-size:11.5px}
+#demo .arattai-row .badge{background:#2563eb;color:#fff;border-radius:999px;min-width:18px;height:18px;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+#demo .arattai-room{display:flex;flex-direction:column;min-width:0;background:linear-gradient(#f7f9fc,#eef4ff)}
+#demo .arattai-room .head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid #e8edf5}
+#demo .arattai-room .head small{color:#64748b}
+#demo .arattai-feed{padding:16px 18px;flex:1;overflow:auto}
+#demo .arattai-feed .msg{background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:10px 12px;margin-bottom:10px;max-width:78%;box-shadow:0 1px 2px #0f172a0a}
+#demo .arattai-feed .msg.me{margin-left:auto;background:#eff6ff;border-color:#bfdbfe}
+#demo .arattai-feed .msg b{display:block;font-size:12px;color:#1d4ed8;margin-bottom:4px}
+#demo .arattai-feed .msg small{display:block;margin-top:6px;color:#94a3b8;font-size:10px;text-align:right}
+#demo .arattai-compose{margin:0 14px 14px;background:#fff;border:1px solid #dbe3f0;border-radius:14px;padding:12px 14px;color:#64748b;font-size:13px}
+#demo .workspace.mail-mode .list,#demo .workspace.mail-mode .room,#demo .workspace.mail-mode .deal,#demo .workspace.mail-mode .draft,#demo .workspace.mail-mode .toolsExtra{display:none!important}
+#demo .workspace.mail-mode{grid-template-columns:58px 1fr}
+#demo .workspace.arattai-mode .list,#demo .workspace.arattai-mode .room,#demo .workspace.arattai-mode .deal,#demo .workspace.arattai-mode .draft,#demo .workspace.arattai-mode .toolsExtra{display:none!important}
+#demo .workspace.arattai-mode{grid-template-columns:58px 1fr}
+#demo .app-stage{grid-column:2;min-width:0}
+
 </style>
 <body>
 <section class="hero" id="top">
@@ -499,7 +562,16 @@ html{scroll-padding-top:78px}
 </div>
 <div class="shell" id="demo">
 <div class="bar"><b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#805bff"/><path d="M16 35 21 23 26 35Z" fill="#bc92ff"/></svg> Aspera Hub 0.5.116 (21)</b><div id="layout" role="group" aria-label="Dock position"><button data-mode="top"><svg aria-hidden="true" class="lucide lucide-panel-top" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> </svg>  Top</button><button data-mode="left"><svg aria-hidden="true" class="lucide lucide-panel-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M9 3v18" /> </svg>  Left</button></div><button id="reset"><svg aria-hidden="true" class="lucide lucide-rotate-ccw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> </svg>  Reset</button></div>
-<div class="tools"><div id="dock"><button id="chat" class="wa hot" title="Horizon" aria-label="Horizon"><svg aria-hidden="true" fill="#53e191" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="label">Horizon</span><i>6</i></button><button id="ideaMail" class="wa hot" title="Nimbus" aria-label="Nimbus"><svg aria-hidden="true" fill="#53e191" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="label">Nimbus</span><i>9</i></button><button id="workLine" class="wa hot" title="4488" aria-label="4488"><svg aria-hidden="true" fill="#53e191" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="label">4488</span><i>6</i></button><button id="arattai" class="arattai hot" title="Arattai" aria-label="Arattai"><svg aria-hidden="true" class="lucide lucide-messages-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg> <span class="label">Arattai</span></button><button id="mail" class="envelope" title="Gmail" aria-label="Gmail"><svg aria-hidden="true" fill="#ff8e81" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Gmail</title><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg><span class="label">Gmail</span></button><button id="accounts" class="accounts" title="Accounts" aria-label="Accounts"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h8"/></svg><span class="label">Accounts</span></button><button id="zmail" class="zmail" title="ZMail 2" aria-label="ZMail 2"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="label">ZMail 2</span><i>2</i></button></div>
+<div class="tools"><div id="dock">
+<button id="chat" class="wa hot" title="Horizon" aria-label="Horizon"><svg aria-hidden="true" fill="#53e191" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="label">Horizon</span><i>6</i></button>
+<button id="ideaMail" class="wa hot" title="Nimbus" aria-label="Nimbus"><svg aria-hidden="true" fill="#53e191" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="label">Nimbus</span><i>9</i></button>
+<button id="workLine" class="wa hot" title="4488" aria-label="4488"><svg aria-hidden="true" fill="#53e191" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="label">4488</span><i>6</i></button>
+<button id="arattai" class="arattai brand-tile hot" title="Arattai" aria-label="Arattai"><img src="assets/brands/arattai.png" alt=""><span class="label">Arattai</span><i>4</i></button>
+<button id="mail" class="envelope gmail-tile brand-tile" title="Gmail" aria-label="Gmail · Work"><img src="assets/brands/gmail.svg" alt=""><span class="label">Gmail</span><i>12</i></button>
+<button id="mail2" class="envelope gmail-tile brand-tile" title="Gmail 2" aria-label="Gmail · Studio"><img src="assets/brands/gmail.svg" alt=""><span class="label">Gmail 2</span><i>3</i></button>
+<button id="accounts" class="accounts brand-tile" title="Accounts" aria-label="Accounts"><img src="assets/brands/zoho-books.svg" alt=""><span class="label">Accounts</span></button>
+<button id="zmail" class="zmail brand-tile" title="ZMail 2" aria-label="ZMail 2"><img src="assets/brands/zoho-mail.png" alt=""><span class="label">ZMail 2</span><i>2</i></button>
+</div>
 <button id="aiLogo" title="Open Aspera AI"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#805bff"/><path d="M16 35 21 23 26 35Z" fill="#bc92ff"/></svg> ASPERA <b>AI</b></button>
 <button id="web" aria-label="Google web search" title="Google web search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg> </button>
 <button id="backChat" aria-label="Previous conversation" title="Previous conversation"><svg aria-hidden="true" class="lucide lucide-arrow-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /> </svg> </button><button id="forwardChat" aria-label="Next conversation" title="Next conversation"><svg aria-hidden="true" class="lucide lucide-arrow-right" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg> </button><button id="reloadChat" aria-label="Refresh conversation" title="Refresh conversation"><svg aria-hidden="true" class="lucide lucide-rotate-cw" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> </svg> </button><button id="copyLink" aria-label="Copy page link" title="Copy page link"><svg aria-hidden="true" class="lucide lucide-link" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /> </svg> </button>
@@ -507,7 +579,7 @@ html{scroll-padding-top:78px}
 <div class="zoom"><button id="minus" aria-label="Zoom out" title="Zoom out"><svg aria-hidden="true" class="lucide lucide-zoom-out" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="8" x2="14" y1="11" y2="11" /> </svg> </button><button id="actual" title="Reset zoom">100%</button><button id="plus" aria-label="Zoom in" title="Zoom in"><svg aria-hidden="true" class="lucide lucide-zoom-in" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /> </svg> </button></div>
 <button id="lockDemo" aria-label="Lock preview" title="Lock preview"><svg aria-hidden="true" class="lucide lucide-lock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /> </svg> </button><button id="addDock" aria-label="Add apps" title="Add apps"><svg aria-hidden="true" class="lucide lucide-plus" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="M12 5v14" /> </svg> </button><button id="filesDemo" aria-label="Downloads" title="Downloads"><svg aria-hidden="true" class="lucide lucide-download" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /> </svg> </button><button id="extensionDemo" aria-label="Extensions" title="Extensions"><svg aria-hidden="true" class="lucide lucide-puzzle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /> </svg> </button><button id="bell" aria-label="Notification center" title="Notification center"><svg aria-hidden="true" class="lucide lucide-bell" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10.268 21a2 2 0 0 0 3.464 0" /> <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /> </svg> </button><button id="shortcuts" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><svg aria-hidden="true" class="lucide lucide-keyboard" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 8h.01" /> <path d="M12 12h.01" /> <path d="M14 8h.01" /> <path d="M16 12h.01" /> <path d="M18 8h.01" /> <path d="M6 8h.01" /> <path d="M7 16h10" /> <path d="M8 12h.01" /> <rect width="20" height="16" x="2" y="4" rx="2" /> </svg> </button>
 </div>
-<div class="pins" id="pins"></div><div class="workspace">
+<div class="pins" id="pins"></div><div class="workspace" id="workspaceRoot"><div class="app-stage" id="appStage" hidden></div>
 <div id="rail"><button id="railBell" aria-label="Messages" title="Messages"><svg aria-hidden="true" class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /> </svg> </button><button id="phoneRail" aria-label="Call" title="Call"><svg aria-hidden="true" class="lucide lucide-phone" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /> </svg> </button><button id="railSearch" aria-label="Web search" title="Web search"><svg aria-hidden="true" class="lucide lucide-search" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /> </svg> </button><button aria-label="Switch contact" title="Switch contact" id="switch"><svg aria-hidden="true" class="lucide lucide-users" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /> </svg> </button>
 <button aria-label="Settings" title="Settings" id="settings"><svg aria-hidden="true" class="lucide lucide-settings" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /> </svg> </button><button aria-label="Demo guide" title="Demo guide" data-open="guide"><svg aria-hidden="true" class="lucide lucide-circle-help" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" /> <path d="M12 17h.01" /> </svg> </button></div>
 <div class="list" id="listRoot" data-kind="whatsapp"><div class="line"><span id="title">WhatsApp</span><svg aria-hidden="true" class="lucide lucide-messages-square" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /> </svg> </div><input type="search" id="chatFind" placeholder="Search chats" aria-label="Search chats"><div id="chatFilter"></div><div id="contacts"></div></div>
@@ -664,12 +736,14 @@ html{scroll-padding-top:78px}
 <script>
 const byId = id => document.getElementById(id);
 
+
 const appProfiles = [
   {id:'horizon', kind:'whatsapp', label:'WhatsApp · Horizon', account:'Horizon'},
   {id:'nimbus', kind:'whatsapp', label:'WhatsApp · Nimbus', account:'Nimbus'},
   {id:'line4488', kind:'whatsapp', label:'WhatsApp · 4488', account:'4488'},
   {id:'arattai', kind:'arattai', label:'Arattai', account:'Arattai'},
-  {id:'gmail', kind:'gmail', label:'Gmail', account:'Gmail'},
+  {id:'gmail', kind:'gmail', label:'Gmail · Work', account:'Gmail Work', badge:12},
+  {id:'gmail2', kind:'gmail', label:'Gmail · Studio', account:'Gmail Studio', badge:3},
   {id:'accounts', kind:'accounts', label:'Zoho Books', account:'Accounts'},
   {id:'zmail', kind:'zmail', label:'Zoho Mail', account:'ZMail 2'}
 ];
@@ -691,32 +765,41 @@ const waByAccount = {
   ]
 };
 const arattaiThreads = [
-  ['Kabir Jain','Project Atlas','Design pack shared','Atlas · In review','Thursday','KJ','#ffdeea','Shared the Atlas board + Monday agenda.'],
-  ['Studio Desk','Site photos','Uploading batch 2','Photos queued','Friday','SD','#fff0b3','12 photos uploading to the channel.'],
-  ['Meera Joshi','Vendor chat','Invoice received','Payment pending','Monday','MJ','#e0f2e9','Invoice #A-204 is in the thread.'],
-  ['Field Crew','Logistics','Truck ETA','En route','Tuesday','FC','#dde7ff','Truck leaves Riverside at 8:40.']
+  ['Lumen Fieldworks · General','103 participants','Site visit photos uploaded','Active','Today','LF','#dbeafe',4,'Morning team — Riverside Campus walkthrough notes are in the channel.'],
+  ['Pocket','Direct','See you at 7?','Active','Today','P','#ffedd5',1,'Dinner still on for 7?'],
+  ['Studio Desk','Channel','Uploading batch 2','Active','Today','SD','#fef9c3',3,'12 site photos uploading now.'],
+  ['Meera Joshi','Direct','Invoice received','Active','Yesterday','MJ','#dcfce7',0,'Invoice #A-204 is ready for review.']
 ];
-const gmailThreads = [
-  ['Leena Patel','Updated floor plan','floor-plan-v3.pdf','Awaiting reply','Wednesday','LP','#c9eee7','Please review the attached plan before Thursday.'],
-  ['Billing Desk','Invoice reminder','INV-1042','Due soon','Monday','BD','#ffe1c9','Friendly reminder: invoice due Friday.'],
-  ['HR Desk','Offer pack','offer-letter.pdf','Needs signature','Tuesday','HR','#d6e4ff','Offer letter ready for countersign.']
-];
+const gmailByAccount = {
+  'Gmail Work': [
+    ['Vercel','Deployment ready for review','vercel.app · 9:18 AM','floor-plan not related — preview deploy finished.','unread'],
+    ['Sentry','3 new issues in aspera-hub','sentry.io · 9:12 AM','Unhandled promise in update feed.','unread'],
+    ['Billing Desk','Invoice reminder INV-1042','billing · 8:55 AM','Friendly reminder: invoice due Friday.','read'],
+    ['Leena Patel','Updated floor plan','leena · Yesterday','Please review floor-plan-v3.pdf before Thursday.','read']
+  ],
+  'Gmail Studio': [
+    ['Canva','Your brand kit was updated','canva · 9:05 AM','Studio palette synced to Hub templates.','unread'],
+    ['HR Desk','Offer pack ready','hr · Yesterday','Offer letter ready for countersign.','unread'],
+    ['Design Bot','Export complete','studio · Mon','PDF pack exported to WorkDrive.','read']
+  ]
+};
 const accountRows = [
   ['Lumen Fieldworks','Customer','₹ 4,80,000','Open','Riverside','LF','#e6f7f0','Deal stage · Negotiation'],
   ['Cedar House','Customer','₹ 1,25,000','Paid','Invoice','CH','#fff4e5','Last payment · 2 days ago'],
   ['Harbor Labs','Vendor','₹ 62,400','Due','PO-88','HL','#e8eefc','Purchase order awaiting approval']
 ];
 const zmailThreads = [
-  ['Arun Shah','CRM sync notes','Zoho CRM','Logged','Monday','AS','#ffd6c9','Record updated after the call.'],
-  ['Office Admin','Visitor badge','Reception','Done','Tuesday','OA','#e9ddff','Badge ready at Block B lobby.'],
-  ['Finance','Reimbursement','Books','Submitted','Wednesday','FI','#d6e4ff','Expense report #R-19 submitted.']
+  ['bankalerts@kotak.demo','Account alert','18 KB','9:10 AM','Your a/c XX4488 is credited.','unread'],
+  ['donotreply@gst.demo','GSTR filing reminder','22 KB','8:48 AM','Return due this week for Lumen Fieldworks.','unread'],
+  ['Arun Shah','CRM sync notes','6 KB','Yesterday','Record updated after the call.','read'],
+  ['Office Admin','Visitor badge','4 KB','Yesterday','Badge ready at Block B lobby.','read']
 ];
 
 function threadsForProfile(){
   const p = appProfiles[profile];
   if(p.kind==='whatsapp') return waByAccount[p.account];
   if(p.kind==='arattai') return arattaiThreads;
-  if(p.kind==='gmail') return gmailThreads;
+  if(p.kind==='gmail') return gmailByAccount[p.account];
   if(p.kind==='accounts') return accountRows;
   return zmailThreads;
 }
@@ -726,52 +809,115 @@ let current = 0, mail = false, stage = 0;
 function avatar(client){
   return '<span class="avatar" style="background:'+client[6]+'">'+client[5]+'</span>';
 }
+function setWorkspaceMode(mode){
+  const root=byId('workspaceRoot');
+  root.classList.toggle('mail-mode', mode==='mail');
+  root.classList.toggle('arattai-mode', mode==='arattai');
+  const stageEl=byId('appStage');
+  stageEl.hidden = mode==='whatsapp' || mode==='accounts-classic';
+}
+function renderGmailShell(){
+  const p=appProfiles[profile];
+  const rows=gmailByAccount[p.account];
+  if(current>=rows.length) current=0;
+  const active=rows[current];
+  const folders=[['Inbox', String(rows.filter(r=>r[4]==='unread').length)],['Starred',''],['Snoozed',''],['Sent',''],['Drafts','2']];
+  setWorkspaceMode('mail');
+  byId('appStage').innerHTML='<div class="mail-shell"><div class="mail-nav"><button class="compose">Compose</button>'+
+    folders.map((f,i)=>'<button '+(i===0?'aria-pressed="true"':'')+'>'+f[0]+(f[1]?'<small>'+f[1]+'</small>':'')+'</button>').join('')+
+    '</div><div class="mail-main"><div class="mail-top"><div class="ask">Ask Gmail · '+p.account.replace('Gmail ','')+'</div></div><div class="mail-rows" id="mailRows"></div><div class="mail-read" id="mailRead"></div></div></div>';
+  const box=byId('mailRows');
+  rows.forEach((r,i)=>{
+    const btn=document.createElement('button');
+    btn.className='mail-row'+(r[4]==='unread'?' unread':'');
+    btn.setAttribute('aria-pressed', i===current);
+    btn.innerHTML='<span>☆</span><span class="who">'+r[0]+'</span><span class="subj"><b>'+r[1]+'</b> — '+r[3]+'</span><time>'+r[2].split(' · ').pop()+'</time>';
+    btn.onclick=()=>{current=i;render()};
+    box.append(btn);
+  });
+  byId('mailRead').innerHTML='<h3>'+active[1]+'</h3><div class="meta">'+active[0]+' · '+active[2]+'</div><div class="body">'+active[3]+'</div>'+(active[1].toLowerCase().includes('floor')?'<div class="attach">📎 floor-plan-v3.pdf</div>':'');
+}
+function renderZmailShell(){
+  const rows=zmailThreads;
+  if(current>=rows.length) current=0;
+  const active=rows[current];
+  setWorkspaceMode('mail');
+  byId('appStage').innerHTML='<div class="zmail-shell"><div class="zmail-nav"><button class="new">New Mail</button><button aria-pressed="true">Inbox <small>7</small></button><button>Drafts</button><button>Sent</button><button>Spam <small>2</small></button><button>Trash</button></div><div class="zmail-main"><div class="zmail-head"><img src="assets/brands/zoho-mail.png" alt=""> Zoho Mail · ZMail 2</div><table class="zmail-table"><thead><tr><th>From</th><th>Subject</th><th>Size</th><th>Date</th></tr></thead><tbody id="zmailRows"></tbody></table><div class="zmail-read" id="zmailRead"></div></div></div>';
+  const body=byId('zmailRows');
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    if(r[5]==='unread') tr.className='unread';
+    tr.setAttribute('aria-pressed', i===current);
+    tr.innerHTML='<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
+    tr.onclick=()=>{current=i;render()};
+    body.append(tr);
+  });
+  byId('zmailRead').innerHTML='<h3 style="margin:0 0 8px;font-size:16px">'+active[1]+'</h3><div style="color:#64748b;font-size:12px;margin-bottom:10px">'+active[0]+' · '+active[3]+'</div><div style="line-height:1.55">'+active[4]+'</div>';
+}
+function renderArattaiShell(){
+  const rows=arattaiThreads;
+  if(current>=rows.length) current=0;
+  const active=rows[current];
+  setWorkspaceMode('arattai');
+  byId('appStage').innerHTML='<div class="arattai-shell"><div class="arattai-list"><div class="tabs"><button aria-pressed="true">Chats</button><button>Channels</button><button>Direct</button></div><div id="arattaiRows"></div></div><div class="arattai-room"><div class="head">'+avatar(['','','','','',active[5],active[6]])+'<div><b>'+active[0]+'</b><small>'+active[1]+'</small></div></div><div class="arattai-feed" id="arattaiFeed"></div><div class="arattai-compose">Type your message here…</div></div></div>';
+  const list=byId('arattaiRows');
+  rows.forEach((r,i)=>{
+    const btn=document.createElement('button');
+    btn.className='arattai-row';
+    btn.setAttribute('aria-pressed', i===current);
+    btn.innerHTML=avatar(['','','','','',r[5],r[6]])+'<span><b>'+r[0]+'</b><small>'+r[2]+'</small></span>'+(r[7]?('<span class="badge">'+r[7]+'</span>'):'<span></span>');
+    btn.onclick=()=>{current=i;render()};
+    list.append(btn);
+  });
+  byId('arattaiFeed').innerHTML='<div class="msg"><b>'+active[0].split(' · ')[0]+'</b>'+active[8]+'<small>10:21 AM</small></div><div class="msg"><b>Studio Desk</b>'+active[2]+'<small>10:28 AM</small></div><div class="msg me"><b>You</b>Thanks — noted in Arattai.<small>10:31 AM</small></div>';
+}
+function renderAccountsShell(){
+  // keep classic list/room for books but tweak via classic path
+  setWorkspaceMode('whatsapp');
+  byId('appStage').hidden=true;
+  byId('appStage').innerHTML='';
+}
 function render(){
   const p = appProfiles[profile];
+  mail = p.kind==='gmail' || p.kind==='zmail';
+  Array.from(byId('dock').children).forEach((btn,i)=>btn.setAttribute('aria-pressed', i===profile));
+
+  if(p.kind==='gmail'){ renderGmailShell(); return; }
+  if(p.kind==='zmail'){ renderZmailShell(); return; }
+  if(p.kind==='arattai'){ renderArattaiShell(); return; }
+
+  // WhatsApp + Accounts classic shell
+  setWorkspaceMode('whatsapp');
+  byId('appStage').hidden=true;
+  byId('appStage').innerHTML='';
   const threads = threadsForProfile();
   if(current >= threads.length) current = 0;
   const row = threads[current];
   const [name, company, query, status, day] = row;
-  mail = p.kind==='gmail' || p.kind==='zmail';
   byId('title').textContent = p.label;
   byId('listRoot').dataset.kind = p.kind;
   byId('roomRoot').dataset.kind = p.kind;
-  Array.from(byId('dock').children).forEach((btn,i)=>btn.setAttribute('aria-pressed', i===profile));
-
   const find = byId('chatFind');
-  find.placeholder = p.kind==='accounts' ? 'Search accounts' : p.kind==='gmail'||p.kind==='zmail' ? 'Search mail' : p.kind==='arattai' ? 'Search Arattai' : 'Search chats';
+  find.placeholder = p.kind==='accounts' ? 'Search accounts' : 'Search chats';
   find.setAttribute('aria-label', find.placeholder);
-
   byId('contacts').replaceChildren();
   threads.forEach((client,index)=>{
     const button = document.createElement('button');
     button.className='row';
     button.setAttribute('aria-pressed', index===current);
-    let preview;
-    if(p.kind==='whatsapp') preview = client[2]+' '+client[1]+'?';
-    else if(p.kind==='arattai') preview = client[2];
-    else if(p.kind==='accounts') preview = client[2]+' · '+client[7];
-    else preview = client[7] || client[2];
+    const preview = p.kind==='accounts' ? (client[2]+' · '+client[7]) : (client[2]+' '+client[1]+'?');
     button.innerHTML = avatar(client)+'<span><b>'+client[0]+'</b><small>'+preview+'</small></span>';
     const timeBits = ['10:42','10:31','10:14','09:53','09:20'][index] || '09:00';
-    const unread = (p.kind==='whatsapp'||p.kind==='arattai') && index>1 ? '<i>'+index+'</i>' : (p.kind==='gmail'||p.kind==='zmail') && index===0 ? '<i>1</i>' : '';
+    const unread = p.kind==='whatsapp' && index>1 ? '<i>'+index+'</i>' : '';
     button.insertAdjacentHTML('beforeend','<time>'+timeBits+unread+'</time>');
     button.onclick=()=>{current=index;stage=0;render();byId('contacts').children[index].focus({preventScroll:true})};
     byId('contacts').append(button);
   });
-
-  let statusLine, serviceTag;
-  if(p.kind==='whatsapp'){ statusLine='Online'; serviceTag=p.label; }
-  else if(p.kind==='arattai'){ statusLine='Active now'; serviceTag='Arattai'; }
-  else if(p.kind==='gmail'){ statusLine='Inbox · Primary'; serviceTag='Gmail'; }
-  else if(p.kind==='zmail'){ statusLine='Mail · Focused'; serviceTag='Zoho Mail'; }
-  else { statusLine=row[7]; serviceTag='Zoho Books'; }
-
+  const statusLine = p.kind==='accounts' ? row[7] : 'Online';
+  const serviceTag = p.kind==='accounts' ? 'Zoho Books' : p.label;
   byId('person').innerHTML = avatar(row)+'<div><b>'+name+'</b><small>'+statusLine+'</small></div><span class="service">'+serviceTag+'</span>';
-
   const panel=byId('deal');
   const draft=byId('draft');
-
   if(p.kind==='whatsapp'){
     panel.hidden=false; draft.hidden=false;
     byId('messages').innerHTML = '<span class="day">Today</span><div class="bubble"><b>'+company+' · Project update</b><br>Good morning! We’re reviewing the plans with our team today.<br>'+row[7]+'<small>10:35 AM</small></div><div class="bubble">Hi! '+query+' <b>'+company+'</b>?<small>10:42 AM</small></div><div class="bubble answer">Let me check for you.<small>10:43 AM ✓✓</small></div>';
@@ -780,26 +926,9 @@ function render(){
     draft.classList.toggle('ready',stage===2);
     draft.textContent=stage===2?'Draft · Hi '+name.split(' ')[0]+', here’s the latest on '+company+' — '+status.toLowerCase()+'. Our next check-in is on '+day+'.':'Type a message';
     byId('next').onclick=()=>{stage=(stage+1)%3;render();byId('next').focus({preventScroll:true});if(stage===2) reveal(byId('draft'))};
-  } else if(p.kind==='arattai'){
-    panel.hidden=true; draft.hidden=false;
-    byId('messages').innerHTML = '<span class="day">Arattai · Today</span><div class="bubble"><b>'+company+'</b><br>'+row[7]+'<small>10:28 AM</small></div><div class="bubble">'+query+'<small>10:36 AM</small></div><div class="bubble answer">Noted — I’ll reply in this Arattai channel.<small>10:41 AM</small></div>';
-    draft.classList.remove('ready');
-    draft.textContent='Message in Arattai';
-  } else if(p.kind==='gmail' || p.kind==='zmail'){
-    panel.hidden=true; draft.hidden=false;
-    const appName = p.kind==='gmail'?'Gmail':'Zoho Mail';
-    byId('messages').innerHTML = '<span class="day">'+appName+'</span><div class="bubble"><b>'+query+'</b><br>From '+name+' · '+company+'<br><br>'+row[7]+'<small>10:14 AM</small></div><div class="bubble answer">Thanks — reviewing now and will reply shortly.<small>10:22 AM</small></div>';
-    draft.classList.remove('ready');
-    draft.textContent='Reply in '+appName;
   } else {
     panel.hidden=true; draft.hidden=true;
     byId('messages').innerHTML = '<span class="day">Zoho Books · Accounts</span><div class="bubble"><b>'+name+'</b><br>Type · '+company+'<br>Balance · '+query+'<br>Status · '+status+'<br>'+row[7]+'<small>Synced just now</small></div><div class="bubble answer">Open in Books to edit invoices or record payment.<small>Preview only</small></div>';
-  }
-
-  if(!panel.hidden){
-    panel.style.animation='none';
-    void panel.offsetWidth;
-    panel.style.animation='';
   }
 }
 
