@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee9ff"/><stop offset="1" stop-color="#dfd6ff"/></linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <rect x="48" y="48" width="1104" height="579" rx="24" fill="#fff" stroke="#e5e0f2"/>
+  <text x="600" y="320" text-anchor="middle" font-family="system-ui,sans-serif" font-size="36" fill="#5033a2" font-weight="700">Aspera Hub — screenshot placeholder</text>
+  <text x="600" y="370" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" fill="#514d67">Replace with a real product capture</text>
+</svg>
