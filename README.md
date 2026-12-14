@@ -1,23 +1,32 @@
 # Aspera Hub
 
-**Multi WhatsApp, Arattai, Gmail & Zoho in one light desktop workspace.**  
-Free forever (MIT) for **Linux**, **Windows**, and **macOS (Apple Silicon)**.
+**The WhatsApp-first work desk for people who also live in Zoho.**
 
-🌐 **Website:** [asperahub.com](https://asperahub.com)  
-📦 **Downloads:** [GitHub Releases](https://github.com/ramchandragada/AsperaDock/releases/latest)  
-💬 **Issues / community:** [github.com/ramchandragada/AsperaDock/issues](https://github.com/ramchandragada/AsperaDock/issues)
+Several WhatsApp, Arattai, Gmail and Zoho Mail accounts in one window. Free (MIT) for Linux, Windows, and macOS. No Hub account. **Macs are Apple Silicon only — Intel is not supported yet.**
 
-![Aspera Hub workspace](docs/images/asperahub-desktop.png)
+[![Website](https://img.shields.io/badge/site-asperahub.com-5b3fd6)](https://asperahub.com)
+[![Linux .deb](https://img.shields.io/badge/Download-Linux_.deb-111111)](https://github.com/ramchandragada/AsperaDock/releases/latest/download/asperadock_0.5.119_amd64.deb)
+[![Windows .exe](https://img.shields.io/badge/Download-Windows_.exe-0078D4)](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHubSetup-0.5.116.exe)
+[![macOS .dmg](https://img.shields.io/badge/Download-macOS_Apple_Silicon_.dmg-000000)](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHub-macOS-0.5.116.dmg)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](https://github.com/ramchandragada/AsperaDock/blob/master/LICENSE)
+
+Website: [asperahub.com](https://asperahub.com) · Install steps: [asperahub.com/download](https://asperahub.com/download/) · Releases: [GitHub Releases](https://github.com/ramchandragada/AsperaDock/releases/latest)
+
+If this replaces a row of browser profiles, [star the repo](https://github.com/ramchandragada/AsperaDock/stargazers).
+
+![Aspera Hub workspace with several chat and mail apps in one window](docs/images/asperahub-desktop.png)
 
 ## Download
 
 | Platform | Installer | Notes |
 |----------|-----------|--------|
-| **Linux** | [`asperadock_<ver>_amd64.deb`](https://github.com/ramchandragada/AsperaDock/releases/latest) | Primary office-fleet line (Mint / Ubuntu / Debian) |
-| **Windows** | [`AsperaHubSetup-<ver>.exe`](https://github.com/ramchandragada/AsperaDock/releases/latest) | Windows 10/11 x64 (unsigned preview — SmartScreen may warn) |
-| **macOS** | [`AsperaHub-macOS-<ver>.dmg`](https://github.com/ramchandragada/AsperaDock/releases/latest) | **Apple Silicon only** (not Intel Macs). Gatekeeper may require Open Anyway |
+| **Linux** | [`asperadock_0.5.119_amd64.deb`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.119/asperadock_0.5.119_amd64.deb) | Mint, Ubuntu, Debian · amd64 |
+| **Windows** | [`AsperaHubSetup-0.5.116.exe`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHubSetup-0.5.116.exe) | Windows 10/11 x64. Not code-signed — SmartScreen may warn |
+| **macOS** | [`AsperaHub-macOS-0.5.116.dmg`](https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHub-macOS-0.5.116.dmg) | **Apple Silicon only.** Intel Macs are not supported yet. Not notarized — Gatekeeper may need Open Anyway |
 
-Checksums (SHA-256) ship in [`latest.json`](https://github.com/ramchandragada/AsperaDock/releases/latest/download/latest.json) and on [asperahub.com](https://asperahub.com/#install).
+The Linux file above matches the current `v0.5.119` release. Windows and macOS files are the ones named in [`latest.json`](https://github.com/ramchandragada/AsperaDock/releases/latest/download/latest.json) and can lag a build until those installers are republished. Install steps, including SmartScreen and Gatekeeper: [asperahub.com/download](https://asperahub.com/download/).
+
+Support is [GitHub Issues](https://github.com/ramchandragada/AsperaDock/issues). This repo does not publish a public support email (`package.json` has an author name and site, and no address). Do not invent one.
 
 ### System requirements
 
@@ -40,8 +49,11 @@ sudo apt install ./asperadock_*_amd64.deb
 - **Warm / cold RAM** — keep up to 7 apps instant; hibernate the rest (Low Memory Mode for ~8 GB PCs)  
 - **Zoho CRM glance** — right-click a name in chat → deal stage / owners / premises without leaving Hub  
 - **Aspera AI (optional BYOK)** — polish & summarize; **never auto-sends**; WhatsApp Safe Mode on by default  
-- **Company fleet** — server-side secrets / device tokens for office desks  
-- **Open source MIT** — no Hub subscription, no Hub cloud account required  
+- **Open source MIT** — no subscription, no Hub cloud account required
+
+## Office fleets
+
+Company enrollment (device tokens, revoke / invite) is optional and aimed at Mint desks that already use Hub. One person does not need a fleet server. Low Memory Mode is the 8 GB setting for those office PCs, not a separate product. Linux `.deb` installs keep the package name `asperadock` so profiles survive updates.  
 
 ## Features (summary)
 
