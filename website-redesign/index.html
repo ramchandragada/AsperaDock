@@ -547,6 +547,33 @@ html{scroll-padding-top:78px}
 #demo .workspace.arattai-mode{grid-template-columns:58px 1fr}
 #demo .app-stage{grid-column:2;min-width:0}
 
+
+#demo .books-shell{display:grid;grid-template-columns:168px 1fr;min-height:360px;background:#f3f6f4;border-radius:0 0 20px 0;overflow:hidden}
+#demo .books-nav{background:#0b3d2e;color:#d7f5e8;padding:14px 10px}
+#demo .books-nav .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;margin:0 6px 14px;color:#fff}
+#demo .books-nav .brand img{width:22px;height:22px;border-radius:5px;background:#fff}
+#demo .books-nav button{width:100%;display:flex;justify-content:flex-start;gap:8px;padding:9px 10px;border-radius:8px;color:#cfe9db;font-size:12px;font-weight:650;margin:2px 0}
+#demo .books-nav button[aria-pressed=true]{background:#146048;color:#fff}
+#demo .books-main{display:flex;flex-direction:column;min-width:0;margin:10px;background:#fff;border:1px solid #d9e5de;border-radius:10px;overflow:hidden}
+#demo .books-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid #e7eee9}
+#demo .books-head h3{margin:0;font-size:16px;letter-spacing:-.03em;color:#0b3d2e}
+#demo .books-head .new{background:#089949;color:#fff;font-weight:750;border-radius:8px;padding:8px 12px;font-size:12px}
+#demo .books-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px;border-bottom:1px solid #eef3f0;background:#f8fbf9}
+#demo .books-kpis div{background:#fff;border:1px solid #e1ebe5;border-radius:10px;padding:10px 12px}
+#demo .books-kpis b{display:block;font-size:16px;color:#0b3d2e;margin-top:4px}
+#demo .books-kpis span{font-size:11px;color:#5f7368;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#demo .books-table{width:100%;border-collapse:collapse;font-size:12.5px}
+#demo .books-table th{text-align:left;padding:9px 12px;color:#5f7368;font-weight:700;border-bottom:1px solid #e7eee9;background:#fafcfb}
+#demo .books-table td{padding:11px 12px;border-bottom:1px solid #f0f4f2;color:#173328}
+#demo .books-table tr[aria-pressed=true],#demo .books-table tr:hover{background:#eefaf3}
+#demo .books-table .status{display:inline-flex;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:750}
+#demo .books-table .open{background:#fff4d6;color:#8a5a00}
+#demo .books-table .paid{background:#d9f7e5;color:#0b6b3a}
+#demo .books-table .due{background:#ffe4e1;color:#9b1c1c}
+#demo .books-detail{padding:14px 16px;border-top:1px solid #e7eee9;background:#f8fbf9}
+#demo .workspace.books-mode .list,#demo .workspace.books-mode .room,#demo .workspace.books-mode .deal,#demo .workspace.books-mode .draft,#demo .workspace.books-mode .toolsExtra{display:none!important}
+#demo .workspace.books-mode{grid-template-columns:58px 1fr}
+
 </style>
 <body>
 <section class="hero" id="top">
@@ -813,8 +840,9 @@ function setWorkspaceMode(mode){
   const root=byId('workspaceRoot');
   root.classList.toggle('mail-mode', mode==='mail');
   root.classList.toggle('arattai-mode', mode==='arattai');
+  root.classList.toggle('books-mode', mode==='books');
   const stageEl=byId('appStage');
-  stageEl.hidden = mode==='whatsapp' || mode==='accounts-classic';
+  stageEl.hidden = mode==='whatsapp';
 }
 function renderGmailShell(){
   const p=appProfiles[profile];
@@ -871,11 +899,28 @@ function renderArattaiShell(){
   });
   byId('arattaiFeed').innerHTML='<div class="msg"><b>'+active[0].split(' · ')[0]+'</b>'+active[8]+'<small>10:21 AM</small></div><div class="msg"><b>Studio Desk</b>'+active[2]+'<small>10:28 AM</small></div><div class="msg me"><b>You</b>Thanks — noted in Arattai.<small>10:31 AM</small></div>';
 }
-function renderAccountsShell(){
-  // keep classic list/room for books but tweak via classic path
-  setWorkspaceMode('whatsapp');
-  byId('appStage').hidden=true;
-  byId('appStage').innerHTML='';
+function renderBooksShell(){
+  const rows=accountRows;
+  if(current>=rows.length) current=0;
+  const active=rows[current];
+  setWorkspaceMode('books');
+  const nav=['Dashboard','Items','Customers','Vendors','Invoices','Payments','Reports'];
+  byId('appStage').innerHTML='<div class="books-shell"><div class="books-nav"><div class="brand"><img src="assets/brands/zoho-books.svg" alt=""> Zoho Books</div>'+
+    nav.map((n,i)=>'<button '+(n==='Customers'?'aria-pressed="true"':'')+'>'+n+'</button>').join('')+
+    '</div><div class="books-main"><div class="books-head"><h3>Customers</h3><button class="new">+ New</button></div>'+
+    '<div class="books-kpis"><div><span>Receivables</span><b>₹ 5,42,400</b></div><div><span>Open invoices</span><b>2</b></div><div><span>Overdue</span><b>₹ 62,400</b></div></div>'+
+    '<table class="books-table"><thead><tr><th>Customer</th><th>Type</th><th>Balance</th><th>Status</th><th>Ref</th></tr></thead><tbody id="booksRows"></tbody></table>'+
+    '<div class="books-detail" id="booksDetail"></div></div></div>';
+  const body=byId('booksRows');
+  rows.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.setAttribute('aria-pressed', i===current);
+    const st=r[3].toLowerCase();
+    tr.innerHTML='<td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="status '+st+'">'+r[3]+'</span></td><td>'+r[4]+'</td>';
+    tr.onclick=()=>{current=i;render()};
+    body.append(tr);
+  });
+  byId('booksDetail').innerHTML='<b style="color:#0b3d2e">'+active[0]+'</b><div style="margin-top:6px;color:#4b6357;font-size:13px;line-height:1.55">Type · '+active[1]+'<br>Balance · '+active[2]+'<br>Status · '+active[3]+'<br>'+active[7]+'</div><div style="margin-top:10px;font-size:12px;color:#089949;font-weight:750">Open in Zoho Books to edit invoices or record payment · Preview only</div>';
 }
 function render(){
   const p = appProfiles[profile];
@@ -885,8 +930,9 @@ function render(){
   if(p.kind==='gmail'){ renderGmailShell(); return; }
   if(p.kind==='zmail'){ renderZmailShell(); return; }
   if(p.kind==='arattai'){ renderArattaiShell(); return; }
+  if(p.kind==='accounts'){ renderBooksShell(); return; }
 
-  // WhatsApp + Accounts classic shell
+  // WhatsApp classic shell
   setWorkspaceMode('whatsapp');
   byId('appStage').hidden=true;
   byId('appStage').innerHTML='';
@@ -895,41 +941,33 @@ function render(){
   const row = threads[current];
   const [name, company, query, status, day] = row;
   byId('title').textContent = p.label;
-  byId('listRoot').dataset.kind = p.kind;
-  byId('roomRoot').dataset.kind = p.kind;
+  byId('listRoot').dataset.kind = 'whatsapp';
+  byId('roomRoot').dataset.kind = 'whatsapp';
   const find = byId('chatFind');
-  find.placeholder = p.kind==='accounts' ? 'Search accounts' : 'Search chats';
+  find.placeholder = 'Search chats';
   find.setAttribute('aria-label', find.placeholder);
   byId('contacts').replaceChildren();
   threads.forEach((client,index)=>{
     const button = document.createElement('button');
     button.className='row';
     button.setAttribute('aria-pressed', index===current);
-    const preview = p.kind==='accounts' ? (client[2]+' · '+client[7]) : (client[2]+' '+client[1]+'?');
-    button.innerHTML = avatar(client)+'<span><b>'+client[0]+'</b><small>'+preview+'</small></span>';
+    button.innerHTML = avatar(client)+'<span><b>'+client[0]+'</b><small>'+client[2]+' '+client[1]+'?</small></span>';
     const timeBits = ['10:42','10:31','10:14','09:53','09:20'][index] || '09:00';
-    const unread = p.kind==='whatsapp' && index>1 ? '<i>'+index+'</i>' : '';
+    const unread = index>1 ? '<i>'+index+'</i>' : '';
     button.insertAdjacentHTML('beforeend','<time>'+timeBits+unread+'</time>');
     button.onclick=()=>{current=index;stage=0;render();byId('contacts').children[index].focus({preventScroll:true})};
     byId('contacts').append(button);
   });
-  const statusLine = p.kind==='accounts' ? row[7] : 'Online';
-  const serviceTag = p.kind==='accounts' ? 'Zoho Books' : p.label;
-  byId('person').innerHTML = avatar(row)+'<div><b>'+name+'</b><small>'+statusLine+'</small></div><span class="service">'+serviceTag+'</span>';
+  byId('person').innerHTML = avatar(row)+'<div><b>'+name+'</b><small>Online</small></div><span class="service">'+p.label+'</span>';
   const panel=byId('deal');
   const draft=byId('draft');
-  if(p.kind==='whatsapp'){
-    panel.hidden=false; draft.hidden=false;
-    byId('messages').innerHTML = '<span class="day">Today</span><div class="bubble"><b>'+company+' · Project update</b><br>Good morning! We’re reviewing the plans with our team today.<br>'+row[7]+'<small>10:35 AM</small></div><div class="bubble">Hi! '+query+' <b>'+company+'</b>?<small>10:42 AM</small></div><div class="bubble answer">Let me check for you.<small>10:43 AM ✓✓</small></div>';
-    panel.classList.toggle('expanded',stage===1);
-    panel.innerHTML='<div class="line"><b>Zoho CRM</b></div><h3>'+company+'</h3>'+(stage?'<span class="status">'+status+'</span><small>Next check-in · '+day+'</small>':'<small>Selected from chat</small>')+'<button class="primary" id="next">'+['Look up deal','Prepare reply','Replay'][stage]+'</button>';
-    draft.classList.toggle('ready',stage===2);
-    draft.textContent=stage===2?'Draft · Hi '+name.split(' ')[0]+', here’s the latest on '+company+' — '+status.toLowerCase()+'. Our next check-in is on '+day+'.':'Type a message';
-    byId('next').onclick=()=>{stage=(stage+1)%3;render();byId('next').focus({preventScroll:true});if(stage===2) reveal(byId('draft'))};
-  } else {
-    panel.hidden=true; draft.hidden=true;
-    byId('messages').innerHTML = '<span class="day">Zoho Books · Accounts</span><div class="bubble"><b>'+name+'</b><br>Type · '+company+'<br>Balance · '+query+'<br>Status · '+status+'<br>'+row[7]+'<small>Synced just now</small></div><div class="bubble answer">Open in Books to edit invoices or record payment.<small>Preview only</small></div>';
-  }
+  panel.hidden=false; draft.hidden=false;
+  byId('messages').innerHTML = '<span class="day">Today</span><div class="bubble"><b>'+company+' · Project update</b><br>Good morning! We’re reviewing the plans with our team today.<br>'+row[7]+'<small>10:35 AM</small></div><div class="bubble">Hi! '+query+' <b>'+company+'</b>?<small>10:42 AM</small></div><div class="bubble answer">Let me check for you.<small>10:43 AM ✓✓</small></div>';
+  panel.classList.toggle('expanded',stage===1);
+  panel.innerHTML='<div class="line"><b>Zoho CRM</b></div><h3>'+company+'</h3>'+(stage?'<span class="status">'+status+'</span><small>Next check-in · '+day+'</small>':'<small>Selected from chat</small>')+'<button class="primary" id="next">'+['Look up deal','Prepare reply','Replay'][stage]+'</button>';
+  draft.classList.toggle('ready',stage===2);
+  draft.textContent=stage===2?'Draft · Hi '+name.split(' ')[0]+', here’s the latest on '+company+' — '+status.toLowerCase()+'. Our next check-in is on '+day+'.':'Type a message';
+  byId('next').onclick=()=>{stage=(stage+1)%3;render();byId('next').focus({preventScroll:true});if(stage===2) reveal(byId('draft'))};
 }
 
 function reveal(el){
@@ -1628,7 +1666,7 @@ function loadProfile(i){
  const filterRoot=byId('chatFilter');
  if(filterRoot && filterRoot.firstChild) filterRoot.firstChild.click();
  const kind=appProfiles[profile].kind;
- const labels = kind==='accounts' ? ['All','Open','Paid'] : kind==='gmail'||kind==='zmail' ? ['All','Unread','Starred'] : kind==='arattai' ? ['All','Channels','Direct'] : ['All','Unread','Favourites'];
+ const labels = kind==='gmail'||kind==='zmail' ? ['All','Unread','Starred'] : kind==='arattai' ? ['All','Channels','Direct'] : ['All','Unread','Favourites'];
  Array.from(filterRoot.children).forEach((btn,idx)=>{ if(labels[idx]) btn.textContent=labels[idx]; });
  render();
 }
