@@ -1,7 +1,7 @@
 {
   "name": "Aspera Hub",
   "short_name": "Aspera Hub",
-  "description": "WhatsApp-first work desk for people who also live in Zoho.",
+  "description": "Free, private WhatsApp work desk: several lines, mail and Zoho in one light window, with AI replies and summaries in Indian languages.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8f7ff",

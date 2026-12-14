@@ -1,8 +1,8 @@
 {
   "name": "asperadock",
   "productName": "Aspera Hub",
-  "version": "0.5.122",
-  "description": "Aspera Hub \u2014 WhatsApp-first work desk for people who also live in Zoho (Linux, Windows, macOS Apple Silicon)",
+  "version": "0.5.123",
+  "description": "Aspera Hub \u2014 free WhatsApp work desk: several accounts, AI replies in your language, one light window (Linux, Windows, macOS Apple Silicon)",
   "homepage": "https://asperahub.com",
   "main": ".vite/build/main.js",
   "private": true,
