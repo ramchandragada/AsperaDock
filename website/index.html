@@ -441,6 +441,26 @@ html{scroll-padding-top:78px}
 #mission,.closing{text-align:center;padding:72px 6%}
 #mission em{color:#c6b7ff}
 #mission p{max-width:640px;margin:20px auto}
+
+#requirements .req-lead{max-width:720px;color:#514d67;line-height:1.55;margin:0 0 18px}
+.req-modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 22px}
+.req-mode{background:#fff;border:1px solid #e5e0f2;border-radius:16px;padding:16px 18px}
+.req-mode h3{margin:0 0 8px;font-size:16px;color:#191732}
+.req-mode p{margin:0;font-size:14px;color:#514d67;line-height:1.5}
+.req-mode b{color:#5033a2}
+.req-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #ebe7f5;font-size:14px}
+.req-table th,.req-table td{padding:14px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #ebe7f5;line-height:1.45}
+.req-table thead th{background:#241d42;color:#fff;font-weight:750}
+.req-table tbody th{background:#f6f3ff;color:#5035a3;font-weight:800;width:18%}
+.req-table tr:last-child th,.req-table tr:last-child td{border-bottom:0}
+.req-table .tier{background:#eee9ff;color:#5035a3;font-weight:800;white-space:nowrap}
+.req-note{margin:14px 0 0;font-size:13px;color:#5b5670;line-height:1.5;max-width:820px}
+@media(max-width:800px){
+ .req-modes{grid-template-columns:1fr}
+ .req-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .req-table th,.req-table td{font-size:12px;padding:10px 8px}
+}
+
 .platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
 .platforms button{border:1px solid #e3def1;background:white;border-radius:18px;padding:18px;font-weight:750;flex-wrap:wrap}
 .guideBox>div{overflow-wrap:anywhere}
@@ -782,7 +802,7 @@ html{scroll-padding-top:78px}
 <section class="hero" id="top">
 <canvas aria-hidden="true"></canvas>
 <header><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#805bff"/><path d="M16 35 21 23 26 35Z" fill="#bc92ff"/></svg> Aspera Hub</a>
-<nav><a href="#who">Who it’s for</a><a href="#demo">Interactive demo</a><a href="#memory-story">Memory</a><a href="#features">Features</a><a href="#settings-map">Settings map</a><a href="#shortcuts">Shortcuts</a><a href="#install">Download</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#who">Who it’s for</a><a href="#demo">Interactive demo</a><a href="#memory-story">Memory</a><a href="#features">Features</a><a href="#settings-map">Settings map</a><a href="#shortcuts">Shortcuts</a><a href="#requirements">Requirements</a><a href="#install">Download</a><a href="#faq">FAQ</a></nav>
 <button class="pill" data-open="download">Download <svg aria-hidden="true" class="lucide lucide-arrow-down-to-line" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 17V3" /> <path d="m6 11 6 6 6-6" /> <path d="M19 21H5" /> </svg> </button></header>
 <div class="intro">
 <div class="eyebrow"><svg aria-hidden="true" class="lucide lucide-code-xml" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /> </svg>  Free &amp; open source · Linux, Windows &amp; macOS</div>
@@ -860,7 +880,7 @@ html{scroll-padding-top:78px}
 <div class="caption"><svg aria-hidden="true" class="lucide lucide-mouse-pointer-click" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /> </svg>  <span id="caption"></span></div>
 </section>
 <nav class="jump" aria-label="Explore Hub">
-<a href="#who">Workspace</a><a href="#apps">Apps</a><a href="#idea">Memory</a><a href="#crm-desk">CRM</a><a href="#features">Features</a><a href="#security">Privacy</a><a href="#compare">Compare</a><a href="#install">Install</a><a href="#faq">FAQ</a>
+<a href="#who">Workspace</a><a href="#apps">Apps</a><a href="#idea">Memory</a><a href="#crm-desk">CRM</a><a href="#features">Features</a><a href="#security">Privacy</a><a href="#compare">Compare</a><a href="#requirements">Requirements</a><a href="#install">Install</a><a href="#faq">FAQ</a>
 </nav>
 <main id="main">
 <section class="wrap" id="who">
@@ -1110,7 +1130,7 @@ html{scroll-padding-top:78px}
   <li>Notes is a copy pad — you paste yourself; Hub never sends from Notes.</li>
   <li>Chrome extensions come from the Chrome Web Store into Hub guest apps.</li>
   <li>Hardware acceleration is <b>off</b> on Linux so Hub starts reliably on Mint.</li>
-  <li>Low Memory Mode is optional — leave it off on fast 16&nbsp;GB desks if you want every warm app at full speed.</li>
+  <li>Low Memory Mode is optional — leave it off on fast 16&nbsp;GB desks if you want every warm app at full speed. See <a href="#requirements">System requirements</a> for minimum vs recommended columns.</li>
   <li><b>Link choices</b> — right-click → <b>Open in Hub tab</b> or <b>Open in default browser</b>. Right-click any link → <b>Copy link address</b>.</li>
   <li><b>Zoom in / Zoom out</b> — View menu or <code>Ctrl++</code> / <code>Ctrl+-</code>, reset with <code>Ctrl+0</code>. Per-app zoom is remembered.</li>
   <li><b>Back / Forward</b> — navigate inside the active app without leaving Hub.</li>
@@ -1137,6 +1157,56 @@ html{scroll-padding-top:78px}
  </article>
 </div>
 <a href="#build">Build your own <svg aria-hidden="true" class="lucide lucide-arrow-down" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg> </a></section>
+
+<section class="wrap" id="requirements" aria-labelledby="requirements-title">
+<div class="line rowHead"><h2 id="requirements-title">System <em>requirements.</em></h2></div>
+<p class="req-lead">Hub is an Electron desk (Chromium + Node). Pick the column for your OS. RAM mode matters more than raw megabytes: Low Memory Mode keeps thin clients usable; full-fledged mode keeps more apps warm on newer 16&nbsp;GB desks.</p>
+<div class="req-modes">
+ <article class="req-mode">
+  <h3>8&nbsp;GB RAM and below</h3>
+  <p>Turn on <b>Low Memory Mode</b>. Expect a smooth desk with <b>2–3 warm apps</b> (WhatsApp + mail + one Zoho tool is typical). Extra dock apps still open on click and hibernate when idle.</p>
+ </article>
+ <article class="req-mode">
+  <h3>16&nbsp;GB+ · CPU under 4 years old</h3>
+  <p>Leave Low Memory Mode <b>off</b> for <b>full-fledged mode</b>: <b>5 warm apps by default, up to 7</b> in Settings. Instant switching across chat, mail and CRM on Mint, Windows and Apple Silicon.</p>
+ </article>
+</div>
+<table class="req-table">
+ <thead>
+  <tr>
+   <th scope="col">Requirement</th>
+   <th scope="col">Linux</th>
+   <th scope="col">Windows</th>
+   <th scope="col">macOS</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr>
+   <th scope="row" class="tier">Minimum<br><span style="font-weight:600;font-size:12px;color:#6b6488">System requirements</span></th>
+   <td><b>OS:</b> Debian 10+, Ubuntu 18.04+, Linux Mint (Cinnamon / XFCE) · <b>CPU:</b> 64-bit amd64, dual-core · <b>RAM:</b> 4&nbsp;GB (8&nbsp;GB typical office thin client) with Low Memory Mode · <b>Disk:</b> 1&nbsp;GB free · <b>Display:</b> 1280×720</td>
+   <td><b>OS:</b> Windows 10 or 11, 64-bit · <b>CPU:</b> x64 dual-core · <b>RAM:</b> 4&nbsp;GB (8&nbsp;GB recommended minimum for chat + mail) with Low Memory Mode · <b>Disk:</b> 1.5&nbsp;GB free · <b>Display:</b> 1280×720</td>
+   <td><b>OS:</b> macOS 11 Big Sur or newer · <b>CPU:</b> Apple Silicon only (Intel Macs are not supported) · <b>RAM:</b> 8&nbsp;GB with Low Memory Mode · <b>Disk:</b> 1.5&nbsp;GB free · <b>Display:</b> 1280×720</td>
+  </tr>
+  <tr>
+   <th scope="row" class="tier">Recommended<br><span style="font-weight:600;font-size:12px;color:#6b6488">Full-fledged / extreme</span></th>
+   <td><b>OS:</b> Linux Mint 21/22 Cinnamon or Ubuntu 22.04+ · <b>CPU:</b> 4+ cores, less than 4 years old (≈ Intel 12th gen / AMD Ryzen 5000 or newer) · <b>RAM:</b> 16&nbsp;GB or more · <b>Mode:</b> full-fledged — 5–7 warm apps · <b>Disk:</b> 3&nbsp;GB+ free · Hardware acceleration optional after a stable first launch</td>
+   <td><b>OS:</b> Windows 11 64-bit · <b>CPU:</b> 4+ cores, less than 4 years old (≈ Intel 12th gen / AMD Ryzen 5000 or newer) · <b>RAM:</b> 16&nbsp;GB or more · <b>Mode:</b> full-fledged — 5–7 warm apps · <b>Disk:</b> 3&nbsp;GB+ free · SSD preferred</td>
+   <td><b>OS:</b> macOS 13 Ventura or newer · <b>CPU:</b> Apple M1 / M2 / M3 / M4 (Silicon under 4 years old preferred) · <b>RAM:</b> 16&nbsp;GB or more · <b>Mode:</b> full-fledged — 5–7 warm apps · <b>Disk:</b> 3&nbsp;GB+ free</td>
+  </tr>
+  <tr>
+   <th scope="row">Warm apps (no hassle)</th>
+   <td colspan="3"><b>≤8&nbsp;GB:</b> Low Memory Mode → <b>2–3 apps</b> kept warm without strain. <b>≥16&nbsp;GB + recent CPU:</b> full-fledged → <b>5 by default, up to 7</b>. Other catalog apps load on demand and can hibernate after idle.</td>
+  </tr>
+  <tr>
+   <th scope="row">Notes</th>
+   <td>Primary office-fleet line. GPU accel starts off on Linux for reliable Mint launches.</td>
+   <td>Unsigned Setup may show SmartScreen until you confirm Run. Verify SHA-256.</td>
+   <td>Gatekeeper may require Open Anyway. Not notarized yet. Verify SHA-256.</td>
+  </tr>
+ </tbody>
+</table>
+<p class="req-note">Figures match Hub’s own limits: Low Memory Mode clamps warm apps to 2–3; normal mode defaults to 5 and allows up to 7. Disk sizes cover the installer plus profile data for a few messaging/mail sessions. Actual RAM grows with how “heavy” each web app is (video calls, large mailboxes, Zoho modules).</p>
+</section>
 <section class="wrap" id="install">
 <p class="sr-only">Install with <code>sudo apt install ./asperadock_<span id="deb-ver">—</span>_amd64.deb</code></p>
 <div class="line rowHead"><h2>Get <em>Aspera Hub.</em></h2><span class="eyebrow">v0.5.116 · GitHub Releases</span></div>
@@ -1156,7 +1226,7 @@ html{scroll-padding-top:78px}
 </section>
 <section class="closing"><h2>Choose <em>your platform.</em></h2><div class="buttons" id="closingLinks"><a class="primary" id="closeLinux" href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/asperadock_0.5.116_amd64.deb">Download .deb</a><a class="primary" id="closeWindows" href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHubSetup-0.5.116.exe">Download .exe</a><a class="primary" id="closeMac" href="https://github.com/ramchandragada/AsperaDock/releases/download/v0.5.116/AsperaHub-macOS-0.5.116.dmg">Download .dmg</a></div><small>Aspera Hub 0.5.116 · MIT · Linux · Windows · macOS</small></section>
 </main>
-<div class="footLinks"><a href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Issues &amp; community</a><a href="#who">Who it’s for</a><a href="#memory-story">Memory</a><a href="#features">Features</a><a href="#settings-map">Settings map</a><a href="#limits">Honest limits</a><a href="#explorer">Settings</a><a href="#crm-desk">CRM glance</a><a href="#apps">Apps</a><a href="#idea">Memory</a><a href="#shortcuts">Shortcuts</a><a href="#compare">Compare</a><a href="#build">Build &amp; contribute</a><a href="#install">Download guide</a><a href="#faq">FAQ</a></div>
+<div class="footLinks"><a href="https://github.com/ramchandragada/AsperaDock/issues" target="_blank" rel="noopener">Issues &amp; community</a><a href="#who">Who it’s for</a><a href="#memory-story">Memory</a><a href="#features">Features</a><a href="#settings-map">Settings map</a><a href="#limits">Honest limits</a><a href="#explorer">Settings</a><a href="#crm-desk">CRM glance</a><a href="#apps">Apps</a><a href="#idea">Memory</a><a href="#shortcuts">Shortcuts</a><a href="#compare">Compare</a><a href="#build">Build &amp; contribute</a><a href="#requirements">System requirements</a><a href="#install">Download guide</a><a href="#faq">FAQ</a></div>
 <footer><a href="#top" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 35 15 6Q20 -2 25 6L38 35H28L20 16 12 35Z" fill="#805bff"/><path d="M16 35 21 23 26 35Z" fill="#bc92ff"/></svg> Aspera Hub</a><span>© 2026 Aspera Technologies · Demo</span></footer>
 <dialog id="toolbox" aria-labelledby="toolTitle">
 <div class="line"><div><h3 id="toolTitle"></h3><p class="hint" id="toolMeta" style="margin:4px 0 0;display:none"></p></div><button aria-label="Close" id="dismiss" class="tool-close">Close</button></div>
@@ -2165,6 +2235,7 @@ const questions=[
  ['Can I build it myself?','Yes. Choose a platform in the installation guide for the Git and npm commands. Build on the target operating system.'],
  ['Does Aspera AI cost extra?','Hub charges nothing. You provide keys and the chosen provider may bill you. You decide when to send the result.'],
  ['Which platforms are supported?','Debian-family Linux on amd64 is the primary release. Windows x64 and Apple Silicon macOS ship too. Intel Macs are not supported.'],
+ ['What are the system requirements?','Minimum: 64-bit OS (Linux Mint/Debian/Ubuntu, Windows 10/11, or Apple Silicon macOS), dual-core CPU, and 4–8 GB RAM with Low Memory Mode for a smooth 2–3 warm apps. Recommended / full-fledged: 16 GB RAM and a CPU less than about four years old for 5–7 warm apps. See the System requirements table.'],
  ['Which Linux distribution should I choose?','Debian, Ubuntu and Linux Mint use the .deb installer. Mint Cinnamon and XFCE are common office configurations.'],
  ['Why does macOS show a verification warning?','The preview lacks Apple notarization. Verify the release source and checksum. A genuinely damaged image should be downloaded again from the official release.'],
  ['Can I skip intermediate releases?','Yes. Hub can update directly to the latest version. Downloads show progress and can resume after interruption.'],
