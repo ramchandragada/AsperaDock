@@ -126,6 +126,20 @@ test('website download filenames track the const version', () => {
   assert.doesNotMatch(html, /Offline release preview/);
   assert.ok(pkg.version, 'package.json version present');
 });
+test('header nav omits Memory, Settings map, Shortcuts, and duplicate Download link', () => {
+  const nav = html.match(/<header>[\s\S]*?<nav>([\s\S]*?)<\/nav>/)?.[1] || '';
+  assert.doesNotMatch(nav, /Memory/);
+  assert.doesNotMatch(nav, /Settings map/);
+  assert.doesNotMatch(nav, /Shortcuts/);
+  assert.doesNotMatch(nav, />Download</);
+  assert.match(nav, /Who it/);
+  assert.match(nav, /Interactive demo/);
+  assert.match(nav, /Features/);
+  assert.match(nav, /Requirements/);
+  assert.match(nav, /FAQ/);
+  assert.match(html, /header>[\s\S]*?<button class="pill" data-open="download">/);
+});
+
 test('website and product copy never mention Electron by name', () => {
   assert.doesNotMatch(html, /Electron/i);
   const about = fs.readFileSync(path.join(root, 'src/aboutCopy.js'), 'utf8');
