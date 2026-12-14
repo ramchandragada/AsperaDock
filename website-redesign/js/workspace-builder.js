@@ -6,12 +6,13 @@
     lowmem: ["whatsapp", "gmail", "zcrm"],
   };
 
-  let dock = [
-    { id: "wa1", app: "whatsapp", name: "Airtel", warm: true },
-    { id: "wa2", app: "whatsapp", name: "Idea", warm: true },
-    { id: "ar", app: "arattai", name: "Arattai", warm: true },
-    { id: "gm", app: "gmail", name: "Gmail", warm: true },
-  ];
+  function starterDock() {
+    return clone(window.AH_DEMO?.workspaceDock || []);
+  }
+  function clone(v) {
+    return typeof structuredClone === "function" ? structuredClone(v) : JSON.parse(JSON.stringify(v));
+  }
+  let dock = starterDock();
 
   function meta(id) {
     return (window.AH_APPS || []).find((a) => a.id === id) || AH_APPS[0];
@@ -67,12 +68,7 @@
       })
     );
     host.querySelector("[data-restore]")?.addEventListener("click", () => {
-      dock = [
-        { id: "wa1", app: "whatsapp", name: "Airtel", warm: true },
-        { id: "wa2", app: "whatsapp", name: "Idea", warm: true },
-        { id: "ar", app: "arattai", name: "Arattai", warm: true },
-        { id: "gm", app: "gmail", name: "Gmail", warm: true },
-      ];
+      dock = starterDock();
       render();
     });
     host.querySelectorAll("[data-remove]").forEach((b) =>

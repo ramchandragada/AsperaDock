@@ -23,6 +23,21 @@ body {
   overflow-x: hidden;
 }
 
+.demo-staging-banner {
+  margin: 0;
+  padding: 0.55rem var(--gutter);
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #1e1b4b;
+  background: linear-gradient(90deg, #ede9fe, #e0e7ff 50%, #ede9fe);
+  border-bottom: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.demo-staging-banner strong {
+  font-weight: 700;
+}
+
 img,
 svg {
   max-width: 100%;

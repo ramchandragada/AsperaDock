@@ -22,7 +22,8 @@
       if (!d) return;
       document.querySelectorAll(`[data-dl="${key}"]`).forEach((a) => {
         a.href = d.url;
-        a.setAttribute("download", "");
+        if (!site.demoOnly) a.setAttribute("download", "");
+        else a.removeAttribute("download");
       });
       document.querySelectorAll(`[data-dl-file="${key}"]`).forEach((el) => {
         el.textContent = d.file;
@@ -39,7 +40,7 @@
 
   async function tryLive() {
     const site = window.ASPERA_HUB_SITE;
-    if (!site || site.sampleMode === false) return;
+    if (!site || site.sampleMode === false || site.demoOnly) return;
     try {
       const res = await fetch(`https://api.github.com/repos/${site.repo}/releases/latest`, {
         headers: { Accept: "application/vnd.github+json" },

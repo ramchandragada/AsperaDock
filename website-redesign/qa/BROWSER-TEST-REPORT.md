@@ -3,7 +3,7 @@
 **Date:** 13 Dec 2026 (Asia/Calcutta)  
 **Preview:** `python3 -m http.server 8765` in `website-redesign/`  
 **Tooling:** Google Chrome headless + puppeteer-core  
-**App version referenced:** 0.5.116 (from `data/releases.js`)
+**App version referenced:** 9.9.9-demo (fictional; from `data/releases.js` + `data/demo-world.js`)
 
 ## Automated checks (ran)
 

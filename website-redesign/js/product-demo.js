@@ -32,57 +32,70 @@
     },
   };
 
-  const CATCHUP = {
-    English: "Northstar Studio asked about deal status. Premises allocated on MG Road. Follow up with a written update today.",
-    Hindi: "Northstar Studio ने डील की स्थिति पूछी। परिसर MG Road पर आवंटित। आज लिखित अपडेट भेजें।",
-    Marathi: "Northstar Studio ने डीलची स्थिती विचारली. परिसर MG Road वर वाटप. आज लेखी अपडेट पाठवा.",
-    Bengali: "Northstar Studio ডিলের অবস্থা জিজ্ঞাসা করেছে। প্রাঙ্গণ MG Road-এ বরাদ্দ। আজ লিখিত আপডেট পাঠান।",
-    Telugu: "Northstar Studio డీల్ స్థితి అడిగింది. ప్రాంగణం MG Roadలో కేటాయించబడింది. ఈరోజు రాతపూర్వక అప్‌డేట్ పంపండి.",
-    Tamil: "Northstar Studio ஒப்பந்த நிலையைக் கேட்டது. வளாகம் MG Road-இல் ஒதுக்கப்பட்டது. இன்று எழுத்துப்பூர்வ புதுப்பிப்பை அனுப்பவும்.",
-    Gujarati: "Northstar Studioએ ડીલની સ્થિતિ પૂછી. પરિસર MG Road પર ફાળવ્યું. આજે લેખિત અપડેટ મોકલો.",
-    Kannada: "Northstar Studio ಡೀಲ್ ಸ್ಥಿತಿ ಕೇಳಿದೆ. ಆವರಣ MG Roadನಲ್ಲಿ ನಿಯೋಜನೆ. ಇಂದು ಲಿಖಿತ ನವೀಕರಣ ಕಳುಹಿಸಿ.",
-    Odia: "Northstar Studio ଡିଲ୍ ସ୍ଥିତି ପଚାରିଛି। ପ୍ରାଙ୍ଗଣ MG Roadରେ ବଣ୍ଟନ। ଆଜି ଲିଖିତ ଅଦ୍ୟତନ ପଠାନ୍ତୁ।",
-    Malayalam: "Northstar Studio ഡീൽ നില ചോദിച്ചു. പരിസരം MG Road-ൽ അനുവദിച്ചു. ഇന്ന് എഴുത്ത് അപ്‌ഡേറ്റ് അയയ്ക്കുക.",
-  };
-
   function clone(v) {
     return typeof structuredClone === "function" ? structuredClone(v) : JSON.parse(JSON.stringify(v));
   }
 
-  const DEFAULT_CHATS = [
-    { id: "ns", name: "Northstar Studio", preview: "Hello, can you confirm the current status of Northstar Studio?", time: "10:42", unread: 2, filter: "unread", draft: "i am not able to open link pls resend it before class started" },
-    { id: "ay", name: "Ayush Logistics", preview: "Invoice PDF shared", time: "09:18", unread: 0, filter: "all" },
-    { id: "team", name: "Ops Favourites", preview: "Shift handover notes", time: "Yesterday", unread: 0, filter: "favourites" },
-    { id: "grp", name: "Chandralok Desk", preview: "MG Road premises ready", time: "Yesterday", unread: 1, filter: "groups" },
-  ];
+  function world() {
+    return window.AH_DEMO || {};
+  }
 
-  const DEFAULT_PINS = [
-    { id: "p1", name: "Priya · Arattai", initial: "P" },
-    { id: "p2", name: "Desk · Ops", initial: "D" },
-  ];
+  function getCatchup() {
+    return world().catchUp || {};
+  }
 
-  const DEFAULT_APPS = [
-    { id: "airtel", name: "Airtel", icon: "assets/brands/whatsapp.svg", kind: "wa", unread: 3, warm: true },
-    { id: "idea", name: "Idea", icon: "assets/brands/whatsapp.svg", kind: "wa", unread: 1, warm: true },
-    { id: "7020", name: "7020", icon: "assets/brands/whatsapp.svg", kind: "wa", unread: 0, warm: false },
-    { id: "arattai", name: "Arattai", icon: "assets/brands/arattai.png", kind: "arattai", unread: 2, warm: true },
-    { id: "gmail", name: "Gmail", icon: "assets/brands/gmail.svg", kind: "mail", unread: 0, warm: true },
-    { id: "accounts", name: "Accounts", icon: "assets/brands/zoho-books.svg", kind: "zoho", unread: 0, warm: false },
-    { id: "zmail2", name: "ZMail 2", icon: "assets/brands/zoho-mail.png", kind: "mail", unread: 0, warm: true },
-  ];
+  function getDeal() {
+    const c = world().company || {};
+    return {
+      name: c.dealName || "Demo deal",
+      stage: c.stage || "Proposal",
+      created: c.created || "—",
+      closing: c.closing || "—",
+      state: c.state || "—",
+      owner: c.operationOwner || "—",
+      subStaff: c.subStaff || "—",
+      processMgr: c.processMgr || "—",
+      premises: c.premises || "—",
+      account: c.account || "—",
+    };
+  }
 
-  const DEAL = {
-    name: "Northstar Studio — Annual",
-    stage: "Negotiation",
-    created: "12 Jan 2026",
-    closing: "28 Mar 2026",
-    state: "Maharashtra",
-    owner: "R. Mehta",
-    subStaff: "S. Kulkarni",
-    processMgr: "A. Desai",
-    premises: "MG Road — Allocated",
-    account: "Northstar Studio",
-  };
+  function customerName() {
+    return world().company?.customer || "Lumen Fieldworks";
+  }
+
+  function initialDemoState() {
+    const W = world();
+    const apps = W.dockApps || [];
+    return {
+      activeApp: apps[0]?.id || "wa-sales",
+      layout: "top",
+      zoom: 100,
+      zooms: {},
+      filter: "all",
+      query: "",
+      chats: clone(W.chats || []),
+      selectedChat: W.defaultChatId || "lumen",
+      pins: clone(W.pins || []),
+      apps: clone(apps),
+      focus: false,
+      mute: false,
+      safeMode: true,
+      composer: "",
+      history: ["work-mail", "sample-sheet", "work-mail"],
+      histIdx: 2,
+      currentUrl: W.urls?.chat || "https://demo.asperahub.local/chat",
+      warmLimit: 5,
+      lowMemory: false,
+      providerIdx: 0,
+      providerFailed: [],
+      crmStep: 1,
+      panel: null,
+      polishIntent: "polish",
+      catchLang: "English",
+      notifs: clone(W.notifs || []),
+    };
+  }
 
   function toast(msg) {
     const el = document.getElementById("toast");
@@ -113,77 +126,23 @@
     }
   }
 
-  const state = {
-    activeApp: "airtel",
-    layout: "top",
-    zoom: 100,
-    zooms: {},
-    filter: "all",
-    query: "",
-    chats: clone(DEFAULT_CHATS),
-    selectedChat: "ns",
-    pins: clone(DEFAULT_PINS),
-    apps: clone(DEFAULT_APPS),
-    focus: false,
-    mute: false,
-    safeMode: true,
-    composer: "",
-    history: ["gmail", "sheets", "gmail"],
-    histIdx: 2,
-    currentUrl: "https://web.whatsapp.com/",
-    warmLimit: 5,
-    lowMemory: false,
-    providerIdx: 0,
-    providerFailed: [],
-    crmStep: 1,
-    panel: null,
-    polishIntent: "polish",
-    catchLang: "English",
-    notifs: [
-      { id: 1, app: "Airtel", text: "Northstar Studio: status?", unread: true },
-      { id: 2, app: "Arattai", text: "Priya: file received", unread: true },
-    ],
-  };
+  const state = initialDemoState();
 
   window.AHDemo = {
     state,
     toast,
     copyText,
     POLISH,
-    CATCHUP,
-    DEAL,
+    get CATCHUP() {
+      return getCatchup();
+    },
+    get DEAL() {
+      return getDeal();
+    },
+    getCatchup,
+    getDeal,
     reset() {
-      Object.assign(state, {
-        activeApp: "airtel",
-        layout: "top",
-        zoom: 100,
-        zooms: {},
-        filter: "all",
-        query: "",
-        chats: clone(DEFAULT_CHATS),
-        selectedChat: "ns",
-        pins: clone(DEFAULT_PINS),
-        apps: clone(DEFAULT_APPS),
-        focus: false,
-        mute: false,
-        safeMode: true,
-        composer: "",
-        history: ["gmail", "sheets", "gmail"],
-        histIdx: 2,
-        currentUrl: "https://web.whatsapp.com/",
-        warmLimit: 5,
-        lowMemory: false,
-        providerIdx: 0,
-        providerFailed: [],
-        crmStep: 1,
-        panel: null,
-        polishIntent: "polish",
-        catchLang: "English",
-        notifs: [
-          { id: 1, app: "Airtel", text: "Northstar Studio: status?", unread: true },
-          { id: 2, app: "Arattai", text: "Priya: file received", unread: true },
-        ],
-      });
+      Object.assign(state, initialDemoState());
       document.querySelectorAll("[data-hub-root]").forEach(renderHub);
       toast("Demo reset");
       window.dispatchEvent(new CustomEvent("ah:reset"));
@@ -230,9 +189,14 @@
 
   function renderHub(root) {
     if (!root) return;
+    const W = world();
+    const cust = customerName();
+    const thread = W.thread || {};
     const compact = root.dataset.compact === "1";
     const zoom = (state.zooms[state.activeApp] || state.zoom) / 100;
     const chat = selected();
+    const demoVer =
+      (window.ASPERA_HUB_SITE && ASPERA_HUB_SITE.version) || W.productVersion || "9.9.9-demo";
     const unreadTotal = state.focus
       ? 0
       : state.apps.reduce((n, a) => n + (a.unread || 0), 0);
@@ -243,7 +207,7 @@
           <div class="hub-titlebar-left">
             <img src="assets/images/icon.png" alt="" width="14" height="14">
             <span>Aspera Hub</span>
-            <span class="ver">v${(window.ASPERA_HUB_SITE && ASPERA_HUB_SITE.version) || "0.5.116"}</span>
+            <span class="ver">v${demoVer}</span>
             ${unreadTotal ? `<span class="sim-badge" style="background:#e11d48;color:#fff">${unreadTotal}</span>` : ""}
           </div>
           <div class="hub-win-controls" aria-hidden="true"><span class="min"></span><span class="max"></span><span class="close"></span></div>
@@ -339,8 +303,8 @@
               </div>
             </div>
             <div class="thread-msgs" data-thread>
-              <div class="bubble in" data-msg="m1">Hello, can you confirm the current status of <mark data-crm-term style="background:#fef08a;cursor:pointer">Northstar Studio</mark>?<span class="t">10:41</span></div>
-              <div class="bubble out">Checking the deal now — one moment.<span class="t">10:41</span></div>
+              <div class="bubble in" data-msg="m1">${thread.customerAsk ? thread.customerAsk.replace(cust, `<mark data-crm-term style="background:#fef08a;cursor:pointer">${cust}</mark>`) : `Hello, can you confirm the current status of <mark data-crm-term style="background:#fef08a;cursor:pointer">${cust}</mark>?`}<span class="t">10:41</span></div>
+              <div class="bubble out">${thread.agentReply || "Checking the demo deal now — one moment."}<span class="t">10:41</span></div>
               <div class="bubble in" data-msg="draft-src" data-selectable>${chat.draft || "Thanks — also the class link is broken"}<span class="t">10:42</span></div>
             </div>
             <div class="thread-compose">
@@ -368,12 +332,16 @@
 
   function fillPanel(el, kind) {
     if (!el) return;
+    const deal = getDeal();
+    const conn = world().connect || {};
+    const notes = world().notes || {};
+    const rough = world().polish?.rough || "";
     if (kind === "ai") {
       el.innerHTML = `
         <div class="hub-panel-hd">Aspera AI <button type="button" data-action="close-panel" aria-label="Close">×</button></div>
         <div class="hub-panel-bd">
           <p style="font-size:12px;color:#64748b;margin:0 0 8px">Demo uses sample text — no API keys required. Optional BYOK in the real app.</p>
-          <textarea data-ai-input style="width:100%;min-height:90px;border:1px solid #e5e7eb;border-radius:8px;padding:8px;font-family:inherit">i am not able to open link pls resend it before class started</textarea>
+          <textarea data-ai-input style="width:100%;min-height:90px;border:1px solid #e5e7eb;border-radius:8px;padding:8px;font-family:inherit">${rough}</textarea>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">
             <button type="button" class="chip" data-ai-skill="summarize">Summarize</button>
             <button type="button" class="chip" data-ai-skill="polish">Polish draft</button>
@@ -409,18 +377,18 @@
         <div class="hub-panel-bd">
           <div class="deal-card" style="box-shadow:none;padding:0;border:none">
             <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
-              <strong>${DEAL.name}</strong>
-              <span class="stage">${DEAL.stage}</span>
+              <strong>${deal.name}</strong>
+              <span class="stage">${deal.stage}</span>
             </div>
             <dl class="deal-grid">
-              <div><dt>Created</dt><dd>${DEAL.created}</dd></div>
-              <div><dt>Closing</dt><dd>${DEAL.closing}</dd></div>
-              <div><dt>State</dt><dd>${DEAL.state}</dd></div>
-              <div><dt>Account</dt><dd>${DEAL.account}</dd></div>
-              <div><dt>Operation Owner</dt><dd>${DEAL.owner}</dd></div>
-              <div><dt>Sub Staff</dt><dd>${DEAL.subStaff}</dd></div>
-              <div><dt>Process Manager Assigned</dt><dd>${DEAL.processMgr}</dd></div>
-              <div><dt>Premises</dt><dd>${DEAL.premises}</dd></div>
+              <div><dt>Created</dt><dd>${deal.created}</dd></div>
+              <div><dt>Closing</dt><dd>${deal.closing}</dd></div>
+              <div><dt>State</dt><dd>${deal.state}</dd></div>
+              <div><dt>Account</dt><dd>${deal.account}</dd></div>
+              <div><dt>Operation Owner</dt><dd>${deal.owner}</dd></div>
+              <div><dt>Sub Staff</dt><dd>${deal.subStaff}</dd></div>
+              <div><dt>Process Manager Assigned</dt><dd>${deal.processMgr}</dd></div>
+              <div><dt>Premises</dt><dd>${deal.premises}</dd></div>
             </dl>
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
               <button type="button" class="btn btn-violet" style="min-height:36px" data-action="crm-copy">Copy message</button>
@@ -434,7 +402,7 @@
         <div class="hub-panel-hd">Aspera Connect <button type="button" data-action="close-panel">×</button></div>
         <div class="hub-panel-bd">
           <p style="margin:0 0 8px">Optional companion app for click-to-call.</p>
-          <p><strong>Contact:</strong> Northstar Studio<br><strong>Number:</strong> +91 98XXX XX210</p>
+          <p><strong>Contact:</strong> ${conn.contact || "Demo contact"}<br><strong>Number:</strong> ${conn.phone || "+1 (555) 014-2200"}</p>
           <button type="button" class="btn btn-violet" data-action="prep-call">Prepare call (demo)</button>
           <p style="font-size:12px;color:#64748b;margin-top:10px">No real call is placed. Install Aspera Connect separately for live use.</p>
         </div>`;
@@ -442,8 +410,8 @@
       el.innerHTML = `
         <div class="hub-panel-hd">Aspera Notes <button type="button" data-action="close-panel">×</button></div>
         <div class="hub-panel-bd">
-          <input data-note-title placeholder="Title" style="width:100%;margin-bottom:6px;border:1px solid #e5e7eb;border-radius:8px;padding:8px" value="MG Road update">
-          <textarea data-note-body style="width:100%;min-height:100px;border:1px solid #e5e7eb;border-radius:8px;padding:8px">Premises allocated — share status with customer.</textarea>
+          <input data-note-title placeholder="Title" style="width:100%;margin-bottom:6px;border:1px solid #e5e7eb;border-radius:8px;padding:8px" value="${notes.title || "Sample note"}">
+          <textarea data-note-body style="width:100%;min-height:100px;border:1px solid #e5e7eb;border-radius:8px;padding:8px">${notes.body || "Fictional demo text for copy/paste only."}</textarea>
           <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
             <button type="button" class="chip" data-action="copy-note-title">Copy title</button>
             <button type="button" class="chip" data-action="copy-note-body">Copy body</button>
@@ -456,7 +424,7 @@
         <div class="hub-panel-bd">
           <div style="border:1px solid #e5e7eb;border-radius:8px;padding:10px;margin-bottom:8px">
             <strong>proposal.pdf</strong>
-            <div style="font-size:12px;color:#64748b">Completed · ~/Downloads</div>
+            <div style="font-size:12px;color:#64748b">Completed · ~/DemoDownloads</div>
             <div style="display:flex;gap:6px;margin-top:6px">
               <button type="button" class="chip" data-action="dl-open">Open</button>
               <button type="button" class="chip" data-action="dl-replace">Replace</button>
@@ -588,10 +556,11 @@
       btn.addEventListener("click", () => {
         const input = root.querySelector("[data-ai-input]");
         if (!input) return;
+        const S = world().summaries || {};
         input.value =
           btn.dataset.aiSample === "pdf"
-            ? "[Sample PDF] Q4 premises allocation notice for Northstar Studio — MG Road, closing 28 Mar."
-            : "[Sample image OCR] Whiteboard: confirm Northstar status + send update before class.";
+            ? S.pdf || "[Sample PDF] Demo notice."
+            : S.image || "[Sample image OCR] Demo whiteboard.";
         toast("Sample loaded");
       });
     });
@@ -618,7 +587,7 @@
 
     root.querySelectorAll("[data-jump-notif]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.selectedChat = "ns";
+        state.selectedChat = world().defaultChatId || "lumen";
         state.notifs = state.notifs.map((n) =>
           String(n.id) === btn.dataset.jumpNotif ? { ...n, unread: false } : n
         );
@@ -684,30 +653,32 @@
     if (!out) return;
     out.innerHTML = `<p style="font-size:13px"><span class="spin-soft" style="display:inline-block">⟳</span> Running sample…</p>`;
     setTimeout(() => {
+      const deal = getDeal();
+      const S = world().summaries || {};
       if (skill === "summarize") {
         out.innerHTML = `
           <div class="ai-result" style="box-shadow:none">
             <div class="ai-result-hd"><strong>Summary</strong><span class="sim-badge">Sample</span></div>
             <div style="padding:10px;font-size:13px">
-              <p><strong>Purpose:</strong> Confirm Northstar Studio deal status.</p>
-              <p><strong>Dates:</strong> Closing 28 Mar 2026 · Created 12 Jan 2026</p>
-              <p><strong>Action items:</strong> Send written update; confirm MG Road premises.</p>
-              <p><strong>Next steps:</strong> Prepare customer-ready message from CRM glance.</p>
+              <p><strong>Purpose:</strong> Confirm ${customerName()} demo deal status.</p>
+              <p><strong>Dates:</strong> Closing ${deal.closing} · Created ${deal.created}</p>
+              <p><strong>Action items:</strong> Send fictional written update; confirm ${deal.premises} in glance.</p>
+              <p><strong>Next steps:</strong> Prepare sample message from CRM glance (you send manually).</p>
             </div>
             <div style="padding:8px;display:flex;gap:6px;flex-wrap:wrap">
               <button type="button" class="chip" data-action="copy-summary">Copy result</button>
             </div>
           </div>`;
         out.querySelector('[data-action="copy-summary"]')?.addEventListener("click", () =>
-          copyText("Purpose: Confirm Northstar Studio deal status. Closing 28 Mar 2026. Action: send written update; confirm MG Road premises.")
+          copyText(S.short || "Demo summary — fictional data only.")
         );
       } else if (skill === "polish") {
         openPanel("polish");
       } else if (skill === "reply") {
         out.innerHTML = `
-          <div class="lang-block en"><div class="lang">ENGLISH</div><textarea data-reply-en>Thanks for checking in — Northstar Studio is in Negotiation. Premises on MG Road are allocated. I will share a written update shortly.</textarea><div class="lang-actions"><button type="button" data-use-reply="en">Use in chat</button></div></div>
-          <div class="lang-block hi"><div class="lang">HINDI</div><textarea class="deva" data-reply-hi>जाँच के लिए धन्यवाद — Northstar Studio बातचीत के चरण में है। MG Road परिसर आवंटित है। शीघ्र लिखित अपडेट भेजूँगा/भेजूँगी।</textarea><div class="lang-actions"><button type="button" data-use-reply="hi">Use in chat</button></div></div>
-          <div class="lang-block mr"><div class="lang">MARATHI</div><textarea class="deva" data-reply-mr>तपासणीबद्दल धन्यवाद — Northstar Studio वाटाघाटीच्या टप्प्यात आहे. MG Road परिसर वाटप झाले आहे. लवकरच लेखी अपडेट पाठवतो/पाठवते.</textarea><div class="lang-actions"><button type="button" data-use-reply="mr">Use in chat</button></div></div>`;
+          <div class="lang-block en"><div class="lang">ENGLISH</div><textarea data-reply-en>${S.replyEn || ""}</textarea><div class="lang-actions"><button type="button" data-use-reply="en">Use in chat</button></div></div>
+          <div class="lang-block hi"><div class="lang">HINDI</div><textarea class="deva" data-reply-hi>${S.replyHi || ""}</textarea><div class="lang-actions"><button type="button" data-use-reply="hi">Use in chat</button></div></div>
+          <div class="lang-block mr"><div class="lang">MARATHI</div><textarea class="deva" data-reply-mr>${S.replyMr || ""}</textarea><div class="lang-actions"><button type="button" data-use-reply="mr">Use in chat</button></div></div>`;
         out.querySelectorAll("[data-use-reply]").forEach((b) => {
           b.addEventListener("click", () => {
             const ta = out.querySelector(`[data-reply-${b.dataset.useReply}]`);
@@ -743,7 +714,7 @@
         const q = root.querySelector("[data-web-q]")?.value || "Aspera Hub";
         state.history = state.history.slice(0, state.histIdx + 1).concat(["search:" + q]);
         state.histIdx = state.history.length - 1;
-        state.currentUrl = "https://www.google.com/search?q=" + encodeURIComponent(q);
+        state.currentUrl = (world().urls?.search || "https://demo.asperahub.local/search") + "?q=" + encodeURIComponent(q);
         root.querySelector("[data-websearch]")?.classList.remove("open");
         toast("Opened simulated Hub tab: " + q);
         break;
@@ -827,7 +798,11 @@
         break;
       case "crm-copy":
       case "crm-prepare": {
-        const msg = `Update on Northstar Studio: stage is ${DEAL.stage}. Premises: ${DEAL.premises}. We will keep you posted on next steps.`;
+        const deal = getDeal();
+        const S = world().summaries || {};
+        const msg =
+          (S.customerUpdate && S.customerUpdate(deal.stage, deal.premises)) ||
+          `Update on ${customerName()}: stage is ${deal.stage}. Premises: ${deal.premises}. (Demo text)`;
         state.composer = msg;
         state.crmStep = 3;
         state.panel = null;
@@ -838,7 +813,7 @@
         break;
       }
       case "crm-browser":
-        toast("Browser preview: crm.zoho.in/deal/northstar (simulated)");
+        toast("Browser preview: " + (world().urls?.crmPreview || "https://demo.asperahub.local/crm") + " (simulated)");
         break;
       case "prep-call":
         toast("Call prepared — Connect companion would dial");

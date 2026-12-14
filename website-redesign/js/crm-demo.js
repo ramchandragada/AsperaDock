@@ -19,7 +19,11 @@
           document.querySelector("#crm-desk [data-hub-root]") && AHDemo.renderAll();
         }
         if (step === 3 && window.AHDemo) {
-          const msg = `Update on Northstar Studio: stage is ${AHDemo.DEAL.stage}. Premises: ${AHDemo.DEAL.premises}.`;
+          const deal = AHDemo.getDeal ? AHDemo.getDeal() : AHDemo.DEAL;
+          const msg =
+            (window.AH_DEMO?.summaries?.customerUpdate &&
+              AH_DEMO.summaries.customerUpdate(deal.stage, deal.premises)) ||
+            `Update on Lumen Fieldworks: stage is ${deal.stage}. Premises: ${deal.premises}. (Demo)`;
           AHDemo.state.composer = msg;
           AHDemo.state.panel = null;
           AHDemo.renderAll();
