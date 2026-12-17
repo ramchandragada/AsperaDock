@@ -580,7 +580,14 @@ function migrateWarmKeepAlive(settings) {
       hibernateMinutes: Math.max(45, Number(next.hibernateMinutes) || 45),
     };
   }
-  // Final clamp: default remains 5; users may raise up to MAX_WARM_VIEWS_CAP (7).
+  // Raise hard ceiling to 10; keep each user's current value (default stays 5).
+  if (!next.warmCap10V1) {
+    next = {
+      ...next,
+      warmCap10V1: true,
+    };
+  }
+  // Final clamp: default remains 5; users may raise up to MAX_WARM_VIEWS_CAP (10).
   next.maxWarmViews = Math.min(
     MAX_WARM_VIEWS_CAP,
     Math.max(1, Number(next.maxWarmViews) || MAX_WARM_VIEWS_DEFAULT),

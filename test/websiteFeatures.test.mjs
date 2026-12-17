@@ -34,7 +34,7 @@ const REQUIRED = [
   'Zoho Books',
   'Zoho One',
   'WhatsApp Safe Mode',
-  '5 by default, up to 7',
+  '5 by default, up to 10',
   'screen locks or your PC sleeps',
   'Keep warm',
   'Local only',
@@ -165,7 +165,7 @@ test('website lists system requirements for Linux, Windows, and macOS', () => {
   assert.match(html, /Low Memory Mode/);
   assert.match(html, /2–3 warm apps|2-3 warm apps|2–3 apps/);
   assert.match(html, /16\s*&nbsp;GB|16\s*GB/);
-  assert.match(html, /5 by default, up to 7|5–7 warm apps|5-7 warm apps/);
+  assert.match(html, /5 by default, up to 10|5–10 warm apps|5-10 warm apps/);
   assert.match(html, /Apple Silicon only/);
   assert.match(html, /Windows 10 or 11/);
   assert.match(html, /Linux Mint/);
