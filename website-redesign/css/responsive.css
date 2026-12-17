@@ -1,0 +1,67 @@
+@media (max-width: 1024px) {
+  .trust-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .crm-steps {
+    grid-template-columns: 1fr;
+  }
+  .download-grid {
+    grid-template-columns: 1fr;
+  }
+  .foot-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .trust-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero {
+    min-height: auto;
+  }
+  .hero-ctas {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-ctas .btn {
+    width: 100%;
+  }
+  .foot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .trust-strip {
+    grid-template-columns: 1fr;
+  }
+  .deal-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --gutter: 1rem;
+  }
+}
+
+/* Safe areas */
+@supports (padding: max(0px)) {
+  .site-header .nav-inner,
+  .container {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+  .footer {
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* High zoom / reflow */
+@media (max-width: 320px) {
+  .hub-toolbar .tb-btn:nth-child(n + 8) {
+    display: none;
+  }
+}

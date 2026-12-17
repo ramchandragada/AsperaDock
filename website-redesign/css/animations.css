@@ -1,0 +1,87 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--t-scene) var(--ease), transform var(--t-scene) var(--ease);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+.pulse-badge {
+  animation: pulseBadge 1.8s var(--ease) infinite;
+}
+
+@keyframes pulseBadge {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-badge {
+    animation: none;
+  }
+}
+
+.spin-soft {
+  animation: spinSoft 0.9s linear infinite;
+}
+
+@keyframes spinSoft {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-soft {
+    animation: none;
+  }
+}
+
+.sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 1200;
+  background: #fff;
+  border-radius: 1.25rem 1.25rem 0 0;
+  box-shadow: var(--shadow-lg);
+  max-height: 88vh;
+  overflow: auto;
+  transform: translateY(110%);
+  transition: transform var(--t-panel) var(--ease);
+  padding: 1rem 1rem 1.5rem;
+}
+
+.sheet.open {
+  transform: translateY(0);
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 23, 50, 0.35);
+  z-index: 1190;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-panel) var(--ease);
+}
+
+.sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}

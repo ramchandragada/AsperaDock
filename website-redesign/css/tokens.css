@@ -1,0 +1,81 @@
+/* Aspera Hub marketing design tokens — staging redesign */
+:root {
+  /* Brand colors */
+  --ink: #191732;
+  --navy: #0a1532;
+  --navy-deep: #081230;
+  --navy-top: #0d1a38;
+  --violet: #6743dc;
+  --violet-bright: #7756f6;
+  --violet-soft: #9071fe;
+  --page: #faf9ff;
+  --lavender: #e8e3ff;
+  --warm: #fff4e2;
+  --peach: #ffdfd6;
+  --white: #ffffff;
+  --muted: #595571;
+  --border: #e4e2f5;
+  --success: #167957;
+  --error: #dc4548;
+  --amber: #f9ad27;
+
+  /* Surfaces */
+  --surface: #ffffff;
+  --surface-soft: #f3f1fc;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --shadow-sm: 0 1px 2px rgba(25, 23, 50, 0.06);
+  --shadow-md: 0 8px 28px rgba(25, 23, 50, 0.08);
+  --shadow-lg: 0 24px 60px rgba(25, 23, 50, 0.14);
+  --shadow-app: 0 28px 80px rgba(10, 21, 50, 0.28);
+
+  /* App shell (faithful to desktop) */
+  --app-bar-top: #0d1a38;
+  --app-bar-bottom: #081230;
+  --app-bar-fg: #e8edf8;
+  --app-bar-muted: #a7b6d4;
+  --app-bar-border: rgba(160, 175, 255, 0.16);
+  --wa-green: #25d366;
+  --wa-out: #d9fdd3;
+  --wa-bg: #efeae2;
+  --pin-amber: #f9ad27;
+
+  /* Typography */
+  --font: "Manrope", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-ui: "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-deva: "Noto Sans Devanagari", "Manrope", sans-serif;
+
+  --text-hero: clamp(2.75rem, 6vw + 1rem, 6.5rem);
+  --text-section: clamp(2.25rem, 3.5vw + 1rem, 4rem);
+  --text-feature: clamp(1.35rem, 1vw + 1rem, 2rem);
+  --text-body: clamp(1rem, 0.2vw + 0.95rem, 1.25rem);
+  --text-small: clamp(0.875rem, 0.15vw + 0.8rem, 1rem);
+
+  /* Layout */
+  --nav-h: 4.25rem;
+  --container: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 1rem;
+  --radius-sm: 0.625rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 150ms;
+  --t-med: 220ms;
+  --t-panel: 320ms;
+  --t-scene: 560ms;
+
+  /* Focus */
+  --focus: 0 0 0 3px rgba(119, 86, 246, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-med: 0ms;
+    --t-panel: 0ms;
+    --t-scene: 0ms;
+  }
+}
