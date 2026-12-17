@@ -32,9 +32,9 @@ Checksums (SHA-256) ship in [`latest.json`](https://github.com/ramchandragada/As
 
 | | Minimum | Recommended (full-fledged) |
 |--|---------|----------------------------|
-| **Linux** | Debian/Ubuntu/Mint amd64, dual-core, 4–8 GB RAM + Low Memory Mode | Mint/Ubuntu, CPU &lt; ~4 years old, **16 GB+**, 5–7 warm apps |
-| **Windows** | Windows 10/11 x64, dual-core, 4–8 GB + Low Memory Mode | Windows 11, recent 4+ core CPU, **16 GB+**, 5–7 warm apps |
-| **macOS** | Apple Silicon, macOS 11+, 8 GB + Low Memory Mode | M1+ (recent Silicon), **16 GB+**, 5–7 warm apps |
+| **Linux** | Debian/Ubuntu/Mint amd64, dual-core, 4–8 GB RAM + Low Memory Mode | Mint/Ubuntu, CPU &lt; ~4 years old, **16 GB+**, 5–10 warm apps |
+| **Windows** | Windows 10/11 x64, dual-core, 4–8 GB + Low Memory Mode | Windows 11, recent 4+ core CPU, **16 GB+**, 5–10 warm apps |
+| **macOS** | Apple Silicon, macOS 11+, 8 GB + Low Memory Mode | M1+ (recent Silicon), **16 GB+**, 5–10 warm apps |
 
 On **8 GB and below**, Low Memory Mode keeps about **2–3 warm apps** comfortable. Full table: [asperahub.com/#requirements](https://asperahub.com/#requirements).
 
@@ -46,7 +46,7 @@ sudo apt install ./asperadock_*_amd64.deb
 ## Why Hub
 
 - **Many accounts, one window** — several WhatsApp / Arattai / Gmail / Zoho Mail profiles with isolated sessions  
-- **Warm / cold RAM** — keep up to 7 apps instant; hibernate the rest (Low Memory Mode for ~8 GB PCs)  
+- **Warm / cold RAM** — keep up to 10 apps instant; hibernate the rest (Low Memory Mode for ~8 GB PCs)  
 - **Zoho CRM glance** — right-click a name in chat → deal stage / owners / premises without leaving Hub  
 - **Aspera AI (optional BYOK)** — polish & summarize; **never auto-sends**; WhatsApp Safe Mode on by default  
 - **Company fleet** — server-side secrets / device tokens for office desks  
@@ -58,7 +58,7 @@ sudo apt install ./asperadock_*_amd64.deb
 |---------|-----------|
 | App dock | **Top** or **Left**; up to ~10 catalog apps/profiles |
 | Multi-login | Separate session partition per account |
-| Warm apps | 5 by default, up to 7 stay fully loaded |
+| Warm apps | 5 by default, up to 10 stay fully loaded |
 | Hibernation | Background apps unload after idle (configurable) |
 | Unread | Icon badges + notification center + tray/taskbar |
 | Focus / Mute / Free RAM | Toolbar + shortcuts |

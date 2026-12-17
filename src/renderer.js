@@ -3,6 +3,7 @@ import { logoHtml } from './logos.js';
 import { icon } from './icons.js';
 import { BRAND, asperaAppIconSvg } from './brand.js';
 import { formatZoomPercent, ZOOM_MAX, ZOOM_MIN, ZOOM_STEP } from './zoomPolicy.js';
+import { MAX_WARM_VIEWS_CAP, MAX_WARM_VIEWS_DEFAULT } from './services.js';
 import {
   accelFromKeyEvent,
   findShortcutConflicts,
@@ -1283,7 +1284,7 @@ function fillSettingsForm() {
   set('set-proxy-rules', s.proxyRules || '');
   set('set-proxy-bypass', s.proxyBypass ?? '<local>');
   set('set-hibernate', s.hibernateMinutes ?? 30);
-  set('set-max-warm', Math.min(7, s.maxWarmViews ?? 5));
+  set('set-max-warm', Math.min(MAX_WARM_VIEWS_CAP, s.maxWarmViews ?? MAX_WARM_VIEWS_DEFAULT));
   set('set-low-memory', s.lowMemoryMode === true);
   set('set-consumption', s.consumptionMonitor);
   set('set-error-reporting', s.errorReportingEnabled === true);
@@ -1347,7 +1348,10 @@ function readSettingsForm() {
     proxyRules: val('set-proxy-rules').trim(),
     proxyBypass: val('set-proxy-bypass').trim() || '<local>',
     hibernateMinutes: Number(val('set-hibernate')) || 2,
-    maxWarmViews: Math.min(7, Math.max(1, Number(val('set-max-warm')) || 5)),
+    maxWarmViews: Math.min(
+      MAX_WARM_VIEWS_CAP,
+      Math.max(1, Number(val('set-max-warm')) || MAX_WARM_VIEWS_DEFAULT),
+    ),
     lowMemoryMode: checked('set-low-memory'),
     consumptionMonitor: checked('set-consumption'),
     errorReportingEnabled: checked('set-error-reporting'),
