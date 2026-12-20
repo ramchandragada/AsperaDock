@@ -1,0 +1,37 @@
+/** FAQ — product answers; examples use fictional demo desk content only. */
+window.AH_FAQ = [
+  { id: "free", cat: "pricing", q: "Is Aspera Hub free?", a: "Yes. Free forever under the MIT license — no ads, no subscription, no premium paywall." },
+  { id: "modify", cat: "pricing", q: "Can I modify the source?", a: "Yes. MIT allows use, modification, and redistribution with the license notice retained." },
+  { id: "ai-cost", cat: "ai", q: "Does Aspera AI cost money?", a: "AI is optional BYOK. Hub never bills you; your chosen provider may. The interactive demo on this page does not call a live API." },
+  { id: "platforms", cat: "install", q: "Which platforms are supported?", a: "Linux (.deb — Mint, Ubuntu, Debian), Windows 10/11 (Setup.exe), and macOS Apple Silicon (.dmg)." },
+  { id: "linux-distros", cat: "install", q: "Which Linux desktops work best?", a: "Debian-based desktops are the primary line — especially Linux Mint with Cinnamon. Ubuntu and Debian are supported." },
+  { id: "macos-warn", cat: "install", q: "macOS says the app is damaged or blocked?", a: "Unsigned builds may need Control-click → Open (or Sequoia Open Anyway) once. See the install notes on the release page." },
+  { id: "skip-updates", cat: "install", q: "Do updates jump to latest?", a: "Yes. Hub can jump directly to the latest release and resume interrupted downloads." },
+  { id: "dup-downloads", cat: "product", q: "What if a download file already exists?", a: "Hub offers Replace, Keep both, or Cancel — same idea as a careful browser download shelf." },
+  { id: "vs-others", cat: "product", q: "How is Hub different from browser tabs?", a: "One desktop window with named accounts, warm/cold memory, optional AI, CRM glance, Notes, Connect, and fleet options — not a pile of browser tabs." },
+  { id: "low-mem", cat: "product", q: "What is Low Memory Mode?", a: "It keeps fewer apps warm and hibernates the rest sooner — useful on thin clients and multi-account desks." },
+  { id: "warm-count", cat: "product", q: "How many apps stay warm?", a: "Default 5 warm, up to 7 max, 10 dock apps, about 45 minutes idle before hibernate." },
+  { id: "any-site", cat: "product", q: "Can I add any website?", a: "The dock uses a curated catalog (WhatsApp, Arattai, Gmail, Zoho apps). Arbitrary URLs are not catalog apps." },
+  { id: "default-browser", cat: "productivity", q: "Can I open a link in my default browser?", a: "Yes. Link actions include opening in the system browser when you choose that path." },
+  { id: "zoom", cat: "productivity", q: "Can I zoom per app?", a: "Yes. Toolbar zoom and Ctrl++ / Ctrl+- adjust density per app." },
+  { id: "connect", cat: "productivity", q: "What is Aspera Connect?", a: "Click-to-call style contact sheet for the active conversation. In the demo it shows a fictional Lumen Fieldworks number." },
+  { id: "settings", cat: "product", q: "Where are Settings?", a: "Gear in the Hub toolbar. Twelve panels cover accounts, memory, AI keys, security, fleet, and more." },
+  { id: "notes", cat: "productivity", q: "What are Notes?", a: "A local copy pad. Hub never auto-sends Notes into chat — you paste when ready." },
+  { id: "catchup", cat: "ai", q: "What is Catch me up?", a: "A missed-thread summary in the language you pick. The live demo uses a fictional Lumen Fieldworks thread." },
+  { id: "notifs", cat: "productivity", q: "Where are notifications?", a: "Bell in the toolbar opens the notification center for unmuted apps." },
+  { id: "extensions", cat: "productivity", q: "Do Chrome extensions work?", a: "Hub can install extensions from the Chrome Web Store where supported. The staging demo only shows the entry point." },
+  { id: "crm", cat: "ai", q: "How does CRM lookup work?", a: "Select a customer name in chat, open glance, copy an update or open in browser. Amount and Probability are omitted. The demo card is fictional Lumen Fieldworks." },
+  { id: "sessions", cat: "security", q: "Where are logins stored?", a: "On your PC, in Hub’s local config. Hub does not require its own cloud account." },
+  { id: "forward", cat: "product", q: "Can I forward between apps?", a: "Cross-app Forward is unavailable while WhatsApp Safe Mode is on. Use copy/paste or Notes." },
+  { id: "pins-wa", cat: "product", q: "Why no Hub pins on WhatsApp?", a: "Safe Mode (on by default) disables Hub pins on WhatsApp. Arattai still supports Hub pins." },
+  { id: "safe-mode", cat: "security", q: "What is Safe Mode?", a: "Limits scrape/search, WhatsApp Hub pins, and quick-reply send. Clipboard AI summarize still works." },
+];
+
+window.AH_LIMITS = [
+  "Interactive demo chats, CRM fields, and pins on this staging page are fictional.",
+  "CRM glance omits Amount and Probability by design.",
+  "Hub never auto-sends AI or CRM text — you control the composer.",
+  "Left dock layout is a proposed preview, not a shipped feature.",
+  "WhatsApp Hub pins stay off while Safe Mode is on.",
+  "Cross-app Forward is unavailable in Safe Mode.",
+];

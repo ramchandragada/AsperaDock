@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Linux">
+  <rect width="24" height="24" rx="5" fill="#FCC624"/>
+  <circle cx="12" cy="9" r="4.2" fill="#333"/>
+  <ellipse cx="10.2" cy="8.4" rx="0.7" ry="1" fill="#FCC624"/>
+  <ellipse cx="13.8" cy="8.4" rx="0.7" ry="1" fill="#FCC624"/>
+  <path fill="#333" d="M8.2 13.2c1.1 2.8 2.2 4.6 3.8 6.2 1.6-1.6 2.7-3.4 3.8-6.2-.9.5-2.2.8-3.8.8s-2.9-.3-3.8-.8z"/>
+  <path fill="#333" d="M7.4 19.2c1.2.9 2.8 1.4 4.6 1.4s3.4-.5 4.6-1.4c-.7.9-2.4 1.6-4.6 1.6s-3.9-.7-4.6-1.6z"/>
+</svg>
