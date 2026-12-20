@@ -264,14 +264,14 @@ function applyChromeClasses() {
       ? window.matchMedia('(prefers-color-scheme: dark)').matches
         ? 'dark'
         : 'light'
-      : s.theme || 'light';
+      : s.theme || 'system';
 
   for (const name of THEMES) {
     document.body.classList.toggle(`theme-${name}`, theme === name);
   }
   document.body.classList.toggle('theme-dark', DARK_THEMES.includes(theme));
   document.body.classList.toggle('theme-light', !DARK_THEMES.includes(theme));
-  document.body.classList.toggle('wrap-tabs', s.wrapAppTabs !== false);
+  document.body.classList.toggle('wrap-tabs', s.wrapAppTabs === true);
   document.body.classList.add('layout-top');
   document.body.classList.remove('layout-left', 'layout-right');
   for (const size of ['compact', 'normal', 'large', 'huge']) {
@@ -1230,11 +1230,11 @@ function fillSettingsForm() {
     else el.value = value ?? '';
   };
 
-  set('set-theme', s.theme || 'light');
+  set('set-theme', s.theme || 'system');
   set('set-density', s.density || 'compact');
   set('set-app-icon-size', s.appIconSize || 'small');
   set('set-hide-labels', s.hideAppLabels);
-  set('set-wrap-tabs', s.wrapAppTabs !== false);
+  set('set-wrap-tabs', s.wrapAppTabs === true);
   set('set-show-pin-bar', s.showPinBar === true);
   set('set-auto-hide-menu', s.autoHideMenuBar !== false);
   set('set-active-title', String(!!s.showActiveInTitle));

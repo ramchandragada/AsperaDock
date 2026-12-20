@@ -1,7 +1,7 @@
 {
   "name": "asperadock",
   "productName": "Aspera Hub",
-  "version": "0.5.129",
+  "version": "0.5.130",
   "description": "Aspera Hub \u2014 free WhatsApp work desk: several accounts, AI replies in your language, one light window (Linux, Windows, macOS Apple Silicon)",
   "homepage": "https://asperahub.com",
   "main": ".vite/build/main.js",

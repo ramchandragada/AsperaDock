@@ -11023,7 +11023,7 @@ function attachGuestContextMenu(webContents) {
       template.push({
         label: 'Lookup in Zoho CRM',
         click: () => {
-          const theme = String(settings.theme || 'light');
+          const theme = String(settings.theme || 'system');
           const dark =
             theme === 'dark' ||
             theme === 'darkest' ||
@@ -11039,7 +11039,7 @@ function attachGuestContextMenu(webContents) {
       template.push({
         label: 'Summarize with Aspera AI',
         click: () => {
-          const theme = String(settings.theme || 'light');
+          const theme = String(settings.theme || 'system');
           const dark =
             theme === 'dark' ||
             theme === 'darkest' ||
@@ -11072,7 +11072,7 @@ function attachGuestContextMenu(webContents) {
     };
     const pushPolishItems = () => {
       if (!canPolish) return;
-      const theme = String(settings.theme || 'light');
+      const theme = String(settings.theme || 'system');
       const dark =
         theme === 'dark' ||
         theme === 'darkest' ||
