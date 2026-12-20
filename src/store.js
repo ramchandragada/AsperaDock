@@ -45,15 +45,15 @@ export const DEFAULTS = {
   hideAppLabels: false,
   density: 'compact', // compact | normal | large | huge — spacing / tile width only
   appIconSize: 'small', // small | normal | large | huge
-  theme: 'light', // system | light | dark | darkest | glossy | mint
+  theme: 'system', // system | light | dark | darkest | glossy | mint
   autoHideMenuBar: true,
-  /** Let the app bar grow to a second row instead of scrolling. */
-  wrapAppTabs: true,
+  /** Let the app bar grow to a second row instead of scrolling. Off on first install. */
+  wrapAppTabs: false,
   /** Pinned-chat row under the app bar. Off by default, like a browser bookmark bar. */
   showPinBar: false,
   /**
    * First-install sizing flags — skip older migrations that forced normal/large
-   * so new PCs keep light + ultra-compact + small icons.
+   * so new PCs keep system theme + ultra-compact + small icons.
    */
   displaySizingV1: true,
   displaySizingV2: true,
@@ -661,6 +661,10 @@ export function loadSettings() {
   try {
     const raw = fs.readFileSync(settingsPath(), 'utf8');
     const parsed = JSON.parse(raw);
+    // Older installs may omit these keys. Their previous effective defaults were
+    // wrap on and light theme — keep that on update. New installs use DEFAULTS.
+    const hadWrapAppTabs = Object.prototype.hasOwnProperty.call(parsed, 'wrapAppTabs');
+    const hadTheme = Object.prototype.hasOwnProperty.call(parsed, 'theme');
     cache = isolateSharedZohoMailProfiles(
       isolateSharedZohoWorkspaceProfiles(
         migrateWarmKeepAlive(
@@ -696,6 +700,8 @@ export function loadSettings() {
       ),
       { makeProfile },
     );
+    if (!hadWrapAppTabs) cache.wrapAppTabs = true;
+    if (!hadTheme) cache.theme = 'light';
     // Persist migration so partitions/profileIds are stable next launch.
     try {
       fs.mkdirSync(path.dirname(settingsPath()), { recursive: true });
