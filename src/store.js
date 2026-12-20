@@ -49,6 +49,8 @@ export const DEFAULTS = {
   autoHideMenuBar: true,
   /** Let the app bar grow to a second row instead of scrolling. */
   wrapAppTabs: true,
+  /** Pinned-chat row under the app bar. Off by default, like a browser bookmark bar. */
+  showPinBar: false,
   /**
    * First-install sizing flags — skip older migrations that forced normal/large
    * so new PCs keep light + ultra-compact + small icons.
