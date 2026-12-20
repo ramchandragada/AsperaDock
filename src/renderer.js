@@ -633,11 +633,13 @@ function makeHubChip({
 function renderHubRails() {
   if (!els.hubRails || !els.pinRail) return;
   const pins = state.pinnedPeople || [];
-  const hasMessaging = (state.services || []).some(
-    (s) => s.appId === 'whatsapp' || s.appId === 'arattai',
-  );
-  // Hub pin strip — up to 10 important WhatsApp / Arattai chats.
-  els.hubRails.classList.toggle('hidden', !hasMessaging && !pins.length);
+  // Optional pin row — hidden by default so the app bar stays short.
+  const showPinBar = state.settings?.showPinBar === true;
+  els.hubRails.classList.toggle('hidden', !showPinBar);
+  if (!showPinBar) {
+    els.pinRail.innerHTML = '';
+    return;
+  }
 
   els.pinRail.innerHTML = '';
   if (!pins.length) {
@@ -1233,6 +1235,7 @@ function fillSettingsForm() {
   set('set-app-icon-size', s.appIconSize || 'small');
   set('set-hide-labels', s.hideAppLabels);
   set('set-wrap-tabs', s.wrapAppTabs !== false);
+  set('set-show-pin-bar', s.showPinBar === true);
   set('set-auto-hide-menu', s.autoHideMenuBar !== false);
   set('set-active-title', String(!!s.showActiveInTitle));
   set('set-focus-clear-badges', s.focusClearsBadges);
@@ -1322,6 +1325,7 @@ function readSettingsForm() {
     appsPosition: 'top',
     hideAppLabels: checked('set-hide-labels'),
     wrapAppTabs: checked('set-wrap-tabs'),
+    showPinBar: checked('set-show-pin-bar'),
     autoHideMenuBar: checked('set-auto-hide-menu'),
     showActiveInTitle: val('set-active-title') === 'true',
     focusClearsBadges: checked('set-focus-clear-badges'),
