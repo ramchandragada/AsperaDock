@@ -20,8 +20,9 @@
   --apps-gap: 10px;
   --app-tab-pad-x: 12px;
   --app-accent: #64748b;
-  --bar-bg-top: #0d1a38;
-  --bar-bg-bottom: #081230;
+  --bar-bg: #0d1a38;
+  --bar-bg-top: var(--bar-bg);
+  --bar-bg-bottom: var(--bar-bg);
   --bar-fg: #e8edf8;
   --bar-fg-muted: #a7b6d4;
   --bar-hover: rgba(255, 255, 255, 0.09);
@@ -170,9 +171,7 @@ body {
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-  background:
-    radial-gradient(90% 120% at 88% 0%, rgba(90, 110, 230, 0.22) 0%, transparent 48%),
-    linear-gradient(180deg, var(--bar-bg-top) 0%, var(--bar-bg-bottom) 100%);
+  background: var(--bar-bg);
   border-bottom: 1px solid #152448;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 28px rgba(8, 18, 48, 0.28);
   z-index: 4;
@@ -184,7 +183,7 @@ body {
   --muted: var(--bar-fg-muted);
   --border: var(--bar-border);
   --active-bg: var(--bar-active);
-  --chrome: var(--bar-bg-bottom);
+  --chrome: var(--bar-bg);
 }
 
 .app-bar-main {
@@ -203,8 +202,8 @@ body {
   width: 100%;
   min-width: 0;
   padding: 0 2px 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
   margin-top: 2px;
+  background: var(--bar-bg);
 }
 
 .hub-rails.hidden {
@@ -348,27 +347,32 @@ body {
   background: rgba(248, 113, 113, 0.28);
 }
 
+body.theme-dark,
+body.theme-darkest {
+  --bar-bg: #0a142c;
+}
+
 body.theme-dark .app-bar-top,
 body.theme-darkest .app-bar-top {
-  background:
-    radial-gradient(90% 120% at 88% 0%, rgba(90, 110, 230, 0.18) 0%, transparent 48%),
-    linear-gradient(180deg, #0a142c 0%, #060d1f 100%);
+  background: var(--bar-bg);
   border-bottom-color: #121c36;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px rgba(0, 0, 0, 0.4);
 }
 
+body.theme-glossy {
+  --bar-bg: #101c3c;
+}
+
 body.theme-glossy .app-bar-top {
-  background:
-    radial-gradient(90% 120% at 88% 0%, rgba(90, 110, 230, 0.2) 0%, transparent 48%),
-    linear-gradient(180deg, #101c3c 0%, #081230 100%);
+  background: var(--bar-bg);
+}
+
+body.theme-mint {
+  --bar-bg: #0c2430;
 }
 
 body.theme-mint .app-bar-top {
-  --bar-bg-top: #0c2430;
-  --bar-bg-bottom: #071820;
-  background:
-    radial-gradient(90% 120% at 88% 0%, rgba(15, 157, 110, 0.2) 0%, transparent 48%),
-    linear-gradient(180deg, var(--bar-bg-top) 0%, var(--bar-bg-bottom) 100%);
+  background: var(--bar-bg);
   border-bottom-color: #123040;
 }
 
@@ -495,12 +499,7 @@ body.density-compact.icon-size-small.wrap-tabs .apps-track {
   /* Sit above any spilled app tiles and match the navy bar so tabs can’t peek through. */
   position: relative;
   z-index: 5;
-  background: linear-gradient(
-    90deg,
-    rgba(8, 18, 48, 0) 0%,
-    var(--bar-bg-bottom) 12px,
-    var(--bar-bg-bottom) 100%
-  );
+  background: var(--bar-bg);
 }
 
 .chrome-divider {
@@ -637,7 +636,7 @@ body.density-compact.icon-size-small.wrap-tabs .apps-track {
 }
 
 .app-bar-top .app-badge {
-  box-shadow: 0 0 0 2px var(--bar-bg-bottom), 0 3px 8px rgba(239, 68, 68, 0.45);
+  box-shadow: 0 0 0 2px var(--bar-bg), 0 3px 8px rgba(239, 68, 68, 0.45);
 }
 
 .app-bar-top .app-tab:hover {
