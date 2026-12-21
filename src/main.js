@@ -269,7 +269,8 @@ import {
 import {
   APP_CATALOG,
   MAX_INSTANCES_PER_APP,
-  MAX_APPS_TOTAL,
+  MAX_APPS_TOTAL_CAP,
+  MAX_APPS_TOTAL_DEFAULT,
   MAX_APP_NAME_LENGTH,
   MAX_WARM_VIEWS_DEFAULT,
   MAX_WARM_VIEWS_CAP,
@@ -2098,6 +2099,15 @@ function totalAppCount() {
   return (settings.serviceInstances || []).length;
 }
 
+function maxAppsTotal() {
+  const n = Math.round(Number(settings.maxAppsTotal) || MAX_APPS_TOTAL_DEFAULT);
+  const installed = totalAppCount();
+  return Math.min(
+    MAX_APPS_TOTAL_CAP,
+    Math.max(MAX_APPS_TOTAL_DEFAULT, installed, n),
+  );
+}
+
 function countInstances(appId) {
   return (settings.serviceInstances || []).filter((i) => i.appId === appId)
     .length;
@@ -2118,8 +2128,8 @@ function nextSlot(appId) {
 function addService(appId, profileId = null, { startUrl = null } = {}) {
   const entry = getAppCatalogEntry(appId);
   if (!entry) return { ok: false, error: 'Unknown app' };
-  if (totalAppCount() >= MAX_APPS_TOTAL) {
-    return { ok: false, error: `Max ${MAX_APPS_TOTAL} apps in the dock` };
+  if (totalAppCount() >= maxAppsTotal()) {
+    return { ok: false, error: `Max ${maxAppsTotal()} apps in the dock` };
   }
   if (countInstances(appId) >= MAX_INSTANCES_PER_APP) {
     return { ok: false, error: `Max ${MAX_INSTANCES_PER_APP} ${entry.name} apps` };
@@ -2208,7 +2218,7 @@ function openInternalLinkAsHubTab(sourceService, url) {
   if (!isInternalUrl(url, sourceService)) return false;
   if (isAuthOrLoginUrl(url)) return false;
   if (isZohoAssetHost(url)) return false;
-  if (totalAppCount() >= MAX_APPS_TOTAL) return false;
+  if (totalAppCount() >= maxAppsTotal()) return false;
   if (countInstances(sourceService.appId) >= MAX_INSTANCES_PER_APP) return false;
 
   const result = addService(sourceService.appId, sourceService.profileId, {
@@ -2382,7 +2392,7 @@ function openUrlAsHubAppTab(url, sourceService = null, opts = {}) {
     return { ok: true, id: existing.id, kind: 'reuse' };
   }
 
-  const maxLinkDock = MAX_APPS_TOTAL + LINK_TAB_OVERFLOW;
+  const maxLinkDock = maxAppsTotal() + LINK_TAB_OVERFLOW;
   // Only recycle after all overflow slots are full — keep up to LINK_TAB_OVERFLOW
   // Hub link tabs open at once (same or different apps).
   if (totalAppCount() >= maxLinkDock) {
@@ -2390,7 +2400,7 @@ function openUrlAsHubAppTab(url, sourceService = null, opts = {}) {
     if (!victims.length) {
       return {
         ok: false,
-        error: `App bar is full (${MAX_APPS_TOTAL} apps + ${LINK_TAB_OVERFLOW} link tabs). Close a link tab or remove an app.`,
+        error: `App bar is full (${maxAppsTotal()} apps + ${LINK_TAB_OVERFLOW} link tabs). Close a link tab or remove an app.`,
       };
     }
     removeService(victims[0].id);
@@ -12790,12 +12800,13 @@ function currentState() {
         count,
         max,
         totalApps: totalAppCount(),
-        maxTotal: MAX_APPS_TOTAL,
-        canAdd: totalAppCount() < MAX_APPS_TOTAL && count < max,
+        maxTotal: maxAppsTotal(),
+        canAdd: totalAppCount() < maxAppsTotal() && count < max,
       };
     }),
     limits: {
-      maxAppsTotal: MAX_APPS_TOTAL,
+      maxAppsTotal: maxAppsTotal(),
+      maxAppsTotalCap: MAX_APPS_TOTAL_CAP,
       maxPerApp: MAX_INSTANCES_PER_APP,
       maxNameLength: MAX_APP_NAME_LENGTH,
       totalApps: totalAppCount(),
@@ -15204,6 +15215,17 @@ dockHandle('dock:save-settings', (_e, patch) => {
       Math.max(1, Number(next.maxWarmViews) || MAX_WARM_VIEWS_DEFAULT),
     );
     next.maxResidentViews = next.maxWarmViews;
+  }
+  if (next.maxAppsTotal != null) {
+    const installed = (next.serviceInstances || settings.serviceInstances || []).length;
+    next.maxAppsTotal = Math.min(
+      MAX_APPS_TOTAL_CAP,
+      Math.max(
+        MAX_APPS_TOTAL_DEFAULT,
+        installed,
+        Math.round(Number(next.maxAppsTotal) || MAX_APPS_TOTAL_DEFAULT),
+      ),
+    );
   }
   if (next.maxResidentViews != null && next.maxWarmViews == null) {
     next.maxResidentViews = Math.min(

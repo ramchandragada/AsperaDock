@@ -5,6 +5,8 @@ import crypto from 'node:crypto';
 import {
   getAppCatalogEntry,
   isKnownAppInstance,
+  MAX_APPS_TOTAL_CAP,
+  MAX_APPS_TOTAL_DEFAULT,
   MAX_WARM_VIEWS_CAP,
   MAX_WARM_VIEWS_DEFAULT,
 } from './services.js';
@@ -51,6 +53,8 @@ export const DEFAULTS = {
   wrapAppTabs: false,
   /** Pinned-chat row under the app bar. Off by default, like a browser bookmark bar. */
   showPinBar: false,
+  /** Dock size. Default 10; Settings may raise this to 20. */
+  maxAppsTotal: MAX_APPS_TOTAL_DEFAULT,
   /**
    * First-install sizing flags — skip older migrations that forced normal/large
    * so new PCs keep system theme + ultra-compact + small icons.
@@ -595,6 +599,13 @@ function migrateWarmKeepAlive(settings) {
     Math.max(1, Number(next.maxWarmViews) || MAX_WARM_VIEWS_DEFAULT),
   );
   next.maxResidentViews = next.maxWarmViews;
+  next.maxAppsTotal = Math.min(
+    MAX_APPS_TOTAL_CAP,
+    Math.max(
+      MAX_APPS_TOTAL_DEFAULT,
+      Math.round(Number(next.maxAppsTotal) || MAX_APPS_TOTAL_DEFAULT),
+    ),
+  );
   // CRITICAL: many Linux Mint XFCE/Cinnamon PCs die at launch with Electron's
   // "GPU process isn't usable. Goodbye." after migrations forced GPU on.
   // One-shot disable HW accel so the dock starts again; users can re-enable
