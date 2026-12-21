@@ -56,7 +56,7 @@ sudo apt install ./asperadock_*_amd64.deb
 
 | Feature | Behaviour |
 |---------|-----------|
-| App dock | **Top** or **Left**; up to ~10 catalog apps/profiles |
+| App dock | **Top**; 10 catalog apps/profiles by default, up to 20 in Settings |
 | Multi-login | Separate session partition per account |
 | Warm apps | 5 by default, up to 10 stay fully loaded |
 | Hibernation | Background apps unload after idle (configurable) |

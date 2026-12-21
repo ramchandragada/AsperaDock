@@ -195,7 +195,7 @@
               <img class="brand-wordmark" id="empty-brand" alt="Aspera" />
               <h1>Aspera Hub</h1>
               <p id="empty-version" class="app-version-label">Version …</p>
-              <p>Add WhatsApp, Arattai, Gmail, and Zoho from the Aspera catalog. Up to 10 apps. Names max 10 characters.</p>
+              <p>Add WhatsApp, Arattai, Gmail, and Zoho from the Aspera catalog. 10 apps by default, up to 20 in Settings. Names max 10 characters.</p>
               <p class="empty-site">
                 <a href="https://asperahub.com" id="empty-website-link" class="site-link">asperahub.com</a>
               </p>
@@ -762,6 +762,11 @@
           <section class="settings-panel" data-panel="apps" aria-label="Add apps" hidden>
           <h3 class="settings-panel-title">Add apps</h3>
           <p class="hint-text">Aspera catalog only. Naming, sound, and advanced options are per app (right-click).</p>
+          <label class="field">
+            <span>Max apps in the dock</span>
+            <input id="set-max-apps" type="number" min="10" max="20" />
+            <p class="hint-text">Default is 10. A powerful PC can raise this to 20. Each app, such as WhatsApp, Gmail, or Zoho Mail, can be added up to 20 times, within the dock limit.</p>
+          </label>
           <div id="catalog-list" class="catalog-list"></div>
           <div id="instance-list" class="instance-list"></div>
           </section>

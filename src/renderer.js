@@ -3,7 +3,12 @@ import { logoHtml } from './logos.js';
 import { icon } from './icons.js';
 import { BRAND, asperaAppIconSvg } from './brand.js';
 import { formatZoomPercent, ZOOM_MAX, ZOOM_MIN, ZOOM_STEP } from './zoomPolicy.js';
-import { MAX_WARM_VIEWS_CAP, MAX_WARM_VIEWS_DEFAULT } from './services.js';
+import {
+  MAX_APPS_TOTAL_CAP,
+  MAX_APPS_TOTAL_DEFAULT,
+  MAX_WARM_VIEWS_CAP,
+  MAX_WARM_VIEWS_DEFAULT,
+} from './services.js';
 import {
   accelFromKeyEvent,
   findShortcutConflicts,
@@ -1236,6 +1241,13 @@ function fillSettingsForm() {
   set('set-hide-labels', s.hideAppLabels);
   set('set-wrap-tabs', s.wrapAppTabs === true);
   set('set-show-pin-bar', s.showPinBar === true);
+  set(
+    'set-max-apps',
+    Math.min(
+      MAX_APPS_TOTAL_CAP,
+      Math.max(MAX_APPS_TOTAL_DEFAULT, Number(s.maxAppsTotal) || MAX_APPS_TOTAL_DEFAULT),
+    ),
+  );
   set('set-auto-hide-menu', s.autoHideMenuBar !== false);
   set('set-active-title', String(!!s.showActiveInTitle));
   set('set-focus-clear-badges', s.focusClearsBadges);
@@ -1326,6 +1338,13 @@ function readSettingsForm() {
     hideAppLabels: checked('set-hide-labels'),
     wrapAppTabs: checked('set-wrap-tabs'),
     showPinBar: checked('set-show-pin-bar'),
+    maxAppsTotal: Math.min(
+      MAX_APPS_TOTAL_CAP,
+      Math.max(
+        MAX_APPS_TOTAL_DEFAULT,
+        Number(val('set-max-apps')) || MAX_APPS_TOTAL_DEFAULT,
+      ),
+    ),
     autoHideMenuBar: checked('set-auto-hide-menu'),
     showActiveInTitle: val('set-active-title') === 'true',
     focusClearsBadges: checked('set-focus-clear-badges'),

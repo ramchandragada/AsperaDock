@@ -1,17 +1,20 @@
 /**
  * App catalog for Aspera Hub.
- * Limits: max 10 apps total, up to 10 of the same app, tab names ≤ 10 chars.
+ * Limits: 10 apps by default, up to 20 in Settings, up to 20 of the same app, tab names ≤ 10 chars.
  * Each instance is bound to a Profile (Electron session partition),
  * so multiple WhatsApp / Arattai / Gmail accounts stay signed in side by side.
  * The app bar is fixed at the top of the window.
  */
 
-export const MAX_INSTANCES_PER_APP = 10;
-export const MAX_APPS_TOTAL = 10;
+export const MAX_INSTANCES_PER_APP = 20;
+export const MAX_APPS_TOTAL_DEFAULT = 10;
+export const MAX_APPS_TOTAL_CAP = 20;
+/** Hard ceiling. Runtime dock size comes from Settings and defaults to 10. */
+export const MAX_APPS_TOTAL = MAX_APPS_TOTAL_CAP;
 export const MAX_APP_NAME_LENGTH = 10;
 /** Default: 5 apps stay loaded (active + up to 4 background warm). */
 export const MAX_WARM_VIEWS_DEFAULT = 5;
-/** Hard ceiling — settings UI and runtime both clamp to this. Dock holds 10 apps, so a powerful PC can keep every profile warm. */
+/** Hard ceiling — settings UI and runtime both clamp to this. Warm apps stay capped at 10 even if the dock holds 20. */
 export const MAX_WARM_VIEWS_CAP = 10;
 
 /** Synthetic catalog id for user-defined URLs (intranet, HRMS, Jira, …). */
